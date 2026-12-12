@@ -9,7 +9,7 @@
     json: 'JSON', powershell: 'PowerShell', ps1: 'PowerShell', sql: 'SQL', xml: 'XML', yaml: 'YAML',
     yml: 'YAML', html: 'HTML', css: 'CSS', ts: 'TypeScript', typescript: 'TypeScript', shell: 'Shell',
   };
-  const PLAIN = ['plaintext', 'text', 'txt'];
+  const PLAIN = new Set(['plaintext', 'text', 'txt']);
 
   const status = document.createElement('div');
   status.className = 'visually-hidden';
@@ -32,7 +32,7 @@
     const pre = codeEl.parentElement;
 
     const match = /language-([\w+#-]+)/.exec(langClass);
-    const lang = match && !PLAIN.includes(match[1]) ? match[1] : null;
+    const lang = match && !PLAIN.has(match[1]) ? match[1] : null;
     const langName = lang ? (LANGUAGE_NAMES[lang] || lang) : null;
     const regionName = langName ? `${langName} code sample` : 'Code sample';
 
@@ -40,7 +40,8 @@
     btn.type = 'button';
     btn.textContent = 'Copy';
     btn.className = 'code-copy-btn';
-    btn.setAttribute('aria-label', `Copy ${langName ? `${langName} code` : 'code'} to clipboard`);
+    const codeName = langName ? `${langName} code` : 'code';
+    btn.setAttribute('aria-label', `Copy ${codeName} to clipboard`);
     const flash = (text, message) => {
       btn.textContent = text;
       announce(message);
@@ -57,14 +58,14 @@
     pre.setAttribute('tabindex', '0');
     pre.setAttribute('role', 'region');
     pre.setAttribute('aria-label', regionName);
-    pre.insertAdjacentElement('afterend', btn);
+    pre.after(btn);
 
     if (lang) {
       const label = document.createElement('span');
       label.className = 'code-lang';
       label.setAttribute('aria-hidden', 'true');
       label.textContent = langName;
-      btn.insertAdjacentElement('afterend', label);
+      btn.after(label);
     }
   });
 })();

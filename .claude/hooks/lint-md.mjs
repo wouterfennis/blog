@@ -2,18 +2,21 @@
 // Exit code 2 feeds the lint output back to Claude so it can fix the violations.
 import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 
 const input = JSON.parse(readFileSync(0, 'utf8'));
 const file = input.tool_input?.file_path;
 
-if (!file || !file.toLowerCase().endsWith('.md') || /[\\/](node_modules|_site|vendor)[\\/]/.test(file)) {
+if (!file?.toLowerCase().endsWith('.md') || /[\\/](node_modules|_site|vendor)[\\/]/.test(file)) {
   process.exit(0);
 }
 
-const result = spawnSync('npx', ['--no-install', 'markdownlint', file], {
+// Runs the project's own markdownlint with the current Node binary: no shell and no PATH lookup,
+// so nothing earlier on PATH can stand in for it.
+const cli = join(input.cwd, 'node_modules', 'markdownlint-cli', 'markdownlint.js');
+const result = spawnSync(process.execPath, [cli, file], {
   cwd: input.cwd,
   encoding: 'utf8',
-  shell: true,
 });
 
 if (result.status !== 0) {

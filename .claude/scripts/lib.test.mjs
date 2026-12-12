@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 import {
   diagramHash, diagramPlan, diagramText, findDiagrams, mermaidBlocks, parseFrontMatter, readCategories, readConfig,
-  sitemapUrls,
+  repoPath, sitemapUrls,
 } from './lib.mjs';
 
 test('parses front matter like Jekyll, but keeps dates as strings', () => {
@@ -39,6 +39,27 @@ test('reports a missing front matter block', () => {
 
 test('accepts an empty front matter block', () => {
   assert.deepEqual(parseFrontMatter('---\n---\nBody'), { fm: {}, body: 'Body', hasFrontMatter: true });
+});
+
+test('treats an unclosed front matter block as no front matter', () => {
+  assert.deepEqual(parseFrontMatter('---\ntitle: x\n'), { fm: {}, body: '---\ntitle: x\n', hasFrontMatter: false });
+  assert.equal(parseFrontMatter('----\n---\n').hasFrontMatter, false);
+});
+
+test('keeps the body intact after the closing line', () => {
+  const { fm, body } = parseFrontMatter('---\ntitle: x\n---\n\nFirst\n---\nSecond');
+  assert.deepEqual(fm, { title: 'x' });
+  assert.equal(body, '\nFirst\n---\nSecond');
+});
+
+test('accepts only paths inside the root with the expected extension', () => {
+  const root = join(tmpdir(), 'repo');
+  assert.equal(repoPath('_posts/a.md', '.md', root), join(root, '_posts', 'a.md'));
+  assert.equal(repoPath('../secret.md', '.md', root), null);
+  assert.equal(repoPath(join(tmpdir(), 'other', 'a.md'), '.md', root), null);
+  assert.equal(repoPath('.', '', root), null);
+  assert.equal(repoPath('_posts/a.txt', '.md', root), null);
+  assert.equal(repoPath('_config.yml', '', root), join(root, '_config.yml'));
 });
 
 test('reads the site categories and config from the repository', () => {

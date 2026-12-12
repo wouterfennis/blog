@@ -3,7 +3,7 @@
 // lists, multi-line values and booleans, but dates stay strings ("2025-01-31"), which is what the checks compare.
 import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, resolve, sep } from 'node:path';
 import { CORE_SCHEMA, load } from 'js-yaml';
 
 // js-yaml 5 throws on an empty document; an empty front matter block is valid in Jekyll.
@@ -11,15 +11,36 @@ const parseYaml = (text) => (text.trim() ? load(text, { schema: CORE_SCHEMA }) ?
 
 // Splits a Markdown file into front matter (object) and body. `hasFrontMatter` is false when the
 // file does not start with a `---` block; then `fm` is empty and `body` is the whole file.
+// The block ends at the first `---` after the opening line (a newline before it is not part of the YAML).
+// Found with indexOf instead of a lazy regex, which could backtrack on large files.
 export function parseFrontMatter(text) {
-  const normalized = text.replace(/\r\n/g, '\n');
-  const match = normalized.match(/^---\n([\s\S]*?)\n?---\n?([\s\S]*)$/);
-  if (!match) return { fm: {}, body: normalized, hasFrontMatter: false };
-  return { fm: parseYaml(match[1]), body: match[2], hasFrontMatter: true };
+  const normalized = text.replaceAll('\r\n', '\n');
+  const start = '---\n'.length;
+  const end = normalized.startsWith('---\n') ? normalized.indexOf('---', start) : -1;
+  if (end === -1) return { fm: {}, body: normalized, hasFrontMatter: false };
+  const yamlEnd = end > start && normalized[end - 1] === '\n' ? end - 1 : end;
+  let bodyStart = end + '---'.length;
+  if (normalized[bodyStart] === '\n') bodyStart += 1;
+  return {
+    fm: parseYaml(normalized.slice(start, yamlEnd)),
+    body: normalized.slice(bodyStart),
+    hasFrontMatter: true,
+  };
 }
 
 export function readPost(path) {
   return parseFrontMatter(readFileSync(path, 'utf8'));
+}
+
+// Resolves a path given on the command line and returns it only when it stays inside `root`
+// (the repository, by default the working directory) and has the expected extension; otherwise null.
+// Keeps a mistyped or crafted argument such as ../../secret.md from reading files elsewhere.
+export function repoPath(path, extension = '', root = process.cwd()) {
+  const base = resolve(root);
+  const full = resolve(base, path);
+  if (!full.startsWith(base + sep)) return null;
+  if (extension && !full.toLowerCase().endsWith(extension)) return null;
+  return full;
 }
 
 // Site settings from _config.yml (url, title, ...).

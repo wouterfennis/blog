@@ -8,7 +8,7 @@
   const root = document.documentElement;
   const query = window.matchMedia('(prefers-color-scheme: dark)');
 
-  const effective = () => root.getAttribute('data-theme') || (query.matches ? 'dark' : 'light');
+  const effective = () => root.dataset.theme || (query.matches ? 'dark' : 'light');
 
   const sync = () => {
     btn.setAttribute('aria-label', effective() === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
@@ -19,7 +19,7 @@
     // Fade colours only for the click itself, so page loads and hovers are unaffected.
     root.classList.add('theme-transition');
     window.setTimeout(() => root.classList.remove('theme-transition'), 300);
-    root.setAttribute('data-theme', next);
+    root.dataset.theme = next;
     try {
       localStorage.setItem('theme', next);
     } catch {

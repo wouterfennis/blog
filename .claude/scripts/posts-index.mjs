@@ -7,7 +7,7 @@ import { readPost } from './lib.mjs';
 const dir = '_posts';
 for (const file of readdirSync(dir).filter((f) => f.endsWith('.md')).sort()) {
   const { fm } = readPost(join(dir, file));
-  const cats = [].concat(fm.categories ?? []).join('/');
-  const tags = [].concat(fm.tags ?? []).join(', ');
+  const cats = [fm.categories ?? []].flat().join('/');
+  const tags = [fm.tags ?? []].flat().join(', ');
   console.log(`${file.replace(/\.md$/, '')} | ${cats} | ${fm.title ?? '?'} | ${tags}`);
 }

@@ -18,31 +18,43 @@ const walk = (dir, out = []) => {
   for (const f of readdirSync(dir)) {
     const p = join(dir, f);
     if (statSync(p).isDirectory()) walk(p, out);
-    else out.push(p.replace(/\\/g, '/'));
+    else out.push(p.replaceAll('\\', '/'));
   }
   return out;
 };
 
 const candidates = (args.length ? args : walk('assets/images'))
-  .map((p) => p.replace(/\\/g, '/'))
+  .map((p) => p.replaceAll('\\', '/'))
   .filter((p) => /\.(png|jpe?g)$/i.test(p) && statSync(p).size > minKb * 1024);
 
 const textFiles = ['_posts', '_projects', '_layouts', '_includes', '.']
   .flatMap((d) => (d === '.' ? readdirSync('.').filter((f) => f.endsWith('.md')) : walk(d).filter((f) => /\.(md|html)$/.test(f))));
 
-for (const file of candidates) {
-  const publicPath = `/${file}`;
-  const isFrontMatterImage = textFiles.some((t) => new RegExp(`^image:\\s*${publicPath.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*$`, 'm').test(readFileSync(t, 'utf8')));
-  const target = isFrontMatterImage ? 'jpeg' : 'webp';
-  const ext = isFrontMatterImage ? '.jpg' : '.webp';
-  const outFile = join(parse(file).dir, parse(file).name + ext).replace(/\\/g, '/');
-  if (outFile === file) continue;
+const escapeRegExp = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, String.raw`\$&`);
 
-  const before = statSync(file).size;
+// Decides per image whether it becomes JPEG (front matter image) or WebP; skips images already in that format.
+const plan = candidates.map((file) => {
+  const publicPath = `/${file}`;
+  const frontMatterLine = new RegExp(String.raw`^image:\s*${escapeRegExp(publicPath)}\s*$`, 'm');
+  const isFrontMatterImage = textFiles.some((t) => frontMatterLine.test(readFileSync(t, 'utf8')));
+  const ext = isFrontMatterImage ? '.jpg' : '.webp';
+  const outFile = join(parse(file).dir, parse(file).name + ext).replaceAll('\\', '/');
+  return { file, publicPath, outFile, jpeg: isFrontMatterImage };
+}).filter(({ file, outFile }) => outFile !== file);
+
+const convert = ({ file, outFile, jpeg }) => {
   let pipeline = sharp(file).rotate().resize({ width: maxWidth, withoutEnlargement: true });
-  if (target === 'jpeg') pipeline = pipeline.flatten({ background: '#ffffff' }).jpeg({ quality: 82, mozjpeg: true });
+  if (jpeg) pipeline = pipeline.flatten({ background: '#ffffff' }).jpeg({ quality: 82, mozjpeg: true });
   else pipeline = pipeline.webp({ quality: 80 });
-  await pipeline.toFile(outFile);
+  return pipeline.toFile(outFile);
+};
+
+// Conversions run in parallel (sharp queues them on its own thread pool); the references are
+// rewritten one image at a time afterwards, because several images can share a text file.
+await Promise.all(plan.map(convert));
+
+for (const { file, publicPath, outFile } of plan) {
+  const before = statSync(file).size;
   const after = statSync(outFile).size;
 
   let touched = 0;

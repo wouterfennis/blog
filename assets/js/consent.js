@@ -11,7 +11,7 @@
   const COOKIE_MAX_AGE_S = 60 * 60 * 24 * 390;      // _ga cookies live at most 13 months
 
   const script = document.querySelector('script[data-ga-id]');
-  const gaId = script ? script.getAttribute('data-ga-id') : '';
+  const gaId = script?.dataset.gaId ?? '';
   const banner = document.getElementById('consent-banner');
   const gpcNote = banner?.querySelector('.consent__signal--gpc');
   const dntNote = banner?.querySelector('.consent__signal--dnt');
@@ -23,7 +23,7 @@
   const readChoice = () => {
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-      if (!saved || saved.v !== VERSION) return null;
+      if (saved?.v !== VERSION) return null;
       if (Date.now() - new Date(saved.at).getTime() > MAX_AGE_MS) return null;
       return saved.choice === 'granted' || saved.choice === 'denied' ? saved.choice : null;
     } catch {
@@ -114,7 +114,7 @@
     banner.addEventListener('click', (e) => {
       const button = e.target.closest('[data-consent]');
       if (!button) return;
-      const choice = button.getAttribute('data-consent') === 'accept' ? 'granted' : 'denied';
+      const choice = button.dataset.consent === 'accept' ? 'granted' : 'denied';
       saveChoice(choice);
       if (choice === 'granted') loadAnalytics();
       else removeAnalytics();

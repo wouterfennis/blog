@@ -50,7 +50,7 @@ let checked = 0;
 
 for (const file of htmlFiles) {
   const html = readFileSync(file, 'utf8');
-  const page = `/${file.replace(/\\/g, '/').slice(root.length + 1).replace(/index\.html$/, '')}`;
+  const page = `/${file.replaceAll('\\', '/').slice(root.length + 1).replace(/index\.html$/, '')}`;
   if (page === '/404.html') continue;
 
   const title = html.match(/<title>([^<]*)<\/title>/)?.[1];
