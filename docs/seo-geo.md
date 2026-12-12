@@ -32,6 +32,11 @@ Not built yet: topic or pillar pages, and links between projects and articles.
 - Each page needs a unique title, a description of at most 160 characters, exactly one `<h1>` and a canonical link.
   `npm run check:site` verifies this for the built site.
 - The `image:` front matter is the social preview. Images used there are JPEG, because not every social network renders WebP previews.
+  Prefer 1200×630 (the size LinkedIn, Facebook and X crop to); put a logo on a white 1200×630 canvas instead of cropping it.
+- The home banner is a PNG (`hero_image` in `index.md`, also the default social image) with `.avif` and `.webp` files next
+  to it; `_layouts/home.html` serves those to browsers that support them and loads only the variant for the colour scheme.
+- Icons: `assets/favicon.svg` is the source; `apple-touch-icon.png` (180), `assets/icons/favicon-32.png` and the
+  manifest icons (192, 512) are generated from it with sharp, and `site.webmanifest` lists them.
 - Titles are sentence-case and state the subject. Descriptions are not a copy of the opening paragraph.
 
 ## Structured data (JSON-LD)

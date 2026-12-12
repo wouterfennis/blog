@@ -131,10 +131,10 @@ Done when: `/…/slug/index.md` is served for every post and the IndexNow step s
 
 Branch `feat/image-formats`, commit type `feat:`. Depends on PR 2 (same post lines).
 
-- [ ] **P2** Social preview images: convert the PNG/WebP `image:` values to JPEG at 1200×630
+- [x] **P2** Social preview images: convert the PNG/WebP `image:` values to JPEG at 1200×630
   (`Sonarqube.webp`, `Azure-SQL-MI.png`, `bicep.png`, `Wheel_of_Fortune_logo-3.png`).
-- [ ] **P2** Hero banner: convert to AVIF/WebP; avoid loading the light banner in dark mode.
-- [ ] **P2** Favicon set: `apple-touch-icon`, PNG fallback, `site.webmanifest`.
+- [x] **P2** Hero banner: convert to AVIF/WebP; avoid loading the light banner in dark mode.
+- [x] **P2** Favicon set: `apple-touch-icon`, PNG fallback, `site.webmanifest`.
 
 Done when: the LinkedIn Post Inspector shows correct previews and Lighthouse reports no oversized images.
 

@@ -2,19 +2,41 @@
 layout: default
 ---
 {%- comment -%}
-  Home page: decorative banner (light and dark variant, sizes added by _plugins/image_attributes.rb),
-  visible H1 (page.heading) with intro and profile sidebar, featured posts, topics, latest posts.
+  Home page: decorative banner, visible H1 (page.heading) with intro and profile sidebar, featured posts,
+  topics, latest posts. The banner (page.hero_image / hero_image_dark, PNG, with .avif and .webp files next
+  to them) is a <picture> that follows the OS colour scheme, so only one variant is downloaded. The two
+  lazy "force" pictures only show when the header toggle overrides the OS scheme (see components.scss).
+  Image sizes are added by _plugins/image_attributes.rb.
   With an odd number of featured posts the first tile is a full-width lead tile, so the grid stays even.
 {%- endcomment -%}
 
 <div class="home">
 
   {%- if page.hero_image -%}
+  {%- assign _hero = page.hero_image | relative_url -%}
+  {%- assign _hero_dark = page.hero_image_dark | relative_url -%}
   <div class="hero-image">
-    <img class="hero-image__img--light" src="{{ page.hero_image | relative_url }}" alt="" fetchpriority="high">
+    <picture class="hero-image__auto">
+      {%- if page.hero_image_dark %}
+      <source media="(prefers-color-scheme: dark)" srcset="{{ _hero_dark | replace: '.png', '.avif' }}" type="image/avif">
+      <source media="(prefers-color-scheme: dark)" srcset="{{ _hero_dark | replace: '.png', '.webp' }}" type="image/webp">
+      <source media="(prefers-color-scheme: dark)" srcset="{{ _hero_dark }}">
+      {%- endif %}
+      <source srcset="{{ _hero | replace: '.png', '.avif' }}" type="image/avif">
+      <source srcset="{{ _hero | replace: '.png', '.webp' }}" type="image/webp">
+      <img src="{{ _hero }}" alt="" fetchpriority="high">
+    </picture>
     {%- if page.hero_image_dark -%}
-    <img class="hero-image__img--dark" src="{{ page.hero_image_dark | relative_url }}" alt="" loading="lazy">
-    {%- endif -%}
+    {%- assign _variants = "light,dark" | split: "," -%}
+    {%- for _variant in _variants -%}
+    {%- if _variant == "dark" -%}{%- assign _src = _hero_dark -%}{%- else -%}{%- assign _src = _hero -%}{%- endif %}
+    <picture class="hero-image__force hero-image__force--{{ _variant }}">
+      <source srcset="{{ _src | replace: '.png', '.avif' }}" type="image/avif">
+      <source srcset="{{ _src | replace: '.png', '.webp' }}" type="image/webp">
+      <img src="{{ _src }}" alt="" loading="lazy">
+    </picture>
+    {%- endfor -%}
+    {%- endif %}
   </div>
   {%- endif -%}
 
