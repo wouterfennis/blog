@@ -1,5 +1,9 @@
 # Wouter Compiles IT — Blog
 
+[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=wouterfennis_blog&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=wouterfennis_blog)
+[![Code Smells](https://sonarcloud.io/api/project_badges/measure?project=wouterfennis_blog&metric=code_smells)](https://sonarcloud.io/summary/new_code?id=wouterfennis_blog)
+[![Coverage](https://sonarcloud.io/api/project_badges/measure?project=wouterfennis_blog&metric=coverage)](https://sonarcloud.io/summary/new_code?id=wouterfennis_blog)
+
 Source of [woutercompiles.it](https://woutercompiles.it), the personal blog of Wouter Fennis, built with
 [Jekyll](https://jekyllrb.com/) and hosted on GitHub Pages. It was migrated from WordPress; the permalink pattern
 `/:year/:month/:day/:title/` keeps every original URL working.

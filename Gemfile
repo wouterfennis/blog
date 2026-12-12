@@ -23,7 +23,9 @@ end
 
 gem "http_parser.rb", "~> 0.6.0", :platforms => [:jruby]
 
-# Plugin tests (test/*_test.rb, run with `npm run test:ruby`). Not needed to build the site.
+# Plugin tests (test/*_test.rb, run with `npm run test:ruby`) and their coverage for SonarQube Cloud.
+# Not needed to build the site.
 group :test do
   gem "minitest", "~> 5.25"
+  gem "simplecov", "~> 1.3", require: false
 end

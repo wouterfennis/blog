@@ -74,7 +74,7 @@ Rule: the visible content and the JSON-LD come from the same data, so they canno
 
 - `_plugins/image_attributes.rb` adds `width`, `height`, `loading="lazy"` and `decoding="async"` to local images (the first image of a post stays eager).
 - `npm run images:optimize` converts PNG and JPEG files over 300 KB and rewrites references. Run it after adding large images.
-- Every meaningful image has descriptive alt text; the feature image alt text is `Featured image for <slug>`.
+- Every meaningful image has descriptive alt text; the feature image alt text describes what the image shows, never the slug. Post tiles repeat the image next to the title link, so there it has an empty `alt`.
 - Lighthouse CI runs on pull requests (`lighthouserc.json`): performance 0.8, accessibility 0.95, best practices 0.9, SEO 0.95.
 - GitHub Pages sets cache headers (10 minutes) and cannot be changed.
 
@@ -99,7 +99,7 @@ The custom plugins in `_plugins/` only run because the site is built with `bundl
 1. Scaffold it with `/new-post`, or create `_posts/YYYY-MM-DD-slug.md` with the front matter from `CLAUDE.md`.
 2. Write the post in first person with real experience. The first paragraph hooks the reader and contains the main keyword.
 3. Put the feature image directly after the opening paragraph:
-   `![Featured image for <slug>]({{ '/assets/images/YYYY/MM/file.jpg' | relative_url }})`, and use the same file as `image:` in the front matter.
+   `![Describe what the image shows]({{ '/assets/images/YYYY/MM/file.jpg' | relative_url }})`, and use the same file as `image:` in the front matter.
 4. Add `## Key takeaways` (3 to 5 bullets with the real conclusions) before the first `##` section.
 5. Use descriptive, sentence-case headings, with at least one that states the question or topic.
 6. Add 2 questions to `faq:` in the front matter, answered from the post.

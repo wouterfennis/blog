@@ -1,6 +1,13 @@
 # Tests for _plugins/image_attributes.rb: image size detection per format and the lazy/eager rules.
 # Run: npm run test:ruby   (or: bundle exec ruby test/image_attributes_test.rb)
 # Fixtures in test/fixtures/images are 37x21 images generated with sharp, one per supported encoding.
+# Coverage for SonarQube Cloud (coverage/ruby/coverage.json); must start before the plugin is loaded.
+require 'simplecov'
+SimpleCov.start do
+  coverage_dir 'coverage/ruby'
+  skip { |file| !file.filename.include?('/_plugins/') }
+end
+
 require 'minitest/autorun'
 require 'jekyll'
 require_relative '../_plugins/image_attributes'

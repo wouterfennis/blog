@@ -11,3 +11,6 @@ node_modules/
 
 # Lighthouse CI reports
 .lighthouseci/
+
+# Test coverage (npm run test:coverage), uploaded to SonarQube Cloud in CI
+coverage/

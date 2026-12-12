@@ -16,7 +16,7 @@ faq:
 
 Have you ever programmed something that had to output a string or file into a specific format? Whether it's CSV, a markup language or worse.. position based text, I've written many ugly unit tests to compare unreadable output to unreadable expected outcomes. Fortunately there is an alternative: Snapshot Testing. And with a library like [Verify](https://github.com/VerifyTests/Verify), it's actually manageable.
 
-![Featured image for 2023-03-27-snapshot-testing-with-verify]({{ '/assets/images/2023/03/archive-1024x577.jpg' | relative_url }})
+![Aged handwritten pages on a desk next to a tray of pencils]({{ '/assets/images/2023/03/archive-1024x577.jpg' | relative_url }})
 
 ## Key takeaways
 

@@ -15,7 +15,7 @@ faq:
 
 During and shortly after COVID I kind of lost track of IT conferences. Working more from home and occasionally visiting the office makes your professional circle increasingly smaller without you noticing. So when I was made aware that this month the Technorama conference would take place in the [Kinopolis](https://kinepolis.nl/bioscopen/kinepolis-jaarbeurs-utrecht/info/) in Utrecht, I signed up and went there.
 
-![Featured image for 2023-10-15-technorama-netherlands-2023-in-review]({{ '/assets/images/2023/10/technorama-2023-1-1024x285.jpg' | relative_url }})
+![Large illuminated Techorama letters on the conference stage]({{ '/assets/images/2023/10/technorama-2023-1-1024x285.jpg' | relative_url }})
 
 Technorama is a "Deep knowledge IT Conference" as the event is described on the website. And that is definitely true, I wouldn't describe the sessions as entry level. Most of the presentations given by the large list of speakers require knowledge and experience of working in the field. And for me, that makes it worth spending two days hopping between 14(!) different cinema rooms.
 

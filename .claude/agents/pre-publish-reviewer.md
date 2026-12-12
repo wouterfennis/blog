@@ -48,10 +48,10 @@ The first paragraph (before the image or any `##`) must hook the reader with a r
 The first image sits immediately after the opening paragraph, before the first `##`, in exactly this format:
 
 ```text
-![Featured image for YYYY-MM-DD-slug-from-title]({{ '/assets/images/YYYY/MM/filename.ext' | relative_url }})
+![Describe what the image shows]({{ '/assets/images/YYYY/MM/filename.ext' | relative_url }})
 ```
 
-The alt text is `Featured image for <filename-without-extension>`. Move a misplaced image, fix wrong alt text, and add a `<!-- TODO: add feature image here -->` placeholder if it is missing.
+The alt text describes what the image shows in one short sentence; it is never the filename, the slug or "Featured image for". Look at the image before writing it. Move a misplaced image, fix wrong alt text, and add a `<!-- TODO: add feature image here -->` placeholder if it is missing.
 
 ### 4. Other images
 

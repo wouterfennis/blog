@@ -117,4 +117,6 @@ exclude:
   - CHANGELOG.md
   - test
   - eslint.config.mjs
+  - sonar-project.properties
+  - coverage
   - LICENSE

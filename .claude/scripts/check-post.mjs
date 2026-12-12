@@ -66,8 +66,9 @@ lines.forEach((line, i) => {
     if (!img[1].trim()) add(`line ${n}: image without alt text`);
     if (!firstH2Seen && !hasFeature) {
       hasFeature = true;
-      if (!img[1].startsWith('Featured image for ')) add(`line ${n}: feature alt text must start with "Featured image for "`);
-      else if (img[1] !== `Featured image for ${name}`) add(`line ${n}: feature alt text should be "Featured image for ${name}"`);
+      const alt = img[1].trim();
+      if (/^(featured image|todo)\b/i.test(alt) || alt.includes(name)) add(`line ${n}: feature alt text must describe what the image shows`);
+      else if (alt.length < 10) add(`line ${n}: feature alt text is too short to describe the image`);
       if (!img[2].includes('relative_url')) add(`line ${n}: feature image should use the relative_url filter`);
     }
   }

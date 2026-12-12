@@ -16,7 +16,7 @@ faq:
 
 You finally managed to get your first SonarQube analysis published to the SonarQube server. You've been writing C# code all day and anxiously you navigate to the report to see how your initial coding is being rated. You see some minor code smells, perhaps a major issue that is being exaggerated. But the thing that really stands out is the metric below:
 
-![Featured image for 2023-02-18-getting-code-coverage-to-sonarqube]({{ '/assets/images/2023/02/Sonarqube.webp' | relative_url }})
+![SonarQube logo]({{ '/assets/images/2023/02/Sonarqube.webp' | relative_url }})
 
 ![SonarQube no coverage showing up in report.]({{ '/assets/images/2023/02/SonarQube-no-coverage.png' | relative_url }})
 
