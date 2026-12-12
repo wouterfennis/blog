@@ -962,3 +962,8 @@ html.has-consent-banner body {
   border: 0;
   cursor: pointer;
 }
+
+/* Category introductions (_layouts/category.html): reading measure from .post-content, space before the tiles */
+.category-archive__intro {
+  margin-bottom: 2rem;
+}
