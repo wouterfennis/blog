@@ -18,4 +18,8 @@
   <link rel="stylesheet" href="{{ "/assets/main.css" | relative_url }}">
   <link rel="icon" href="{{ "/assets/favicon.svg" | relative_url }}" type="image/svg+xml">
   {%- feed_meta -%}
+  {%- if page.collection == "posts" %}
+  {%- comment -%} Markdown copy of the post, written by _plugins/raw_markdown.rb. {%- endcomment %}
+  <link rel="alternate" type="text/markdown" href="{{ page.url | append: 'index.md' | relative_url }}" title="{{ page.title | escape }} (Markdown)">
+  {%- endif -%}
 </head>

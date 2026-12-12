@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 import {
   diagramHash, diagramPlan, diagramText, findDiagrams, mermaidBlocks, parseFrontMatter, readCategories, readConfig,
+  sitemapUrls,
 } from './lib.mjs';
 
 test('parses front matter like Jekyll, but keeps dates as strings', () => {
@@ -89,4 +90,10 @@ test('plans which diagram SVGs are missing and which are unused', () => {
   assert.deepEqual(plan.wanted, ['aaa-light.svg', 'aaa-dark.svg', 'bbb-light.svg', 'bbb-dark.svg']);
   assert.deepEqual(plan.missing, ['bbb-dark.svg']);
   assert.deepEqual(plan.unused, ['old-dark.svg']);
+});
+
+test('reads the URLs from a sitemap', () => {
+  const xml = '<urlset><url><loc>https://a.test/</loc><lastmod>x</lastmod></url><url><loc> https://a.test/b/ </loc></url></urlset>';
+  assert.deepEqual(sitemapUrls(xml), ['https://a.test/', 'https://a.test/b/']);
+  assert.deepEqual(sitemapUrls('<urlset/>'), []);
 });

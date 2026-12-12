@@ -24,6 +24,10 @@ theme: minima
 
 # Display names for categories whose front matter value is not the label readers search for.
 # The front matter value and the category URL stay unchanged.
+# IndexNow (Bing, Yandex, ...): deploy.yml pings it after each deploy. The key is public by design;
+# the file <key>.txt in the site root proves the site owns it.
+indexnow_key: "80775e9177657332a5de1d32292e2d4a"
+
 category_labels:
   "CI CD": "CI/CD"
 
