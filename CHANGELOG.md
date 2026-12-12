@@ -1,5 +1,25 @@
 # Changelog
 
+## [1.5.0](https://github.com/wouterfennis/blog/compare/v1.4.0...v1.5.0) (2026-12-12)
+
+
+### Features
+
+* add topic introductions to category pages and noindex thin tag pages ([#74](https://github.com/wouterfennis/blog/issues/74)) ([c5f66e6](https://github.com/wouterfennis/blog/commit/c5f66e61be4d8d79a21bd0cc32d21073c7ff1185))
+* clickable post cards, three-state theme toggle and modern CSS polish ([#78](https://github.com/wouterfennis/blog/issues/78)) ([30e71b1](https://github.com/wouterfennis/blog/commit/30e71b1d35be70142716c4ddd04b7718fff785f6))
+* end every post with share links, RSS and where to send feedback ([#76](https://github.com/wouterfennis/blog/issues/76)) ([603b674](https://github.com/wouterfennis/blog/commit/603b6749647c543bb0ba0ffce21c1ac67b7d72c1))
+* group categories under a Topics hub in the header ([#70](https://github.com/wouterfennis/blog/issues/70)) ([629a41f](https://github.com/wouterfennis/blog/commit/629a41f1e1011d63bef3d1c76e24823b46a0c8c6))
+* lighter images, proper social previews and an icon set ([#73](https://github.com/wouterfennis/blog/issues/73)) ([b1cc844](https://github.com/wouterfennis/blog/commit/b1cc844b2af6d9e83b9319d9fad907e95745c0bc))
+* link the structured data into one JSON-LD graph ([#71](https://github.com/wouterfennis/blog/issues/71)) ([73ffd78](https://github.com/wouterfennis/blog/commit/73ffd78947187cbc4a9a91b8866bbe827178dde0))
+* make posts easier to find for AI answer engines and Bing ([#72](https://github.com/wouterfennis/blog/issues/72)) ([7ede848](https://github.com/wouterfennis/blog/commit/7ede848d101b28bad90d42fbfb1fb9fd70aba3dc))
+* render Mermaid diagrams to SVG ahead of the build ([#68](https://github.com/wouterfennis/blog/issues/68)) ([0d3f873](https://github.com/wouterfennis/blog/commit/0d3f8733a7350b0540c7718ca49cbdeae69f4e3b))
+
+
+### Bug Fixes
+
+* make navigation, code blocks and the contents list accessible ([#66](https://github.com/wouterfennis/blog/issues/66)) ([55701e0](https://github.com/wouterfennis/blog/commit/55701e0b43758dc7b445e7b645a624385f866f5b))
+* remove the mobile layout shift and add pa11y-ci and stricter Lighthouse gates ([#79](https://github.com/wouterfennis/blog/issues/79)) ([cb59cbf](https://github.com/wouterfennis/blog/commit/cb59cbf4f2c8f29fb9ac3d6133f14f9003688313))
+
 ## [1.4.0](https://github.com/wouterfennis/blog/compare/v1.3.0...v1.4.0) (2026-12-12)
 
 
