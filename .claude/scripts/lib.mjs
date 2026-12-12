@@ -1,9 +1,9 @@
-// Shared helpers for the blog scripts (check-post, check-site, posts-index, render-diagrams, indexnow).
+// Shared helpers for the blog scripts (check-post, check-site, posts-index, optimize-images, render-diagrams, indexnow).
 // Front matter and _config.yml are parsed with js-yaml's CORE schema: like Jekyll's YAML it supports
 // lists, multi-line values and booleans, but dates stay strings ("2025-01-31"), which is what the checks compare.
 import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
-import { join, resolve, sep } from 'node:path';
+import { join, parse, resolve, sep } from 'node:path';
 import { CORE_SCHEMA, load } from 'js-yaml';
 
 // js-yaml 5 throws on an empty document; an empty front matter block is valid in Jekyll.
@@ -28,6 +28,9 @@ export function parseFrontMatter(text) {
   };
 }
 
+// A front matter value that may be one item or a list (categories, tags), always as a list.
+export const asList = (value) => [value ?? []].flat();
+
 export function readPost(path) {
   return parseFrontMatter(readFileSync(path, 'utf8'));
 }
@@ -41,6 +44,20 @@ export function repoPath(path, extension = '', root = process.cwd()) {
   if (!full.startsWith(base + sep)) return null;
   if (extension && !full.toLowerCase().endsWith(extension)) return null;
   return full;
+}
+
+const escapeRegExp = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, String.raw`\$&`);
+
+// For images:optimize: what an image under assets/ becomes. A post's `image:` (also the social preview)
+// becomes JPEG, because not every social network renders WebP previews; any other image becomes WebP.
+// `texts` are the contents of the files that may use it. Returns null when the image already has that format.
+export function imagePlan(file, texts) {
+  const publicPath = `/${file}`;
+  const frontMatterLine = new RegExp(String.raw`^image:\s*${escapeRegExp(publicPath)}\s*$`, 'm');
+  const jpeg = texts.some((text) => frontMatterLine.test(text));
+  const { dir, name } = parse(file);
+  const outFile = join(dir, name + (jpeg ? '.jpg' : '.webp')).replaceAll('\\', '/');
+  return outFile === file ? null : { file, publicPath, outFile, jpeg };
 }
 
 // Site settings from _config.yml (url, title, ...).

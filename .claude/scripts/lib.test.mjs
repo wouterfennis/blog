@@ -5,8 +5,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import {
-  diagramHash, diagramPlan, diagramText, findDiagrams, mermaidBlocks, parseFrontMatter, readCategories, readConfig,
-  repoPath, sitemapUrls,
+  asList, diagramHash, diagramPlan, diagramText, findDiagrams, imagePlan, mermaidBlocks, parseFrontMatter,
+  readCategories, readConfig, repoPath, sitemapUrls,
 } from './lib.mjs';
 
 test('parses front matter like Jekyll, but keeps dates as strings', () => {
@@ -60,6 +60,26 @@ test('accepts only paths inside the root with the expected extension', () => {
   assert.equal(repoPath('.', '', root), null);
   assert.equal(repoPath('_posts/a.txt', '.md', root), null);
   assert.equal(repoPath('_config.yml', '', root), join(root, '_config.yml'));
+});
+
+test('turns a single value or a list into a list', () => {
+  assert.deepEqual(asList('Scrum'), ['Scrum']);
+  assert.deepEqual(asList(['a', 'b']), ['a', 'b']);
+  assert.deepEqual(asList(undefined), []);
+});
+
+test('plans JPEG for front matter images and WebP for the rest', () => {
+  const texts = ['---\nimage: /assets/images/2026/01/cover.png\n---\n![x](/assets/images/2026/01/inline.png)'];
+  assert.deepEqual(imagePlan('assets/images/2026/01/cover.png', texts), {
+    file: 'assets/images/2026/01/cover.png',
+    publicPath: '/assets/images/2026/01/cover.png',
+    outFile: 'assets/images/2026/01/cover.jpg',
+    jpeg: true,
+  });
+  assert.equal(imagePlan('assets/images/2026/01/inline.png', texts).outFile, 'assets/images/2026/01/inline.webp');
+  // Dots in the path are literal: cover.png must not match coverXpng.
+  assert.equal(imagePlan('assets/images/2026/01/coverXpng', ['image: /assets/images/2026/01/cover.png']).jpeg, false);
+  assert.equal(imagePlan('assets/images/2026/01/photo.jpg', ['image: /assets/images/2026/01/photo.jpg']), null);
 });
 
 test('reads the site categories and config from the repository', () => {

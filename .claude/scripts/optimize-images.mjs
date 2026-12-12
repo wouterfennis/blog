@@ -3,8 +3,9 @@
 // social network renders WebP previews. Images only used inside posts become WebP. GIF and SVG are skipped.
 // Usage: npm run images:optimize [-- --min-kb 300 --max-width 1600] [-- path/to/image.png ...]
 import { readFileSync, readdirSync, statSync, writeFileSync, unlinkSync } from 'node:fs';
-import { join, parse } from 'node:path';
+import { join } from 'node:path';
 import sharp from 'sharp';
+import { imagePlan } from './lib.mjs';
 
 const args = process.argv.slice(2);
 const opt = (name, fallback) => {
@@ -30,17 +31,9 @@ const candidates = (args.length ? args : walk('assets/images'))
 const textFiles = ['_posts', '_projects', '_layouts', '_includes', '.']
   .flatMap((d) => (d === '.' ? readdirSync('.').filter((f) => f.endsWith('.md')) : walk(d).filter((f) => /\.(md|html)$/.test(f))));
 
-const escapeRegExp = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, String.raw`\$&`);
-
-// Decides per image whether it becomes JPEG (front matter image) or WebP; skips images already in that format.
-const plan = candidates.map((file) => {
-  const publicPath = `/${file}`;
-  const frontMatterLine = new RegExp(String.raw`^image:\s*${escapeRegExp(publicPath)}\s*$`, 'm');
-  const isFrontMatterImage = textFiles.some((t) => frontMatterLine.test(readFileSync(t, 'utf8')));
-  const ext = isFrontMatterImage ? '.jpg' : '.webp';
-  const outFile = join(parse(file).dir, parse(file).name + ext).replaceAll('\\', '/');
-  return { file, publicPath, outFile, jpeg: isFrontMatterImage };
-}).filter(({ file, outFile }) => outFile !== file);
+// JPEG for front matter images, WebP for the rest (see imagePlan in lib.mjs).
+const texts = textFiles.map((t) => readFileSync(t, 'utf8'));
+const plan = candidates.map((file) => imagePlan(file, texts)).filter(Boolean);
 
 const convert = ({ file, outFile, jpeg }) => {
   let pipeline = sharp(file).rotate().resize({ width: maxWidth, withoutEnlargement: true });
