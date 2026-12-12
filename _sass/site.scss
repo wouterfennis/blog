@@ -87,9 +87,24 @@ body {
   line-height: 1.6;
 }
 
+/* Balanced headings and no single-word last lines in paragraphs; browsers without it ignore it. The
+   longhand text-wrap-style leaves the wrap mode alone, so white-space: nowrap elsewhere still works. */
 h1, h2, h3, h4, h5, h6 {
   color: var(--text);
   line-height: 1.25;
+  text-wrap-style: balance;
+}
+
+p,
+li {
+  text-wrap-style: pretty;
+}
+
+/* Cross-fade between pages of the site (same-origin navigations), only when motion is welcome. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
 }
 
 a,
@@ -328,7 +343,7 @@ table th {
   font-size: 2rem;
   line-height: 1.2;
   letter-spacing: -0.01em;
-  text-wrap: balance;
+  text-wrap-style: balance;
 }
 
 @media screen and (width <= 600px) {
@@ -359,8 +374,10 @@ table th {
   }
 }
 
-/* Individual post tile */
+/* Individual post tile. The title link covers the whole card (stretched link, see _includes/post-tile.html),
+   so the card needs position: relative and shows the link's keyboard focus on the card itself. */
 .post-tile {
+  position: relative;
   border: 1px solid var(--border);
   border-radius: 4px;
   overflow: hidden;
@@ -368,8 +385,23 @@ table th {
   flex-direction: column;
 }
 
-.post-tile__image-link {
+.post-tile__media {
   display: block;
+}
+
+.post-tile__title .post-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.post-tile__title .post-link:focus-visible {
+  outline: none;
+}
+
+.post-tile:has(.post-link:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .post-tile__image {
@@ -403,11 +435,11 @@ table th {
   text-decoration: none;
 }
 
-.post-tile__title .post-link:hover {
+.post-tile:hover .post-tile__title .post-link {
   text-decoration: underline;
 }
 
-.post-tile__excerpt {
+.post-tile__description {
   font-size: 0.9rem;
   color: var(--muted);
   margin: 0;
@@ -807,12 +839,25 @@ table th {
   margin-bottom: 1rem;
 }
 
+/* One line: the parent links keep their width, the current page (a long post title, repeated in the h1
+   right below) is cut off with an ellipsis instead of wrapping on small screens. */
 .breadcrumbs__list {
   display: flex;
-  flex-wrap: wrap;
   list-style: none;
   margin: 0;
   padding: 0;
+  white-space: nowrap;
+}
+
+.breadcrumbs__item {
+  flex-shrink: 0;
+}
+
+.breadcrumbs__item:last-child {
+  flex-shrink: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .breadcrumbs__item + .breadcrumbs__item::before {

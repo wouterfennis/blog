@@ -162,13 +162,13 @@ about feedback.
 
 Branch `feat/ui-polish`, commit type `feat:`. Depends on PR 4 (same scripts and styles).
 
-- [ ] **P2** Post tiles: make the whole card clickable (stretched link); use `description` instead of the excerpt.
-- [ ] **P3** `@view-transition { navigation: auto; }` for smooth page changes (off for reduced motion).
-- [ ] **P3** `text-wrap: balance` on headings, `text-wrap: pretty` on paragraphs.
-- [ ] **P3** Reading progress bar with a CSS scroll-driven animation, with the script as fallback.
-- [ ] **P3** Speculation Rules to prefetch post links.
-- [ ] **P3** Theme toggle with three states: light, dark, system.
-- [ ] **P3** Truncate the last breadcrumb item (long post titles wrap on mobile).
+- [x] **P2** Post tiles: make the whole card clickable (stretched link); use `description` instead of the excerpt.
+- [x] **P3** `@view-transition { navigation: auto; }` for smooth page changes (off for reduced motion).
+- [x] **P3** `text-wrap: balance` on headings, `text-wrap: pretty` on paragraphs.
+- [x] **P3** Reading progress bar with a CSS scroll-driven animation, with the script as fallback.
+- [x] **P3** Speculation Rules to prefetch post links.
+- [x] **P3** Theme toggle with three states: light, dark, system.
+- [x] **P3** Truncate the last breadcrumb item (long post titles wrap on mobile).
 
 Done when: no visual regressions in light and dark mode at 375px, 768px and 1280px.
 

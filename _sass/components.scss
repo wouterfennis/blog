@@ -138,6 +138,17 @@ html {
   fill: currentcolor;
 }
 
+/* One icon per state (see _includes/header.html): half circle = system, sun = light, moon = dark. */
+.theme-toggle__icon {
+  display: none;
+}
+
+:root:not([data-theme]) .theme-toggle__icon--system,
+:root[data-theme="light"] .theme-toggle__icon--light,
+:root[data-theme="dark"] .theme-toggle__icon--dark {
+  display: block;
+}
+
 /* The GitHub mark is black; turn it white in dark mode */
 .social-link__icon[src$="github.svg"] {
   @include in-dark {
@@ -631,7 +642,7 @@ a.badge--lg {
     flex-direction: row;
   }
 
-  .post-tile--lead .post-tile__image-link {
+  .post-tile--lead .post-tile__media {
     display: flex;
     flex: 0 0 50%;
   }
@@ -843,6 +854,36 @@ a.badge--lg {
   background: var(--accent);
   transform: scaleX(0);
   transform-origin: left;
+}
+
+/* Where supported, the bar follows a scroll-driven animation on the post content: the `contain` range runs
+   from the content's top at the top of the viewport to its bottom at the bottom, the same measure as the
+   fallback in assets/js/post-enhancements.js (which skips the bar when this is supported). timeline-scope
+   lets the bar, outside the content, see the content's named timeline. */
+@supports (animation-timeline: view()) {
+  body {
+    timeline-scope: --post-reading;
+  }
+
+  .post > .post-content {
+    view-timeline: --post-reading block;
+  }
+
+  .reading-progress__bar {
+    animation: reading-progress linear both;
+    animation-timeline: --post-reading;
+    animation-range: contain;
+  }
+}
+
+@keyframes reading-progress {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
 }
 
 /* Contents list (shell in _layouts/post.html, filled by post-enhancements.js): a collapsible box before the

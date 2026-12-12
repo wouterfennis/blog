@@ -1,10 +1,12 @@
 // Post page extras, loaded by _layouts/post.html: the "On this page" contents list, heading anchors,
-// callout styling for Note/Tip/Important/Warning blockquotes, and the reading-progress bar.
+// callout styling for Note/Tip/Important/Warning blockquotes, and the reading-progress bar in browsers
+// without CSS scroll-driven animations (the others animate it in _sass/components.scss).
 (() => {
   const content = document.querySelector('.post-content');
   if (!content) return;
 
-  const bar = document.querySelector('.reading-progress__bar');
+  const cssProgress = window.CSS?.supports?.('animation-timeline: view()');
+  const bar = cssProgress ? null : document.querySelector('.reading-progress__bar');
   const headings = Array.from(content.querySelectorAll('h2[id]'));
   const tocLinks = [];
   // A heading counts as the current section once its top passes this line (below the sticky header).

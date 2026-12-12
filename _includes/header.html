@@ -29,10 +29,22 @@
             <a class="page-link{% if my_page.nav_active_layouts contains page.layout %} page-link--active{% endif %}" href="{{ my_page.url | relative_url }}"{% if is_current %} aria-current="page"{% endif %}>{{ my_page.title | escape }}</a>
             {%- endif -%}
           {%- endfor -%}
-          <button type="button" class="theme-toggle" aria-label="Switch to dark theme">
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          {%- comment -%}
+            Three states: system (no data-theme on <html>), light, dark. CSS shows the matching icon from the
+            data-theme attribute, which the inline script in head.html sets before first paint; the script
+            only keeps the label in sync.
+          {%- endcomment %}
+          <button type="button" class="theme-toggle" aria-label="Theme: system. Switch theme">
+            <svg class="theme-toggle__icon theme-toggle__icon--system" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
               <path d="M12 3a9 9 0 1 0 0 18V3z"/>
               <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/>
+            </svg>
+            <svg class="theme-toggle__icon theme-toggle__icon--light" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="12" r="4.5"/>
+              <path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <svg class="theme-toggle__icon theme-toggle__icon--dark" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/>
             </svg>
           </button>
         </div>
