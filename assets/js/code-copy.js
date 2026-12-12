@@ -1,4 +1,6 @@
 document.querySelectorAll('pre > code').forEach(function(codeEl) {
+  // Mermaid blocks are replaced by rendered diagrams, so a copy button would be left dangling.
+  if (codeEl.classList.contains('language-mermaid')) return;
   var btn = document.createElement('button');
   btn.textContent = 'Copy';
   btn.className = 'code-copy-btn';

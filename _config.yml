@@ -33,7 +33,6 @@ header_pages:
 
 # Minima theme settings
 minima:
-  skin: auto
   google_analytics: G-SZPGCBPM4T
   social_links:
     - { platform: github, user_url: "https://github.com/wouterfennis" }
@@ -98,4 +97,12 @@ exclude:
   - .github
   - vendor
   - docs
+  - plan
   - lighthouserc.json
+  - package.json
+  - package-lock.json
+  - CLAUDE.md
+  - CONTRIBUTING.md
+  - CHANGELOG.md
+  - VISUAL-REFRESH.md
+  - LICENSE

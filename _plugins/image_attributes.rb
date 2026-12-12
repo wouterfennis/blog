@@ -65,6 +65,9 @@ module ImageAttributes
     end
   end
 
+  # Start-of-frame markers hold the size: every 0xC0-0xCF except DHT (C4), JPG (C8) and DAC (CC).
+  JPEG_SOF = ((0xC0..0xCF).to_a - [0xC4, 0xC8, 0xCC]).freeze
+
   def jpeg_size(f)
     f.read(2)
     loop do
@@ -73,7 +76,7 @@ module ImageAttributes
 
       type = marker.getbyte(1)
       len = f.read(2).unpack1('n')
-      if [0xC0, 0xC1, 0xC2].include?(type)
+      if JPEG_SOF.include?(type)
         _precision, h, w = f.read(5).unpack('Cnn')
         return [w, h]
       end
