@@ -46,7 +46,7 @@ minima:
 google_analytics: G-SZPGCBPM4T
 
 # Contact for privacy requests, shown on /privacy/ (GDPR Article 13).
-privacy_email: ""
+privacy_email: "privacy@woutercompiles.it"
 
 # Pagination (optional, requires jekyll-paginate plugin)
 # paginate: 5
