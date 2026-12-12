@@ -1,4 +1,4 @@
-// Post page extras, loaded by _layouts/post.html: "On this page" contents, heading anchors,
+// Post page extras, loaded by _layouts/post.html: the "On this page" contents list, heading anchors,
 // callout styling for Note/Tip/Important/Warning blockquotes, and the reading-progress bar.
 (() => {
   const content = document.querySelector('.post-content');
@@ -10,16 +10,15 @@
   // A heading counts as the current section once its top passes this line (below the sticky header).
   const ACTIVE_OFFSET_PX = 120;
 
-  // Table of contents: only for longer posts with at least three sections.
-  if (headings.length >= 3) {
-    const nav = document.createElement('nav');
-    nav.className = 'toc is-ready';
-    nav.setAttribute('aria-label', 'On this page');
-    const title = document.createElement('p');
-    title.className = 'toc__title';
-    title.textContent = 'On this page';
-    const list = document.createElement('ul');
-    list.className = 'toc__list';
+  // Contents list: _layouts/post.html renders the <nav class="toc"> shell at build time for posts with at
+  // least three sections (no layout shift); this fills the list. Below 1100px it is a collapsed <details>
+  // before the content; from 1100px CSS moves it to a fixed side column, where it is always open.
+  const toc = document.querySelector('.toc');
+  if (toc && headings.length) {
+    const wide = window.matchMedia('(min-width: 1100px)');
+    const details = toc.querySelector('details');
+    const summary = toc.querySelector('summary');
+    const list = toc.querySelector('.toc__list');
     headings.forEach((h) => {
       const li = document.createElement('li');
       const a = document.createElement('a');
@@ -29,18 +28,32 @@
       list.appendChild(li);
       tocLinks.push(a);
     });
-    nav.append(title, list);
-    document.querySelector('article.post').appendChild(nav);
+
+    // In the side column the summary is only a title: keep the list open and out of the tab order.
+    const syncLayout = () => {
+      details.open = wide.matches;
+      summary.tabIndex = wide.matches ? -1 : 0;
+    };
+    summary.addEventListener('click', (e) => {
+      if (wide.matches) e.preventDefault();
+    });
+    wide.addEventListener('change', syncLayout);
+    syncLayout();
+    toc.classList.add('is-ready');
   }
 
-  // Heading anchors: a small link next to h2/h3 that appears on hover or keyboard focus.
+  // Heading anchors: a small link after each h2/h3 that appears on hover or keyboard focus.
+  // It sits next to the heading in a wrapper, not inside it, so the heading's accessible name stays clean.
   content.querySelectorAll('h2[id], h3[id]').forEach((h) => {
+    const wrap = document.createElement('div');
+    wrap.className = 'heading-wrap';
     const a = document.createElement('a');
     a.className = 'heading-anchor';
     a.href = `#${h.id}`;
     a.textContent = '#';
-    a.setAttribute('aria-label', 'Link to this section');
-    h.appendChild(a);
+    a.setAttribute('aria-label', `Link to section: ${h.textContent}`);
+    h.before(wrap);
+    wrap.append(h, a);
   });
 
   // Callouts: a blockquote that starts with **Note**, **Tip**, **Important** or **Warning** (optional colon).

@@ -40,6 +40,21 @@ layout: default
 
   {%- include series-box.html -%}
 
+  {%- comment -%}
+    Contents list shell for posts with at least three sections, rendered at build time so the box does not
+    push the content down after load (layout shift); post-enhancements.js fills the list. Keep the threshold
+    in step with that script.
+  {%- endcomment -%}
+  {%- assign _toc_sections = content | split: '<h2 id=' | size | minus: 1 -%}
+  {%- if _toc_sections >= 3 -%}
+  <nav class="toc" aria-label="Contents">
+    <details>
+      <summary class="toc__title">On this page</summary>
+      <ul class="toc__list"></ul>
+    </details>
+  </nav>
+  {%- endif %}
+
   <div class="post-content e-content">
     {{ content }}
   </div>

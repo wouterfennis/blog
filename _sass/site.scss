@@ -472,6 +472,7 @@ table th {
   position: absolute;
   top: 0.4rem;
   right: 0.4rem;
+  min-height: 1.5rem;
   padding: 0.2rem 0.55rem;
   font-size: 0.75rem;
   line-height: 1.4;
@@ -726,11 +727,20 @@ table th {
   font-size: 0.85rem;
 }
 
+/* Tag chips: at least 24px tall, so they meet the target size minimum (WCAG 2.5.8) */
 .post-tags__item {
+  display: flex;
+  align-items: center;
+  min-height: 1.5rem;
   border: 1px solid var(--border);
   color: var(--muted);
   border-radius: 1rem;
   padding: 0 0.6rem;
+}
+
+.post-tags__link {
+  margin: 0 -0.6rem;
+  padding: 0.15rem 0.6rem;
 }
 
 /* Images carry width/height attributes (layout stability); keep their aspect ratio when scaled down. */
@@ -817,8 +827,7 @@ table th {
 
 a:focus-visible,
 button:focus-visible,
-pre:focus-visible,
-.nav-trigger:focus-visible + label {
+pre:focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 2px;
 }
