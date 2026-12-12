@@ -84,6 +84,9 @@ Using the **minima** theme (`~> 2.5`) with a custom visual layer. Social links (
 - Fonts are system stacks (sans UI, serif article body); there are no web fonts to load.
 - Category badges use `_includes/category-badge.html`; a new category needs a tint in the `$categories` list and the `--cat-*` variables.
 - Posts get a reading-progress bar, a contents list and heading anchors from `assets/js/post-enhancements.js`.
+- Google Analytics loads only after opt-in consent: banner in `_includes/consent.html`, logic in `assets/js/consent.js`
+  (Global Privacy Control and Do Not Track count as a rejection), "Cookie settings" in the footer, details on `privacy.md`.
+  Update `privacy.md` and bump `VERSION` in `consent.js` when tracking changes, so visitors are asked again.
 
 ## Content conventions
 

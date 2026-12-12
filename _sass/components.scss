@@ -437,6 +437,8 @@ figure.highlight {
   .related-posts,
   .category-nav,
   .skip-link,
+  .consent,
+  .site-legal,
   .hero-image {
     display: none !important;
   }
@@ -731,4 +733,85 @@ a.badge--lg {
 
 .toc__list a[aria-current="true"] {
   font-weight: 600;
+}
+
+/* Consent banner (assets/js/consent.js): bottom card, equal-weight buttons, space kept free below the content */
+.consent {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  left: 1rem;
+  z-index: 90;
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 1rem 1.25rem;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow-hover);
+}
+
+.consent[hidden] {
+  display: none;
+}
+
+.consent__title {
+  margin: 0 0 0.4rem;
+  font-size: 1.05rem;
+}
+
+.consent__text,
+.consent__signal {
+  margin: 0 0 0.75rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.consent__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.consent__button {
+  flex: 1 1 8rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  font: inherit;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.consent__button:hover {
+  color: var(--bg);
+  background: var(--accent);
+}
+
+html.has-consent-banner {
+  scroll-padding-bottom: calc(var(--consent-height, 0px) + 2rem);
+}
+
+html.has-consent-banner body {
+  padding-bottom: calc(var(--consent-height, 0px) + 2rem);
+}
+
+.site-legal {
+  margin: 1rem 0 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.consent-settings {
+  padding: 0.3rem 0;
+  font: inherit;
+  color: inherit;
+  text-decoration: underline;
+  background: none;
+  border: 0;
+  cursor: pointer;
 }

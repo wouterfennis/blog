@@ -42,7 +42,11 @@ minima:
     - { platform: github, user_url: "https://github.com/wouterfennis" }
     - { platform: linkedin, user_url: "https://www.linkedin.com/in/wouter-fennis/" }
 
+# Loaded only after opt-in consent (_includes/consent.html, assets/js/consent.js).
 google_analytics: G-SZPGCBPM4T
+
+# Contact for privacy requests, shown on /privacy/ (GDPR Article 13).
+privacy_email: ""
 
 # Pagination (optional, requires jekyll-paginate plugin)
 # paginate: 5

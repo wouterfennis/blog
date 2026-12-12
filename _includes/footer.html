@@ -35,6 +35,11 @@
       </div>
     </div>
 
+    <p class="site-legal">
+      <a href="{{ '/privacy/' | relative_url }}">Privacy and cookies</a>
+      {%- if site.google_analytics %} · <button type="button" class="consent-settings" data-consent-open>Cookie settings</button>{% endif %}
+    </p>
+
     <p class="site-version"><small>v{{ site.data.version.number }}</small></p>
 
   </div>
