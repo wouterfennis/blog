@@ -17,9 +17,12 @@ You can reach me at [{{ site.privacy_email }}](mailto:{{ site.privacy_email }}) 
 ## What happens without your consent
 
 - **Hosting:** the site is hosted on GitHub Pages. GitHub processes technical data such as your IP address
-  to deliver the pages and keep the service secure. See the [GitHub General Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
+  to deliver the pages and keep the service secure, and is responsible for those server logs itself.
+  GitHub, Inc. is based in the United States and certified under the EU-US Data Privacy Framework.
+  See the [GitHub General Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
 - **Diagrams:** posts with diagrams load the Mermaid library from the jsDelivr CDN, which receives your IP
-  address to deliver the file. See the [jsDelivr privacy policy](https://www.jsdelivr.com/terms/privacy-policy-jsdelivr-net).
+  address to deliver the file. jsDelivr uses CDN providers with servers worldwide, including outside the EU.
+  See the [jsDelivr privacy policy](https://www.jsdelivr.com/terms/privacy-policy-jsdelivr-net).
 - **Your settings:** your theme (light or dark) and your cookie choice are stored in your own browser
   (`localStorage`). They are never sent to me or to anyone else.
 
@@ -34,6 +37,8 @@ visitors find the blog. Until then, no Google script is loaded and no Google coo
 - **Provider:** Google Ireland Limited, with Google LLC (United States) as sub-processor.
 - **Data:** pages you visit, the referring page, browser and device type, screen size and an approximate
   location derived from your IP address. Google Analytics 4 does not log or store IP addresses.
+  It also records how you use a page: scrolling to the end, clicks on links to other sites, file downloads,
+  plays of embedded videos, site searches and use of forms.
 - **Settings:** Google signals and ad personalisation are switched off. The data is not used for advertising
   and not combined with your Google account.
 - **Legal basis:** your consent (Article 6(1)(a) GDPR and Article 11.7a of the Dutch Telecommunications Act).
@@ -42,8 +47,11 @@ visitors find the blog. Until then, no Google script is loaded and no Google coo
 
 | Cookie | Set by | Purpose | Expires |
 | --- | --- | --- | --- |
-| `_ga` | Google Analytics | Distinguishes visitors with a random ID | 13 months |
-| `_ga_<container-id>` | Google Analytics | Keeps the session state | 13 months |
+| `_ga` | Google Analytics | Distinguishes visitors with a random ID | 13 months after your last visit |
+| `_ga_<container-id>` | Google Analytics | Keeps the session state | 13 months after your last visit |
+
+You are not required to give any personal data: if you reject analytics, the blog works exactly the same.
+I do not use your data for automated decision-making or profiling.
 
 ## Changing your choice
 
