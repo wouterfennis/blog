@@ -10,20 +10,15 @@
   // A heading counts as the current section once its top passes this line (below the sticky header).
   const ACTIVE_OFFSET_PX = 120;
 
-  // Contents list: only for longer posts with at least three sections. It sits right before the
-  // content (DOM and reading order) as a collapsible <details>; from 1100px CSS moves it to a fixed
-  // side column, where it is always open.
-  if (headings.length >= 3) {
+  // Contents list: _layouts/post.html renders the <nav class="toc"> shell at build time for posts with at
+  // least three sections (no layout shift); this fills the list. Below 1100px it is a collapsed <details>
+  // before the content; from 1100px CSS moves it to a fixed side column, where it is always open.
+  const toc = document.querySelector('.toc');
+  if (toc && headings.length) {
     const wide = window.matchMedia('(min-width: 1100px)');
-    const nav = document.createElement('nav');
-    nav.className = 'toc';
-    nav.setAttribute('aria-label', 'Contents');
-    const details = document.createElement('details');
-    const summary = document.createElement('summary');
-    summary.className = 'toc__title';
-    summary.textContent = 'On this page';
-    const list = document.createElement('ul');
-    list.className = 'toc__list';
+    const details = toc.querySelector('details');
+    const summary = toc.querySelector('summary');
+    const list = toc.querySelector('.toc__list');
     headings.forEach((h) => {
       const li = document.createElement('li');
       const a = document.createElement('a');
@@ -33,9 +28,6 @@
       list.appendChild(li);
       tocLinks.push(a);
     });
-    details.append(summary, list);
-    nav.appendChild(details);
-    content.before(nav);
 
     // In the side column the summary is only a title: keep the list open and out of the tab order.
     const syncLayout = () => {
@@ -47,6 +39,7 @@
     });
     wide.addEventListener('change', syncLayout);
     syncLayout();
+    toc.classList.add('is-ready');
   }
 
   // Heading anchors: a small link after each h2/h3 that appears on hover or keyboard focus.

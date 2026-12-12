@@ -740,7 +740,12 @@ a.badge--lg {
   transform-origin: left;
 }
 
-/* Contents list (post-enhancements.js): a collapsible box before the content, a fixed side column from 1100px */
+/* Contents list (shell in _layouts/post.html, filled by post-enhancements.js): a collapsible box before the
+   content, a fixed side column from 1100px. Until the script runs it keeps its space but stays invisible. */
+.toc:not(.is-ready) {
+  visibility: hidden;
+}
+
 .toc {
   margin: 0 0 1.5rem;
   padding: 0.5rem 1rem;
