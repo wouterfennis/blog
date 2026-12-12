@@ -19,7 +19,6 @@ $categories: programming, architecture, ci-cd, scrum;
   top: 0;
   z-index: 50;
   background: var(--header-bg);
-  -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   border-top: 3px solid var(--accent);
   border-bottom: 1px solid var(--border);
@@ -38,7 +37,7 @@ $categories: programming, architecture, ci-cd, scrum;
   font-weight: 600;
 }
 
-@media screen and (min-width: 601px) {
+@media screen and (width >= 601px) {
   .site-nav .trigger {
     display: flex;
     align-items: center;
@@ -46,7 +45,7 @@ $categories: programming, architecture, ci-cd, scrum;
   }
 }
 
-@media screen and (max-width: 600px) {
+@media screen and (width <= 600px) {
   .site-nav {
     background-color: var(--bg);
     border-color: var(--border);
@@ -98,7 +97,7 @@ html {
 .theme-toggle svg {
   width: 1rem;
   height: 1rem;
-  fill: currentColor;
+  fill: currentcolor;
 }
 
 /* The GitHub mark is black; turn it white in dark mode */
@@ -207,6 +206,7 @@ html {
 .callout--warning > p:first-child > strong:first-child { color: var(--cat-ci-cd-fg); }
 
 /* Article text: visible links, larger opening paragraph, selection colour */
+
 /* Minima paints rouge blocks #eef with a higher specificity; keep them on the theme surface. */
 div.highlighter-rouge,
 .highlighter-rouge .highlight,
@@ -214,7 +214,7 @@ figure.highlight {
   background: var(--surface);
 }
 
-.post-content a:not(.heading-anchor):not(.badge),
+.post-content a:not(.heading-anchor, .badge),
 .page-content p a:not(.badge),
 .site-footer p a {
   text-decoration: underline;
@@ -223,7 +223,7 @@ figure.highlight {
   text-underline-offset: 3px;
 }
 
-.post-content a:not(.heading-anchor):not(.badge):hover,
+.post-content a:not(.heading-anchor, .badge):hover,
 .page-content p a:not(.badge):hover,
 .site-footer p a:hover {
   text-decoration-thickness: 2px;
@@ -329,7 +329,7 @@ figure.highlight {
   box-shadow: var(--shadow-hover);
 }
 
-@media screen and (max-width: 600px) {
+@media screen and (width <= 600px) {
   .category-nav__link {
     flex-basis: auto;
   }
@@ -575,7 +575,7 @@ a.badge--lg {
   grid-column: 1 / -1;
 }
 
-@media screen and (min-width: 700px) {
+@media screen and (width >= 700px) {
   .post-tile--lead {
     flex-direction: row;
   }
@@ -685,7 +685,7 @@ a.badge--lg {
   display: none;
 }
 
-@media screen and (min-width: 1100px) {
+@media screen and (width >= 1100px) {
   .toc.is-ready {
     display: block;
     position: fixed;

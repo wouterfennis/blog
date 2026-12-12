@@ -1,3 +1,6 @@
+{%- comment -%}
+  Prints "N min read" for include.post_content at site.reading_speed words per minute (minimum 1).
+{%- endcomment -%}
 {%- assign _rt_words = include.post_content | number_of_words -%}
 {%- assign _rt_minutes = _rt_words | divided_by: site.reading_speed | round -%}
 {%- if _rt_minutes == 0 -%}{%- assign _rt_minutes = 1 -%}{%- endif -%}

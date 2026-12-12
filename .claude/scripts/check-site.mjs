@@ -6,9 +6,11 @@
 // and the presence of robots.txt, sitemap.xml, feed.xml and llms.txt.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
+import { readConfig } from './lib.mjs';
 
 const root = process.argv[2] ?? '_site';
-const siteUrl = 'https://woutercompiles.it';
+// Absolute URLs on this host count as internal links; the host comes from _config.yml.
+const siteUrl = readConfig().url.replace(/\/$/, '');
 
 if (!existsSync(root)) {
   console.error(`${root} not found. Build the site first: bundle exec jekyll build`);

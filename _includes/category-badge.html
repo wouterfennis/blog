@@ -1,3 +1,7 @@
+{%- comment -%}
+  Coloured category badge. Params: category (name, e.g. "CI CD"), link (true = link to the category page
+  when one exists). The colour comes from the badge--<slug> class; a new category needs a tint in _sass.
+{%- endcomment -%}
 {%- assign _cb_cat = include.category -%}
 {%- assign _cb_slug = _cb_cat | slugify -%}
 {%- assign _cb_label = site.category_labels[_cb_cat] | default: _cb_cat -%}
