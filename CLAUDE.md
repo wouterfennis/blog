@@ -53,6 +53,8 @@ mermaid: true                   # only when the body contains a mermaid code blo
 - `description` is the search snippet and social preview: do not copy the opening paragraph verbatim.
 - Categories mirror the original WordPress categories exactly (capitalised as shown above).
   `CI CD` is used without a hyphen (matching the original site's `/category/cicd/` slug).
+  Readers see it as `CI/CD`: `category_labels` in `_config.yml` maps front matter values to display names
+  for badges, breadcrumbs, "More in" navigation and `articleSection`.
 
 ## Permalink pattern
 

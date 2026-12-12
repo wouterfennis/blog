@@ -17,7 +17,8 @@ Jekyll::Hooks.register :posts, :post_render do |post|
     next block unless data['@type'] == 'BlogPosting'
 
     section = Array(post.data['categories']).first
-    data['articleSection'] = section if section
+    labels = post.site.config['category_labels'] || {}
+    data['articleSection'] = labels.fetch(section, section) if section
     if author.is_a?(Hash)
       data['publisher'] = { '@type' => 'Person', 'name' => author['name'], 'url' => about_url }
     end

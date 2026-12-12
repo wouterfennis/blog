@@ -8,7 +8,8 @@
   {%- assign _bc_cat = page.categories | first -%}
   {%- assign _bc_cat_page = site.pages | where: "category", _bc_cat | first -%}
   {%- if _bc_cat_page -%}
-    {%- assign _bc_names = _bc_names | push: _bc_cat -%}
+    {%- assign _bc_label = site.category_labels[_bc_cat] | default: _bc_cat -%}
+    {%- assign _bc_names = _bc_names | push: _bc_label -%}
     {%- assign _bc_urls = _bc_urls | push: _bc_cat_page.url -%}
   {%- endif -%}
   {%- assign _bc_names = _bc_names | push: page.title -%}
