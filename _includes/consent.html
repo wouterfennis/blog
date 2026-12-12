@@ -11,8 +11,11 @@
     choice at any time with "Cookie settings" at the bottom of every page.
     <a href="{{ '/privacy/' | relative_url }}">Privacy and cookies</a>
   </p>
-  <p class="consent__signal" hidden>
-    Your browser sends a Global Privacy Control or Do Not Track signal, so analytics stay off unless you accept here.
+  <p class="consent__signal consent__signal--gpc" hidden>
+    Your browser sends a Global Privacy Control signal, so analytics stay off unless you accept here.
+  </p>
+  <p class="consent__signal consent__signal--dnt" hidden>
+    Your browser asks not to be tracked. Analytics stay off unless you accept.
   </p>
   <div class="consent__actions">
     <button type="button" class="consent__button" data-consent="reject">Reject</button>

@@ -1,6 +1,7 @@
 // Opt-in consent for Google Analytics (GDPR/ePrivacy, CCPA/CPRA and other US state laws).
 // Nothing from Google loads until the visitor accepts. Reject is as easy as accept, the choice can be
-// changed at any time from the footer, and Global Privacy Control / Do Not Track count as a "no".
+// changed at any time from the footer. Global Privacy Control counts as a "no" (no banner);
+// Do Not Track has no legal weight, so those visitors see the banner with a note about their signal.
 (function() {
   var STORAGE_KEY = 'consent-analytics';
   var VERSION = 1;                                  // bump when the purposes change, to ask again
@@ -10,12 +11,13 @@
   var script = document.querySelector('script[data-ga-id]');
   var gaId = script ? script.getAttribute('data-ga-id') : '';
   var banner = document.getElementById('consent-banner');
-  var signalNote = banner && banner.querySelector('.consent__signal');
+  var gpcNote = banner && banner.querySelector('.consent__signal--gpc');
+  var dntNote = banner && banner.querySelector('.consent__signal--dnt');
   var opener = null;
   var loaded = false;
 
-  var browserSaysNo = navigator.globalPrivacyControl === true ||
-    navigator.doNotTrack === '1' || window.doNotTrack === '1';
+  var gpc = navigator.globalPrivacyControl === true;
+  var dnt = navigator.doNotTrack === '1' || window.doNotTrack === '1';
 
   function readChoice() {
     try {
@@ -87,7 +89,8 @@
 
   function showBanner(fromSettings) {
     if (!banner) return;
-    if (signalNote) signalNote.hidden = !browserSaysNo;
+    if (gpcNote) gpcNote.hidden = !gpc;
+    if (dntNote) dntNote.hidden = !dnt || gpc;
     banner.hidden = false;
     setBannerSpace(true);
     if (fromSettings) banner.querySelector('[data-consent]').focus();
@@ -120,5 +123,5 @@
 
   var choice = readChoice();
   if (choice === 'granted') loadAnalytics();
-  else if (choice === null && !browserSaysNo) showBanner(false);
+  else if (choice === null && !gpc) showBanner(false);
 })();

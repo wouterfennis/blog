@@ -48,8 +48,10 @@ visitors find the blog. Until then, no Google script is loaded and no Google coo
 ## Changing your choice
 
 - Use **Cookie settings** at the bottom of every page to accept or reject at any time. Rejecting deletes the Google Analytics cookies.
-- If your browser sends a **Global Privacy Control** or **Do Not Track** signal, I treat it as a rejection and
-  do not show the banner. You can still accept through Cookie settings.
+- If your browser sends a **Global Privacy Control** signal, I treat it as a rejection and do not show the banner.
+  You can still accept through Cookie settings.
+- If your browser sends **Do Not Track**, the banner mentions it and analytics stay off unless you accept.
+  Nothing is loaded before you choose either way.
 - Your choice is remembered for 12 months, after which the banner asks again.
 
 ## Your rights
