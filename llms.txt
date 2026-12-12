@@ -15,6 +15,7 @@ GitHub: {{ site.author.github }}
 
 - [About]({{ '/about/' | absolute_url }}): Who Wouter Fennis is and what this blog covers.
 - [Wouter's Projects]({{ '/projects/' | absolute_url }}): Personal and open-source projects.
+- [Topics]({{ '/topics/' | absolute_url }}): Categories and the most used tags.
 - [Archive]({{ '/archive/' | absolute_url }}): Full chronological list of every post.
 - [RSS Feed]({{ '/feed.xml' | absolute_url }}): Full-content feed of all posts.
 
@@ -25,9 +26,11 @@ GitHub: {{ site.author.github }}
 - [Scrum]({{ '/category/scrum/' | absolute_url }})
 - [Architecture]({{ '/category/architecture/' | absolute_url }})
 
-## Recent posts
+## Posts
 
-{% for post in site.posts limit: 10 -%}
+Every post is also available as plain Markdown: add `index.md` to its URL.
+
+{% for post in site.posts -%}
 - [{{ post.title }}]({{ post.url | absolute_url }}): {{ post.description }}
 {% endfor %}
 ## Optional

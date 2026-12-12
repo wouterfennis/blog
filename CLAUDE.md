@@ -14,7 +14,7 @@ _config.yml      # Jekyll site configuration (theme, plugins, permalink pattern,
 _data/           # theme.yml (page background), version.yml (release-please), authors.yml
 _layouts/        # Page templates; each starts with a comment describing it
 _includes/       # Partials (header, head, badges, tiles, breadcrumbs, related posts, ...)
-_plugins/        # Build hooks: image sizes + lazy loading, tag pages, linked JSON-LD graph (structured_data.rb), raw Markdown for llms-full.txt, Mermaid SVGs
+_plugins/        # Build hooks: image sizes + lazy loading, tag pages, linked JSON-LD graph (structured_data.rb), raw Markdown (llms-full.txt and a Markdown copy per post), Mermaid SVGs
 _sass/           # site.scss (tokens, base styles) and components.scss; assets/main.scss imports them
 assets/js/       # site-nav (mobile menu), theme-toggle, consent, code-copy, post-enhancements, diagram-viewer
 assets/diagrams/ # Mermaid diagrams rendered to SVG by `npm run diagrams` (committed, named after the source hash)
@@ -147,6 +147,7 @@ Token-saving scripts (`.claude/scripts/`, zero-token deterministic work):
 `npm run check:site` crawls the built `_site` (links, images, titles, descriptions, H1, JSON-LD, sitemap),
 `npm run diagrams` renders new or changed Mermaid diagrams to `assets/diagrams/` with the installed Chrome (`-- --force` re-renders all),
 `npm run check:diagrams` fails when a diagram SVG is missing or unused,
+`node .claude/scripts/indexnow.mjs --dry-run` shows what the deploy job submits to IndexNow,
 `npm run images:optimize` converts PNG/JPEG over 300 KB (front matter images to JPEG, others to WebP) and updates references.
 `settings.json` denies reads of `node_modules`, `_site`, `vendor`, `.bundle` and the lock files.
 

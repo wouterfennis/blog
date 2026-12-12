@@ -67,11 +67,13 @@ here. Keep `faq:` anyway: the questions and answers are visible on the page and 
 
 | File | Purpose |
 | --- | --- |
-| `robots.txt` | Crawler policy: search and answer bots allowed, bulk training crawlers blocked |
+| `robots.txt` | Crawler policy: search, answer and user-triggered bots allowed, bulk training crawlers blocked |
 | `sitemap.xml` | `jekyll-sitemap`; contains posts, categories, tags, projects and pages (not 404 or the llms files) |
 | `feed.xml` | `jekyll-feed`, full content, advertised in the page head |
-| `llms.txt` | Generated from the site by `llms.txt` (Liquid): key pages, categories and the 10 latest posts |
+| `llms.txt` | Generated from the site by `llms.txt` (Liquid): key pages, categories and every post |
 | `llms-full.txt` | Generated; the full Markdown of every post, using `_plugins/raw_markdown.rb` |
+| `<post url>index.md` | Markdown copy of each post with a short header, written by `_plugins/raw_markdown.rb` and linked from the post head with `rel="alternate" type="text/markdown"` |
+| `<key>.txt` | IndexNow key (`indexnow_key` in `_config.yml`); the `indexnow` job in `deploy.yml` submits the sitemap URLs after each deploy (`.claude/scripts/indexnow.mjs`) |
 
 ## Content structure
 

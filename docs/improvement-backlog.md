@@ -118,11 +118,11 @@ Done when: Google's Rich Results Test and the Schema.org validator report no err
 
 Branch `feat/ai-discovery`, commit type `feat:`.
 
-- [ ] **P2** Publish a Markdown version of each post (`/…/slug/index.md`, reusing `_plugins/raw_markdown.rb`) and add
+- [x] **P2** Publish a Markdown version of each post (`/…/slug/index.md`, reusing `_plugins/raw_markdown.rb`) and add
   `<link rel="alternate" type="text/markdown">` to the post head.
-- [ ] **P2** `llms.txt`: list all posts instead of the latest 10.
-- [ ] **P2** Add an IndexNow ping to `deploy.yml` (key file in the site root).
-- [ ] **P3** `robots.txt`: consider `DuckAssistBot`, `MistralAI-User` and `Meta-ExternalFetcher`.
+- [x] **P2** `llms.txt`: list all posts instead of the latest 10.
+- [x] **P2** Add an IndexNow ping to `deploy.yml` (key file in the site root).
+- [x] **P3** `robots.txt`: consider `DuckAssistBot`, `MistralAI-User` and `Meta-ExternalFetcher`.
 - [ ] Manual, no code: verify the site in Bing Webmaster Tools and submit the sitemap.
 
 Done when: `/…/slug/index.md` is served for every post and the IndexNow step succeeds on deploy.

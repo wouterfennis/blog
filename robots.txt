@@ -54,6 +54,15 @@ Allow: /
 User-agent: Applebot
 Allow: /
 
+User-agent: DuckAssistBot
+Allow: /
+
+User-agent: MistralAI-User
+Allow: /
+
+User-agent: Meta-ExternalFetcher
+Allow: /
+
 # Blocked: these are primarily bulk dataset scrapers for model
 # training with no direct citation/traffic benefit back to the site.
 # Remove these blocks any time you change your mind — it's a policy

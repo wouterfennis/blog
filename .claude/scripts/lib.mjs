@@ -1,4 +1,4 @@
-// Shared helpers for the blog scripts (check-post, check-site, posts-index, render-diagrams).
+// Shared helpers for the blog scripts (check-post, check-site, posts-index, render-diagrams, indexnow).
 // Front matter and _config.yml are parsed with js-yaml's CORE schema: like Jekyll's YAML it supports
 // lists, multi-line values and booleans, but dates stay strings ("2025-01-31"), which is what the checks compare.
 import { createHash } from 'node:crypto';
@@ -93,4 +93,9 @@ export function diagramPlan(hashes, existingFiles) {
     missing: wanted.filter((f) => !existingFiles.includes(f)),
     unused: existingFiles.filter((f) => f.endsWith('.svg') && !wanted.includes(f)),
   };
+}
+
+// The <loc> URLs in a sitemap.xml (used by indexnow.mjs).
+export function sitemapUrls(xml) {
+  return [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].trim());
 }
