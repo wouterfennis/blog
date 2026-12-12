@@ -1,4 +1,4 @@
-// ESLint flat config: browser scripts in assets/js, Node scripts and the hook in .claude.
+// ESLint flat config: browser scripts in assets/js, Node scripts and the hook in .claude, CommonJS configs (.pa11yci.cjs).
 import js from '@eslint/js';
 import globals from 'globals';
 
@@ -12,6 +12,10 @@ export default [
   {
     files: ['**/*.mjs'],
     languageOptions: { ecmaVersion: 2024, sourceType: 'module', globals: globals.node },
+  },
+  {
+    files: ['**/*.cjs'],
+    languageOptions: { ecmaVersion: 2024, sourceType: 'commonjs', globals: globals.node },
   },
   {
     rules: {

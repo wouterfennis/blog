@@ -176,8 +176,8 @@ Done when: no visual regressions in light and dark mode at 375px, 768px and 1280
 
 Branch `ci/quality-gates`, commit type `ci:`. Last, after the fixes above, so the new gates pass.
 
-- [ ] **P2** Add `pa11y-ci` or axe to `.github/workflows/site-checks.yml`.
-- [ ] **P3** Raise the Lighthouse performance threshold to 0.9 and add LCP/CLS assertions in `lighthouserc.json`.
+- [x] **P2** Add `pa11y-ci` or axe to `.github/workflows/site-checks.yml`.
+- [x] **P3** Raise the Lighthouse performance threshold to 0.9 and add LCP/CLS assertions in `lighthouserc.json`.
 
 Done when: the workflow is green on `main` with the new thresholds.
 

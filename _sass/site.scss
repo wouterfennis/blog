@@ -227,6 +227,11 @@ pre code,
   border-radius: 8px;
 }
 
+/* minima gives tables a fixed grey text colour (#3f3f3f), unreadable in dark mode: use the theme text colour. */
+table {
+  color: var(--text);
+}
+
 table th {
   background-color: var(--surface);
 }

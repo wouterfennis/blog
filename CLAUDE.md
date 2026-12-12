@@ -28,7 +28,7 @@ about.md         # About page
     deploy.yml          # Build + deploy to GitHub Pages on push to main
     code-quality.yml    # ESLint, Stylelint and tests (npm run lint:js, lint:css, test)
     sonarqube.yml       # SonarQube Cloud analysis with test coverage (config: sonar-project.properties)
-    site-checks.yml     # PR: build, check:site, check:post, Lighthouse CI
+    site-checks.yml     # PR: build, check:site, check:post, pa11y-ci, Lighthouse CI
     markdownlint.yml    # Markdown lint on push and pull request
     release-please.yml  # Release PR and versioning
   dependabot.yml # Monthly grouped dependency update PRs (npm, gems, actions)
@@ -145,6 +145,7 @@ Token-saving scripts (`.claude/scripts/`, zero-token deterministic work):
 `npm run check:post -- <path>` lists checklist violations for one post (exit 1 when any),
 `npm run posts:index` prints one line per post (date-slug, categories, title, tags),
 `npm run check:site` crawls the built `_site` (links, images, titles, descriptions, H1, JSON-LD, sitemap),
+`npm run serve:site` serves `_site` on port 4001 and `npm run check:a11y` then tests every sitemap URL with pa11y-ci (axe + HTML_CodeSniffer, WCAG 2 AA, config `.pa11yci.cjs`; set `CHROME_PATH` to your Chrome),
 `npm run diagrams` renders new or changed Mermaid diagrams to `assets/diagrams/` with the installed Chrome (`-- --force` re-renders all),
 `npm run check:diagrams` fails when a diagram SVG is missing or unused,
 `node .claude/scripts/indexnow.mjs --dry-run` shows what the deploy job submits to IndexNow,
@@ -165,4 +166,4 @@ Commands: `npm run lint:md` (also runs automatically via a hook after Markdown e
 - A value used in more than one place gets a single source (`_config.yml`, `_data/`, or the `category/` pages), never a copy.
 - Plugin changes come with a test in `test/`; fixtures are generated with sharp (see the test file header).
 
-CI: `.github/workflows/code-quality.yml` runs the linters and tests on every pull request and push to `main`; `.github/workflows/sonarqube.yml` sends the code and coverage to SonarQube Cloud (project `wouterfennis_blog` in the `wouterfennis` organization, the same as TimeForCode; needs the `SONAR_TOKEN` secret); `.github/workflows/site-checks.yml` runs on every pull request (`check:diagrams`, build, `check:site`, `check:post` on changed posts and Lighthouse CI with the thresholds in `lighthouserc.json`). More background in `docs/`.
+CI: `.github/workflows/code-quality.yml` runs the linters and tests on every pull request and push to `main`; `.github/workflows/sonarqube.yml` sends the code and coverage to SonarQube Cloud (project `wouterfennis_blog` in the `wouterfennis` organization, the same as TimeForCode; needs the `SONAR_TOKEN` secret); `.github/workflows/site-checks.yml` runs on every pull request (`check:diagrams`, build, `check:site`, `check:post` on changed posts, `check:a11y` and Lighthouse CI with the thresholds in `lighthouserc.json`: performance 0.9, LCP 2.5 s, CLS 0.1). More background in `docs/`.
