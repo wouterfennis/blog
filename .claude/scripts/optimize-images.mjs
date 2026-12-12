@@ -3,8 +3,9 @@
 // social network renders WebP previews. Images only used inside posts become WebP. GIF and SVG are skipped.
 // Usage: npm run images:optimize [-- --min-kb 300 --max-width 1600] [-- path/to/image.png ...]
 import { readFileSync, readdirSync, statSync, writeFileSync, unlinkSync } from 'node:fs';
-import { join, parse } from 'node:path';
+import { join } from 'node:path';
 import sharp from 'sharp';
+import { imagePlan } from './lib.mjs';
 
 const args = process.argv.slice(2);
 const opt = (name, fallback) => {
@@ -18,31 +19,35 @@ const walk = (dir, out = []) => {
   for (const f of readdirSync(dir)) {
     const p = join(dir, f);
     if (statSync(p).isDirectory()) walk(p, out);
-    else out.push(p.replace(/\\/g, '/'));
+    else out.push(p.replaceAll('\\', '/'));
   }
   return out;
 };
 
 const candidates = (args.length ? args : walk('assets/images'))
-  .map((p) => p.replace(/\\/g, '/'))
+  .map((p) => p.replaceAll('\\', '/'))
   .filter((p) => /\.(png|jpe?g)$/i.test(p) && statSync(p).size > minKb * 1024);
 
 const textFiles = ['_posts', '_projects', '_layouts', '_includes', '.']
   .flatMap((d) => (d === '.' ? readdirSync('.').filter((f) => f.endsWith('.md')) : walk(d).filter((f) => /\.(md|html)$/.test(f))));
 
-for (const file of candidates) {
-  const publicPath = `/${file}`;
-  const isFrontMatterImage = textFiles.some((t) => new RegExp(`^image:\\s*${publicPath.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*$`, 'm').test(readFileSync(t, 'utf8')));
-  const target = isFrontMatterImage ? 'jpeg' : 'webp';
-  const ext = isFrontMatterImage ? '.jpg' : '.webp';
-  const outFile = join(parse(file).dir, parse(file).name + ext).replace(/\\/g, '/');
-  if (outFile === file) continue;
+// JPEG for front matter images, WebP for the rest (see imagePlan in lib.mjs).
+const texts = textFiles.map((t) => readFileSync(t, 'utf8'));
+const plan = candidates.map((file) => imagePlan(file, texts)).filter(Boolean);
 
-  const before = statSync(file).size;
+const convert = ({ file, outFile, jpeg }) => {
   let pipeline = sharp(file).rotate().resize({ width: maxWidth, withoutEnlargement: true });
-  if (target === 'jpeg') pipeline = pipeline.flatten({ background: '#ffffff' }).jpeg({ quality: 82, mozjpeg: true });
+  if (jpeg) pipeline = pipeline.flatten({ background: '#ffffff' }).jpeg({ quality: 82, mozjpeg: true });
   else pipeline = pipeline.webp({ quality: 80 });
-  await pipeline.toFile(outFile);
+  return pipeline.toFile(outFile);
+};
+
+// Conversions run in parallel (sharp queues them on its own thread pool); the references are
+// rewritten one image at a time afterwards, because several images can share a text file.
+await Promise.all(plan.map(convert));
+
+for (const { file, publicPath, outFile } of plan) {
+  const before = statSync(file).size;
   const after = statSync(outFile).size;
 
   let touched = 0;

@@ -57,12 +57,12 @@
   });
 
   // Callouts: a blockquote that starts with **Note**, **Tip**, **Important** or **Warning** (optional colon).
-  const calloutKinds = ['note', 'tip', 'important', 'warning'];
+  const calloutKinds = new Set(['note', 'tip', 'important', 'warning']);
   content.querySelectorAll('blockquote').forEach((q) => {
     const lead = q.querySelector('p > strong:first-child');
-    if (!lead || lead.parentElement !== q.firstElementChild) return;
+    if (lead?.parentElement !== q.firstElementChild) return;
     const kind = lead.textContent.replace(/:$/, '').trim().toLowerCase();
-    if (calloutKinds.includes(kind)) q.classList.add('callout', `callout--${kind}`);
+    if (calloutKinds.has(kind)) q.classList.add('callout', `callout--${kind}`);
   });
 
   let ticking = false;

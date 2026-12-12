@@ -1,6 +1,7 @@
 # Tests for _plugins/image_attributes.rb: image size detection per format and the lazy/eager rules.
 # Run: npm run test:ruby   (or: bundle exec ruby -Itest test/image_attributes_test.rb)
 # Fixtures in test/fixtures/images are 37x21 images generated with sharp, one per supported encoding.
+require 'stringio'
 require_relative 'test_helper'
 require_relative '../_plugins/image_attributes'
 
@@ -53,5 +54,18 @@ class ImageAttributesTest < Minitest::Test
     first, second = ImageAttributes.process(SITE, tile * 2, false).scan(/<img[^>]*>/)
     refute_includes first, 'loading='
     assert_includes second, 'loading="lazy"'
+  end
+
+  # The post image and the tile each have their own "first" (a related-posts tile below the content).
+  def test_first_tile_after_the_post_images_is_still_eager
+    tile = '<img class="post-tile__image" src="/images/sample.png">'
+    html = %(<div class="post-content"><img src="/images/sample.png"><img src="/images/sample.jpg">#{tile * 2}</div>)
+    images = ImageAttributes.process(SITE, html, true).scan(/<img[^>]*>/)
+    assert_equal [false, true, false, true], images.map { |img| img.include?('loading="lazy"') }
+  end
+
+  def test_unknown_formats_get_no_size
+    assert_nil ImageAttributes.read_size(StringIO.new('<svg/>'), '.svg')
+    assert_nil ImageAttributes.webp_size(StringIO.new('RIFF....WEBPXXXX' + ("\0" * 14)))
   end
 end

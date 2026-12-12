@@ -4,40 +4,54 @@
 module ImageAttributes
   IMG_TAG = /<img\b[^>]*>/i
 
-  module_function
+  extend self
+
+  LAZY = ' loading="lazy" decoding="async"'
 
   def process(site, output, in_post)
     content_start = output.index('class="post-content') || output.index('class="page-content')
-    first_in_content_done = false
-    first_tile_done = false
+    # The first image of each kind stays eager; the flag flips once that image has been seen.
+    eager_left = { content: true, tile: true }
 
     output.gsub(IMG_TAG) do |tag|
+      # Read the position first: the regexes below overwrite Regexp.last_match.
       pos = Regexp.last_match.begin(0)
       src = tag[/\bsrc="([^"]+)"/i, 1]
-      next tag unless src && src.start_with?('/') && !src.start_with?('//')
+      next tag unless local?(src)
 
-      extra = +''
-      unless tag =~ /\bwidth=/i
-        size = dimensions(site, src)
-        extra << %( width="#{size[0]}" height="#{size[1]}") if size
-      end
-
-      unless tag =~ /\bloading=/i
-        in_content = content_start && pos > content_start
-        is_tile = tag.include?('post-tile__image')
-        eager = false
-        if in_content && in_post && !first_in_content_done
-          first_in_content_done = true
-          eager = true
-        elsif is_tile && !first_tile_done
-          first_tile_done = true
-          eager = true
-        end
-        lazy = !eager && (is_tile || (in_content && in_post))
-        extra << ' loading="lazy" decoding="async"' if lazy
-      end
-
+      in_post_content = in_post && content_start && pos > content_start
+      extra = size_attributes(site, tag, src) + loading_attributes(tag, in_post_content, eager_left)
       extra.empty? ? tag : tag.sub(/\s*\/?>\z/) { |m| "#{extra}#{m}" }
+    end
+  end
+
+  # Only site-relative images (/assets/...) can be measured; protocol-relative //host/... cannot.
+  def local?(src)
+    src&.start_with?('/') && !src.start_with?('//')
+  end
+
+  def size_attributes(site, tag, src)
+    return '' if tag =~ /\bwidth=/i
+
+    size = dimensions(site, src)
+    size ? %( width="#{size[0]}" height="#{size[1]}") : ''
+  end
+
+  # Post images and post tiles load lazily, except the first of each (the likely LCP element).
+  def loading_attributes(tag, in_post_content, eager_left)
+    return '' if tag =~ /\bloading=/i
+
+    is_tile = tag.include?('post-tile__image')
+    if in_post_content && eager_left[:content]
+      eager_left[:content] = false
+      ''
+    elsif is_tile && eager_left[:tile]
+      eager_left[:tile] = false
+      ''
+    elsif is_tile || in_post_content
+      LAZY
+    else
+      ''
     end
   end
 
@@ -62,6 +76,8 @@ module ImageAttributes
       jpeg_size(f)
     when '.webp'
       webp_size(f)
+    else
+      nil # SVG and other formats: no size attributes
     end
   end
 
@@ -95,6 +111,8 @@ module ImageAttributes
       w = header[24, 3].unpack('C3')
       h = header[27, 3].unpack('C3')
       [(w[0] | (w[1] << 8) | (w[2] << 16)) + 1, (h[0] | (h[1] << 8) | (h[2] << 16)) + 1]
+    else
+      nil # not a WebP variant we know
     end
   end
 end
