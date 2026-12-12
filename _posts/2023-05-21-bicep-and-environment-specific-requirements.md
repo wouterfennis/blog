@@ -5,7 +5,7 @@ description: "Using environment stage variables in Bicep to manage environment-s
 date: 2023-05-21
 last_modified_at: 2026-10-12
 categories: [CI CD]
-image: /assets/images/2023/05/bicep.png
+image: /assets/images/2023/05/bicep.jpg
 tags: [azure, bicep, deployment, environments, infrastructure as code, json, parameters]
 faq:
   - question: "How do you handle environment-specific settings in Bicep?"
@@ -16,7 +16,7 @@ faq:
 
 Infrastructure as code, the eternal promise of stability, shared understanding and high maintainability. Often it starts out that way. You start writing the first components, tie them together in a Bicep template. It runs excellently in the development environment. Just one click away from rolling it out in other environments. But then you realize you can't.
 
-![Azure Bicep logo: a blue hexagon with a mechanical arm]({{ '/assets/images/2023/05/bicep.png' | relative_url }})
+![Azure Bicep logo: a blue hexagon with a mechanical arm]({{ '/assets/images/2023/05/bicep.jpg' | relative_url }})
 
 You have to restrict access way more on production, and you forgot to turn on the back-up strategy that isn't needed on dev. Did I tell you the landscape in production has to be zone redundant as well?
 

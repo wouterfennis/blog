@@ -528,16 +528,20 @@ figure.highlight {
   }
 }
 
-/* Banner: dark variant swaps in with the theme */
-.hero-image .hero-image__img--dark {
+/* Home banner (_layouts/home.html): the auto <picture> follows the OS scheme; a force picture (lazy,
+   so not downloaded while hidden) replaces it only when the header toggle overrides the OS scheme. */
+.hero-image__force {
   display: none;
 }
 
-.hero-image {
-  @include in-dark {
-    .hero-image__img--light { display: none; }
-    .hero-image__img--dark { display: block; }
-  }
+@media (prefers-color-scheme: dark) {
+  [data-theme="light"] .hero-image__auto { display: none; }
+  [data-theme="light"] .hero-image__force--light { display: block; }
+}
+
+@media (prefers-color-scheme: light) {
+  [data-theme="dark"] .hero-image__auto { display: none; }
+  [data-theme="dark"] .hero-image__force--dark { display: block; }
 }
 
 .hero-image img {

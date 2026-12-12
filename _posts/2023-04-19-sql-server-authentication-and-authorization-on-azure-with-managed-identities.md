@@ -5,7 +5,7 @@ description: "How to secure Azure SQL Server databases by adding Managed Identit
 date: 2023-04-19
 last_modified_at: 2026-10-12
 categories: [CI CD, Programming]
-image: /assets/images/2023/04/Azure-SQL-MI.png
+image: /assets/images/2023/04/Azure-SQL-MI.jpg
 tags: [authentication, authorization, azure, azure devops, managed identities, powershell, security, sql server]
 faq:
   - question: "Can I use a managed identity to connect to SQL Server on Azure?"
@@ -16,7 +16,7 @@ faq:
 
 Deploying infrastructure to Azure is easy enough these days with Azure Powershell, CLI or [Bicep](/2023/05/21/bicep-and-environment-specific-requirements/). Making interactions between infrastructure components secure is also facilitated in Azure with Managed Identities for example. Databases however, often have their own authentication and authorization internally which is out of reach for Bicep and ARM templates. How can you secure your dynamically created SQL Server databases in Azure?
 
-![Azure icons for SQL Server and Managed Identity side by side]({{ '/assets/images/2023/04/Azure-SQL-MI.png' | relative_url }})
+![Azure icons for SQL Server and Managed Identity side by side]({{ '/assets/images/2023/04/Azure-SQL-MI.jpg' | relative_url }})
 
 ## Key takeaways
 

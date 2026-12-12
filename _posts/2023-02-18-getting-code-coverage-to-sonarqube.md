@@ -6,7 +6,7 @@ date: 2023-02-18
 last_modified_at: 2026-10-12
 categories: [CI CD]
 tags: [sonarqube, code coverage, azure devops, .net, c#, unit tests, yaml, ci cd]
-image: /assets/images/2023/02/Sonarqube.webp
+image: /assets/images/2023/02/Sonarqube.jpg
 faq:
   - question: "Why does SonarQube show no code coverage in my Azure DevOps pipeline?"
     answer: "SonarQube does not calculate coverage itself. The coverage report has to be created while the unit tests run, and SonarQube has to be pointed to the folder where the build stores it. Most of the time the files are written somewhere other than where SonarQube is looking."
@@ -16,7 +16,7 @@ faq:
 
 You finally managed to get your first SonarQube analysis published to the SonarQube server. You've been writing C# code all day and anxiously you navigate to the report to see how your initial coding is being rated. You see some minor code smells, perhaps a major issue that is being exaggerated. But the thing that really stands out is the metric below:
 
-![SonarQube logo]({{ '/assets/images/2023/02/Sonarqube.webp' | relative_url }})
+![SonarQube logo]({{ '/assets/images/2023/02/Sonarqube.jpg' | relative_url }})
 
 ![SonarQube no coverage showing up in report.]({{ '/assets/images/2023/02/SonarQube-no-coverage.png' | relative_url }})
 
