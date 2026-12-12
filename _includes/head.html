@@ -1,14 +1,15 @@
 {%- comment -%}
   Document head: meta tags, SEO tags (jekyll-seo-tag), stylesheet, favicon and feed link.
   Analytics are not loaded here: see _includes/consent.html (opt-in only).
-  The theme-color values come from _data/theme.yml; data-light/data-dark let scripts switch them.
+  The theme-color values come from _data/theme.yml; data-light/data-dark let scripts switch them, and
+  data-scheme lets theme-toggle.js restore the media queries when the visitor goes back to the system theme.
 {%- endcomment -%}
 {%- assign _theme_bg = site.data.theme.background -%}
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="{{ _theme_bg.light }}" media="(prefers-color-scheme: light)" data-light="{{ _theme_bg.light }}" data-dark="{{ _theme_bg.dark }}">
-  <meta name="theme-color" content="{{ _theme_bg.dark }}" media="(prefers-color-scheme: dark)" data-light="{{ _theme_bg.light }}" data-dark="{{ _theme_bg.dark }}">
+  <meta name="theme-color" content="{{ _theme_bg.light }}" media="(prefers-color-scheme: light)" data-scheme="light" data-light="{{ _theme_bg.light }}" data-dark="{{ _theme_bg.dark }}">
+  <meta name="theme-color" content="{{ _theme_bg.dark }}" media="(prefers-color-scheme: dark)" data-scheme="dark" data-light="{{ _theme_bg.light }}" data-dark="{{ _theme_bg.dark }}">
   {%- comment -%}
     Applies a saved theme choice before the stylesheet loads, so a visitor who picked a theme
     never sees a flash of the other one. Must stay inline and synchronous; see assets/js/theme-toggle.js.

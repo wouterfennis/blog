@@ -24,6 +24,14 @@
 
     <script src="{{ '/assets/js/site-nav.js' | relative_url }}" defer></script>
     <script src="{{ '/assets/js/theme-toggle.js' | relative_url }}" defer></script>
+    {%- comment -%}
+      Speculation Rules: prefetch a post (URLs start with the year, /YYYY/...) when the visitor hovers or
+      focuses its link ("moderate"), so it opens almost instantly. Prefetch only fetches the HTML; no
+      scripts run and analytics stay untouched. Browsers without support ignore this block.
+    {%- endcomment %}
+    <script type="speculationrules">
+      {"prefetch": [{"where": {"href_matches": "{{ site.baseurl }}/(\\d{4})/*"}, "eagerness": "moderate"}]}
+    </script>
 
   </body>
 

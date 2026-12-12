@@ -1,15 +1,18 @@
 {%- comment -%}
   Post card for lists. Params: post, heading_level (default "h2"), lead (true = full-width first tile).
-  The image link is hidden from assistive tech because the title link goes to the same place.
+  The whole card is clickable through one link: the title link stretches over the card with ::after
+  (_sass/site.scss), so screen readers and keyboards meet a single link per post. The text is the post's
+  front matter description (written as the search snippet), with the excerpt as fallback.
 {%- endcomment -%}
 {%- assign _pt_post = include.post -%}
 {%- assign _pt_heading = include.heading_level | default: "h2" -%}
 {%- assign _pt_date_format = site.minima.date_format | default: "%b %-d, %Y" -%}
+{%- assign _pt_text = _pt_post.description | default: _pt_post.excerpt | strip_html | truncatewords: 30 -%}
 <article class="post-tile{% if include.lead %} post-tile--lead{% endif %}">
   {%- if _pt_post.image -%}
-  <a href="{{ _pt_post.url | relative_url }}" class="post-tile__image-link" tabindex="-1" aria-hidden="true">
+  <div class="post-tile__media">
     <img src="{{ _pt_post.image | relative_url }}" alt="" class="post-tile__image" loading="lazy" decoding="async">
-  </a>
+  </div>
   {%- endif -%}
   <div class="post-tile__body">
     {%- assign _pt_cat = _pt_post.categories | first -%}
@@ -18,6 +21,6 @@
     <{{ _pt_heading }} class="post-tile__title">
       <a class="post-link" href="{{ _pt_post.url | relative_url }}">{{ _pt_post.title | escape }}</a>
     </{{ _pt_heading }}>
-    <p class="post-tile__excerpt">{{ _pt_post.excerpt | strip_html | truncatewords: 30 }}</p>
+    <p class="post-tile__description">{{ _pt_text | escape_once }}</p>
   </div>
 </article>

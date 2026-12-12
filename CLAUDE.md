@@ -96,7 +96,7 @@ Using the **minima** theme (`~> 2.5`) with a custom visual layer. Social links (
 
 - `assets/main.scss` is only glue (Liquid values from `_data/theme.yml`, then imports). Styles live in `_sass/site.scss` (design tokens as CSS variables, base typography, minima overrides) and `_sass/components.scss` (header, badges, tiles, post extras).
 - Colours are CSS variables: change the indigo accent, surfaces and category tints once in the `:root` block (and `dark-tokens` mixin) of `_sass/site.scss`. The page background (`--bg`) is the exception: it lives in `_data/theme.yml`, because the `theme-color` meta tags and scripts need the same value. Use the `in-dark` mixin for rules that differ in dark mode.
-- Dark mode follows the OS and can be overridden with the header toggle (`assets/js/theme-toggle.js`, choice saved in `localStorage`, applied early by a script in `_includes/head.html`).
+- Dark mode follows the OS and can be overridden with the header toggle, which cycles system, light and dark (`assets/js/theme-toggle.js`, a light/dark choice saved in `localStorage`, applied early by a script in `_includes/head.html`).
 - Fonts are system stacks (sans UI, serif article body); there are no web fonts to load.
 - The header shows `header_pages` from `_config.yml`: About, Projects, Topics and Archive. Categories are not in the header: `topics.md` (`/topics/`, `_layouts/topics.html`) lists them with the popular tags, and its `nav_active_layouts` marks Topics as the current section on category, tag and post pages.
 - Category badges use `_includes/category-badge.html`; a new category needs a tint in the `$categories` list and the `--cat-*` variables.
