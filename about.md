@@ -13,7 +13,7 @@ Now, almost ten years since I got my degree at the university of applied science
 Such a waste actually to let all those hours of work be forgotten like that. So one way to contribute back to the IT community is through this blog. I’ve never done anything like this before, so I can only learn from it, right?
 
 I hope this blog can help you and others with the technical or team challenges we face daily in IT.
-Don’t hesitate to leave your feedback or ideas on the blog posts themselves. Enjoy!
+There are no comments under the posts, but I’d love to hear your feedback or ideas: send me a message on [LinkedIn]({{ site.author.linkedin }}) or find me on [GitHub]({{ site.author.github }}). Enjoy!
 
 ## Experience and expertise
 

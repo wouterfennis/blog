@@ -3,7 +3,7 @@ layout: default
 ---
 {%- comment -%}
   Single post: breadcrumbs, header (category badge, title, dates, reading time, tags), series box,
-  content, then author card, FAQ, related posts and previous/next within the category.
+  content, FAQ, end-of-post actions (share, RSS, feedback), author card, related posts and previous/next within the category.
   Scripts: code-copy.js and post-enhancements.js always; diagram-viewer.js only when `mermaid: true`
   (the diagrams themselves are SVGs swapped in at build time by _plugins/mermaid_diagrams.rb).
 {%- endcomment -%}
@@ -60,8 +60,9 @@ layout: default
     {{ content }}
   </div>
 
-  {%- include author-card.html -%}
   {%- include faq.html -%}
+  {%- include post-actions.html -%}
+  {%- include author-card.html -%}
   {%- include related-posts.html -%}
   {%- include category-nav.html -%}
 

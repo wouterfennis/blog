@@ -1,0 +1,24 @@
+{%- comment -%}
+  End-of-post actions, used by _layouts/post.html below the content: share links, RSS and where to send
+  feedback. Share links are plain links to each platform's share URL, so no third-party scripts or tracking
+  load on the page. There are no comments on this blog (decided 2026-12-12); feedback goes to the contact
+  options from site.author, the same story as the About page.
+  url_encode turns spaces into '+', which mail clients show literally, so those become %20.
+{%- endcomment -%}
+{%- assign _share_url = page.url | absolute_url | url_encode | replace: '+', '%20' -%}
+{%- assign _share_title = page.title | url_encode | replace: '+', '%20' -%}
+<section class="post-actions" aria-labelledby="post-actions-heading">
+  <h2 id="post-actions-heading" class="post-actions__heading">Found this useful?</h2>
+  <p class="post-actions__label">Share it with someone who might need it:</p>
+  <ul class="post-actions__list">
+    <li><a class="post-actions__link" href="https://www.linkedin.com/sharing/share-offsite/?url={{ _share_url }}" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+    <li><a class="post-actions__link" href="https://bsky.app/intent/compose?text={{ _share_title }}%20{{ _share_url }}" target="_blank" rel="noopener noreferrer">Bluesky</a></li>
+    <li><a class="post-actions__link" href="https://x.com/intent/post?text={{ _share_title }}&amp;url={{ _share_url }}" target="_blank" rel="noopener noreferrer">X</a></li>
+    <li><a class="post-actions__link" href="mailto:?subject={{ _share_title }}&amp;body={{ _share_url }}">Email</a></li>
+  </ul>
+  <p class="post-actions__label">
+    Get new posts in your feed reader: <a href="{{ '/feed.xml' | relative_url }}" type="application/atom+xml">subscribe via RSS</a>.
+    Feedback or a question? Send me a message on <a href="{{ site.author.linkedin }}" rel="noopener noreferrer">LinkedIn</a>
+    or find me on <a href="{{ site.author.github }}" rel="noopener noreferrer">GitHub</a>.
+  </p>
+</section>

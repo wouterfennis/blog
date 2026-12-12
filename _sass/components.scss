@@ -459,6 +459,7 @@ figure.highlight {
   .code-copy-btn,
   .code-lang,
   .author-card,
+  .post-actions,
   .related-posts,
   .category-nav,
   .skip-link,
@@ -745,6 +746,50 @@ a.badge--lg {
 .latest-posts__heading {
   font-size: 1.25rem;
   letter-spacing: -0.01em;
+}
+
+/* End-of-post actions (_includes/post-actions.html): share chips sized like tag chips (WCAG 2.5.8 target size) */
+.post-actions {
+  max-width: var(--measure);
+  margin: 2.5rem 0 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.post-actions__heading {
+  margin: 0 0 0.5rem;
+  font-size: 1.25rem;
+}
+
+.post-actions__label {
+  margin: 0 0 0.75rem;
+  color: var(--muted);
+}
+
+.post-actions__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.post-actions__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  padding: 0 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--surface);
+  font-size: 0.9rem;
+}
+
+.post-actions__link:hover,
+.post-actions__link:focus-visible {
+  border-color: var(--accent);
+  text-decoration: none;
 }
 
 /* Post header and end-of-post sections */
