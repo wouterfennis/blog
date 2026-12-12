@@ -14,7 +14,7 @@ Priority: **P1** high impact or low effort, **P2** worthwhile, **P3** polish.
 | 3 | Privacy-friendly analytics | P1 | none |
 | 4 | Accessible navigation and post controls | P1 | none |
 | 5 | Build-time Mermaid diagrams | P1 | none |
-| 6 | Site search and header restructure | P1 | 4 |
+| 6 | Header restructure (no search) | P1 | 4 |
 | 7 | Linked structured data | P1 | none |
 | 8 | AI and Bing discovery | P2 | none |
 | 9 | Image formats and icons | P2 | 2 |
@@ -86,15 +86,16 @@ Branch `feat/static-mermaid`, commit type `feat:`.
 
 Done when: the migration post shows diagrams with JavaScript disabled, in both themes, and the diagram text is in the HTML.
 
-## PR 6: Site search and header restructure
+## PR 6: Header restructure (no search)
 
-Branch `feat/site-search`, commit type `feat:`. Depends on PR 4 (same header markup).
+Branch `feat/topics-header`, commit type `feat:`. Depends on PR 4 (same header markup).
+Site search (Pagefind) is deliberately left out (decided 2026-12-12).
 
-- [ ] **P1** Add Pagefind as a step after `jekyll build` in `deploy.yml` and `site-checks.yml`; add a `/search/` page.
-- [ ] **P2** Header: group the four categories under one "Topics" link (the tags page or a topics hub) and add Search.
-- [x] Close the "search link in the header" item in `VISUAL-REFRESH.md` (file deleted; this PR now tracks it).
+- [x] **P2** Header: group the four categories under one "Topics" link to a new topics hub (`/topics/`: categories with
+  description and post count, popular tags, link to all tags).
+- [x] Close the "search link in the header" item in `VISUAL-REFRESH.md` (file deleted; search is not coming).
 
-Done when: search works on the deployed site and the header fits on one line at 768px.
+Done when: the header fits on one line at 768px and Topics is marked as the current section on category, tag and post pages.
 
 ## PR 7: Linked structured data
 

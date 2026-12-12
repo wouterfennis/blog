@@ -669,6 +669,75 @@ a.badge--lg {
   margin: 0;
 }
 
+/* Topics hub (_layouts/topics.html): category cards with their tint, then popular tags */
+.topics__categories {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin: 0 0 2.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+@media screen and (width <= 600px) {
+  .topics__categories {
+    grid-template-columns: 1fr;
+  }
+}
+
+.topic-card {
+  position: relative;
+  margin: 0;
+  padding: 1rem 1.1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left-width: 4px;
+  border-radius: 8px;
+}
+
+@each $c in $categories {
+  .topic-card--#{$c} {
+    border-left-color: var(--cat-#{$c}-fg);
+  }
+}
+
+.topic-card:hover,
+.topic-card:focus-within {
+  border-color: var(--accent);
+}
+
+.topic-card__title {
+  margin: 0 0 0.4rem;
+  font-size: 1.15rem;
+}
+
+/* The whole card is the link's click target; the link text stays the accessible name. */
+.topic-card__title a::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+
+.topic-card__description {
+  margin: 0 0 0.5rem;
+  color: var(--muted);
+}
+
+.topic-card__meta {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.topics__tags {
+  margin-bottom: 1rem;
+}
+
+.topics__tag-count {
+  opacity: 0.75;
+}
+
 .latest-posts__heading {
   font-size: 1.25rem;
   letter-spacing: -0.01em;

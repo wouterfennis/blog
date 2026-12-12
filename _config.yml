@@ -30,10 +30,7 @@ category_labels:
 header_pages:
   - about.md
   - projects.md
-  - category/programming.md
-  - category/ci-cd.md
-  - category/scrum.md
-  - category/architecture.md
+  - topics.md
   - archive.md
 
 # Minima theme settings
