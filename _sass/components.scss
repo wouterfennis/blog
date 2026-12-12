@@ -61,8 +61,9 @@ $categories: programming, architecture, ci-cd, scrum;
   }
 }
 
-h2, h3, h4 {
-  scroll-margin-top: 4.5rem;
+/* Keeps anchor targets and keyboard focus clear of the sticky header (WCAG 2.4.11) */
+html {
+  scroll-padding-top: 4.5rem;
 }
 
 @media (prefers-reduced-motion: no-preference) {

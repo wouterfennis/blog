@@ -18,8 +18,10 @@
 {%- endif -%}
 
 {%- if prev_post or next_post -%}
-<nav class="category-nav" aria-label="More posts in {{ page.categories[0] | escape }}">
-  <span class="category-nav__label">More in {{ page.categories[0] | escape }}</span>
+{%- assign _cn_cat = page.categories | first -%}
+{%- assign _cn_label = site.category_labels[_cn_cat] | default: _cn_cat -%}
+<nav class="category-nav" aria-label="More posts in {{ _cn_label | escape }}">
+  <span class="category-nav__label">More in {{ _cn_label | escape }}</span>
   <div class="category-nav__links">
     {%- if prev_post -%}
     <a class="category-nav__link category-nav__link--prev" href="{{ prev_post.url | relative_url }}">

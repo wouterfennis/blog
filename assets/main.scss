@@ -298,6 +298,20 @@ table th {
   margin-bottom: 2.5rem;
 }
 
+.home-intro__title {
+  margin: 0 0 1rem;
+  font-size: 2rem;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+@media screen and (max-width: 600px) {
+  .home-intro__title {
+    font-size: 1.6rem;
+  }
+}
+
 /* Latest posts section */
 .latest-posts__heading {
   font-size: 1.5rem;

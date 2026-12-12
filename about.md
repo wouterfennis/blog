@@ -22,7 +22,7 @@ I have worked for more than ten years at [Info Support](https://www.infosupport.
 ## What I write about
 
 - [Programming](/category/programming/): .NET and C# in practice, including [ASP.NET](/tags/aspnet/) and [.NET](/tags/dotnet/) topics
-- [CI CD](/category/ci-cd/): [Azure DevOps](/tags/azure-devops/) and [GitHub Actions](/tags/github-actions/) pipelines
+- [CI/CD](/category/ci-cd/): [Azure DevOps](/tags/azure-devops/) and [GitHub Actions](/tags/github-actions/) pipelines
 - [Architecture](/category/architecture/): [Azure](/tags/azure/) design choices and modelling
 - [Scrum](/category/scrum/): [agile](/tags/agile/) ways of working and team exercises
 

@@ -2,7 +2,7 @@
 layout: home
 hero_image: /assets/images/blog-banner.png
 hero_image_dark: /assets/images/blog-banner-dark.png
-hero_alt: "Wouter Compiles IT — Software Engineering Blog"
+heading: "Practical .NET, Azure, CI/CD and Scrum from real projects"
 image: /assets/images/blog-banner.png
 ---
 

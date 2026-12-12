@@ -6,7 +6,7 @@ layout: default
 
   {%- include breadcrumbs.html -%}
 
-  <h1 class="category-archive__heading">Category: {{ page.title | escape }}</h1>
+  <h1 class="category-archive__heading">{{ page.title | escape }}</h1>
 
   {%- if page.description -%}
   <p class="category-archive__description">{{ page.description | escape }}</p>
