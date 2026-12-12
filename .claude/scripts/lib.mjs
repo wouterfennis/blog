@@ -2,7 +2,7 @@
 // Front matter and _config.yml are parsed with js-yaml's CORE schema: like Jekyll's YAML it supports
 // lists, multi-line values and booleans, but dates stay strings ("2025-01-31"), which is what the checks compare.
 import { createHash } from 'node:crypto';
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { CORE_SCHEMA, load } from 'js-yaml';
 
@@ -44,7 +44,7 @@ export const MERMAID_BLOCK = /^```mermaid[ \t]*\r?\n([\s\S]*?)\r?\n```[ \t]*$/gm
 
 // Returns the source of every ```mermaid block, with LF line endings.
 export function mermaidBlocks(markdown) {
-  return [...markdown.matchAll(MERMAID_BLOCK)].map((m) => m[1].replace(/\r\n/g, '\n'));
+  return [...markdown.matchAll(MERMAID_BLOCK)].map((m) => m[1].replaceAll('\r\n', '\n'));
 }
 
 // File name stem for a diagram: the first 12 hex characters of the SHA-256 of its source.
@@ -53,10 +53,44 @@ export function diagramHash(source) {
 }
 
 // accTitle and accDescr (single line or { block }) give the diagram its text alternative.
+// Parsed line by line: simpler than one regex, and free of backtracking.
 export function diagramText(source) {
-  const title = source.match(/^\s*accTitle\s*:\s*(.+)$/m)?.[1].trim() ?? '';
-  const block = source.match(/^\s*accDescr\s*\{([\s\S]*?)\}/m);
-  const line = source.match(/^\s*accDescr\s*:\s*(.+)$/m);
-  const description = (block ? block[1] : line?.[1] ?? '').replace(/\s+/g, ' ').trim();
-  return { title, description };
+  const lines = source.split('\n').map((l) => l.trim());
+  const field = (key) => {
+    const line = lines.find((l) => l.startsWith(key) && l.slice(key.length).trimStart().startsWith(':'));
+    return line ? line.slice(line.indexOf(':') + 1).trim() : '';
+  };
+  const start = lines.findIndex((l) => l.startsWith('accDescr') && l.slice(8).trimStart().startsWith('{'));
+  let description = field('accDescr');
+  if (start >= 0) {
+    const rest = lines.slice(start).join(' ');
+    const end = rest.indexOf('}');
+    description = rest.slice(rest.indexOf('{') + 1, end < 0 ? undefined : end);
+  }
+  return { title: field('accTitle'), description: description.split(/\s+/).filter(Boolean).join(' ') };
+}
+
+// Every diagram in the Markdown files of `dirs` (missing folders are skipped), keyed by hash.
+export function findDiagrams(dirs) {
+  const diagrams = new Map();
+  for (const dir of dirs.filter((d) => existsSync(d))) {
+    for (const file of readdirSync(dir).filter((f) => f.endsWith('.md'))) {
+      for (const source of mermaidBlocks(readFileSync(join(dir, file), 'utf8'))) {
+        diagrams.set(diagramHash(source), { source, file: join(dir, file) });
+      }
+    }
+  }
+  return diagrams;
+}
+
+export const DIAGRAM_VARIANTS = ['light', 'dark'];
+
+// Which SVG files the diagrams need, which of those are missing and which existing ones no diagram uses.
+export function diagramPlan(hashes, existingFiles) {
+  const wanted = [...hashes].flatMap((h) => DIAGRAM_VARIANTS.map((v) => `${h}-${v}.svg`));
+  return {
+    wanted,
+    missing: wanted.filter((f) => !existingFiles.includes(f)),
+    unused: existingFiles.filter((f) => f.endsWith('.svg') && !wanted.includes(f)),
+  };
 }

@@ -11,7 +11,7 @@ module MermaidDiagrams
   BLOCK = /^```mermaid[ \t]*\r?\n(.*?)\r?\n```[ \t]*\r?$/m
   DIR = '/assets/diagrams'
 
-  module_function
+  extend self
 
   def hash(source)
     Digest::SHA256.hexdigest(source)[0, 12]

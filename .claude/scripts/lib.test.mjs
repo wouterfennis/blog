@@ -1,8 +1,11 @@
 // Tests for lib.mjs. Run: npm run test:js
 import assert from 'node:assert/strict';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { test } from 'node:test';
 import {
-  diagramHash, diagramText, mermaidBlocks, parseFrontMatter, readCategories, readConfig,
+  diagramHash, diagramPlan, diagramText, findDiagrams, mermaidBlocks, parseFrontMatter, readCategories, readConfig,
 } from './lib.mjs';
 
 test('parses front matter like Jekyll, but keeps dates as strings', () => {
@@ -60,4 +63,30 @@ test('reads accTitle and accDescr, in line and block form', () => {
   assert.deepEqual(diagramText('sequenceDiagram\n  accTitle: Steps\n  accDescr {\n    First line\n    second line\n  }'),
     { title: 'Steps', description: 'First line second line' });
   assert.deepEqual(diagramText('graph TD'), { title: '', description: '' });
+});
+
+test('reads accDescr blocks that close on the same line or never close', () => {
+  assert.equal(diagramText('graph TD\n  accDescr { all on one line }').description, 'all on one line');
+  assert.equal(diagramText('graph TD\n  accDescr {\n  unclosed text').description, 'unclosed text');
+  assert.equal(diagramText('graph TD\n  accTitleX: not a title').title, '');
+});
+
+test('finds diagrams in Markdown folders and skips missing ones', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'diagrams-'));
+  try {
+    writeFileSync(join(dir, 'post.md'), '# Post\n\n```mermaid\ngraph TD\n  A --> B\n```\n');
+    writeFileSync(join(dir, 'notes.txt'), '```mermaid\ngraph LR\n```\n');
+    const found = findDiagrams([dir, join(dir, 'missing')]);
+    assert.deepEqual([...found.keys()], ['1eba6c28fd9d']);
+    assert.equal(found.get('1eba6c28fd9d').file, join(dir, 'post.md'));
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('plans which diagram SVGs are missing and which are unused', () => {
+  const plan = diagramPlan(['aaa', 'bbb'], ['aaa-light.svg', 'aaa-dark.svg', 'bbb-light.svg', 'old-dark.svg', 'readme.txt']);
+  assert.deepEqual(plan.wanted, ['aaa-light.svg', 'aaa-dark.svg', 'bbb-light.svg', 'bbb-dark.svg']);
+  assert.deepEqual(plan.missing, ['bbb-dark.svg']);
+  assert.deepEqual(plan.unused, ['old-dark.svg']);
 });
