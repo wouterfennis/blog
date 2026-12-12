@@ -152,8 +152,8 @@ Done when: every category page has unique intro text and `check:site` passes.
 Branch `feat/post-engagement`, commit type `feat:`.
 Comments are deliberately left out: no giscus or other comment system (decided 2026-12-12).
 
-- [ ] **P2** End-of-post call to action: RSS link and share links (plain links, no third-party scripts).
-- [ ] **P2** Check that the About page does not invite comments on posts; point feedback to the existing contact options.
+- [x] **P2** End-of-post call to action: RSS link and share links (plain links, no third-party scripts).
+- [x] **P2** Check that the About page does not invite comments on posts; point feedback to the existing contact options.
 
 Done when: every post ends with the RSS and share links, and the About page and the post layout tell the same story
 about feedback.
