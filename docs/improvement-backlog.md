@@ -78,11 +78,11 @@ Done when: the menu, copy button and contents list work with keyboard only and w
 
 Branch `feat/static-mermaid`, commit type `feat:`.
 
-- [ ] **P1** Render Mermaid to SVG at build time with `mermaid-cli` (light and dark variants), using `accTitle`/`accDescr`
+- [x] **P1** Render Mermaid to SVG at build time with `mermaid-cli` (light and dark variants), using `accTitle`/`accDescr`
   for the text alternative; remove the jsDelivr script and `_data/mermaid.yml` usage from `_layouts/post.html`.
-- [ ] **P1** Replace the diagram viewer with a native `<dialog>`, make each diagram a `<button>`, return focus on close
+- [x] **P1** Replace the diagram viewer with a native `<dialog>`, make each diagram a `<button>`, return focus on close
   (`assets/js/mermaid-diagrams.js`).
-- [ ] Update the Mermaid section in `CLAUDE.md` and `docs/seo-geo.md`, and the build steps in `deploy.yml` and `site-checks.yml`.
+- [x] Update the Mermaid section in `CLAUDE.md` and `docs/seo-geo.md`, and the build steps in `deploy.yml` and `site-checks.yml`.
 
 Done when: the migration post shows diagrams with JavaScript disabled, in both themes, and the diagram text is in the HTML.
 

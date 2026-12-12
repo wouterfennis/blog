@@ -4,7 +4,8 @@ layout: default
 {%- comment -%}
   Single post: breadcrumbs, header (category badge, title, dates, reading time, tags), series box,
   content, then author card, FAQ, related posts and previous/next within the category.
-  Scripts: code-copy.js and post-enhancements.js always; mermaid-diagrams.js only when `mermaid: true`.
+  Scripts: code-copy.js and post-enhancements.js always; diagram-viewer.js only when `mermaid: true`
+  (the diagrams themselves are SVGs swapped in at build time by _plugins/mermaid_diagrams.rb).
 {%- endcomment -%}
 <div class="reading-progress" aria-hidden="true"><div class="reading-progress__bar"></div></div>
 
@@ -70,13 +71,10 @@ layout: default
 <script src="{{ '/assets/js/code-copy.js' | relative_url }}" defer></script>
 <script src="{{ '/assets/js/post-enhancements.js' | relative_url }}" defer></script>
 {%- if page.mermaid -%}
-{%- comment -%} The viewer markup is used by mermaid-diagrams.js, which also reads the pinned Mermaid URL from it. {%- endcomment -%}
-<div id="mermaid-modal" role="dialog" aria-modal="true" aria-label="Diagram viewer"
-     data-mermaid-src="https://cdn.jsdelivr.net/npm/mermaid@{{ site.data.mermaid.version }}/dist/mermaid.esm.min.mjs">
-  <div id="mermaid-modal-content">
-    <button id="mermaid-modal-close" aria-label="Close">&times;</button>
-    <div id="mermaid-modal-body"></div>
-  </div>
-</div>
-<script type="module" src="{{ '/assets/js/mermaid-diagrams.js' | relative_url }}"></script>
+{%- comment -%} Larger view for diagrams, opened by diagram-viewer.js. {%- endcomment -%}
+<dialog id="diagram-viewer" class="diagram-viewer" aria-label="Diagram viewer">
+  <button type="button" class="diagram-viewer__close" aria-label="Close" autofocus>&times;</button>
+  <div class="diagram-viewer__body"></div>
+</dialog>
+<script src="{{ '/assets/js/diagram-viewer.js' | relative_url }}" defer></script>
 {%- endif -%}

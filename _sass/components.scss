@@ -291,19 +291,6 @@ figure.highlight {
   color: var(--muted);
 }
 
-.highlight:has(pre.mermaid) {
-  padding: 1rem;
-  overflow-x: auto;
-  text-align: center;
-  border: 1px solid var(--border);
-}
-
-.highlight pre.mermaid {
-  margin: 0;
-  background: transparent;
-  border: 0;
-}
-
 /* Tables: zebra rows, scroll sideways instead of breaking the layout */
 .post-content table {
   display: block;
