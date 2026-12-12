@@ -6,7 +6,7 @@
         "/index.html",
         "/2023/04/19/sql-server-authentication-and-authorization-on-azure-with-managed-identities/index.html",
         "/2026/03/29/migrate-your-blog-towards-github-pages/index.html",
-        "/tags/dotnet/index.html"
+        "/category/programming/index.html"
       ],
       "numberOfRuns": 3,
       "settings": {

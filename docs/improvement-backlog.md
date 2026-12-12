@@ -142,8 +142,8 @@ Done when: the LinkedIn Post Inspector shows correct previews and Lighthouse rep
 
 Branch `feat/topic-pages`, commit type `feat:`. Mostly writing; depends on PR 1 (CI/CD label).
 
-- [ ] **P2** Category pages: add a 150 to 300 word introduction (pillar content) to each file in `category/`.
-- [ ] **P2** Tag pages: `noindex` (and leave out of the sitemap) until a tag has 4 or more posts, in `_plugins/tag_pages.rb`.
+- [x] **P2** Category pages: add a 150 to 300 word introduction (pillar content) to each file in `category/`.
+- [x] **P2** Tag pages: `noindex` (and leave out of the sitemap) until a tag has 4 or more posts, in `_plugins/tag_pages.rb`.
 
 Done when: every category page has unique intro text and `check:site` passes.
 

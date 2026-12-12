@@ -2,7 +2,8 @@
 layout: default
 ---
 {%- comment -%}
-  Category page: posts whose categories contain page.category. One page per category in category/;
+  Category page: an introduction (the page's Markdown body, pillar content for the topic), then the
+  posts whose categories contain page.category. One page per category in category/;
   the check scripts read the allowed categories from those pages.
 {%- endcomment -%}
 
@@ -14,6 +15,12 @@ layout: default
 
   {%- if page.description -%}
   <p class="category-archive__description">{{ page.description | escape }}</p>
+  {%- endif -%}
+
+  {%- if content != "" %}
+  <div class="post-content category-archive__intro">
+    {{ content }}
+  </div>
   {%- endif -%}
 
   {%- assign filtered_posts = site.posts | where_exp: "post", "post.categories contains page.category" -%}

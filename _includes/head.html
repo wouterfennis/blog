@@ -14,6 +14,10 @@
     never sees a flash of the other one. Must stay inline and synchronous; see assets/js/theme-toggle.js.
   {%- endcomment %}
   <script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);document.querySelectorAll('meta[name=theme-color]').forEach(function(m){m.removeAttribute('media');m.content=m.getAttribute('data-'+t);});}}catch(e){}</script>
+  {%- comment -%} Thin pages (tag pages with few posts, see _plugins/tag_pages.rb) stay out of search results. {%- endcomment -%}
+  {%- if page.noindex %}
+  <meta name="robots" content="noindex, follow">
+  {%- endif -%}
   {%- seo -%}
   <link rel="stylesheet" href="{{ "/assets/main.css" | relative_url }}">
   <link rel="icon" href="{{ "/assets/favicon.svg" | relative_url }}" type="image/svg+xml">

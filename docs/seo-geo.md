@@ -16,8 +16,8 @@ Written so that a contributor or a coding agent does not have to rediscover it. 
 Home
 ├── Featured articles (front matter `featured: true`)
 ├── Topics (the four categories with post counts)
-├── Category pages /category/<slug>/   Programming, Architecture, CI CD, Scrum
-├── Tag pages /tags/<slug>/            only tags used by 2+ posts; /tags/ lists all
+├── Category pages /category/<slug>/   Programming, Architecture, CI CD, Scrum; intro text in the page body
+├── Tag pages /tags/<slug>/            only tags used by 2+ posts; noindex + not in sitemap below 4 posts; /tags/ lists all
 ├── Posts                              breadcrumb: Home > first category > post
 ├── Projects /projects/<name>/         one tile per project
 └── About /about/                      author and entity page
