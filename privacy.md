@@ -20,13 +20,10 @@ You can reach me at [{{ site.privacy_email }}](mailto:{{ site.privacy_email }}) 
   to deliver the pages and keep the service secure, and is responsible for those server logs itself.
   GitHub, Inc. is based in the United States and certified under the EU-US Data Privacy Framework.
   See the [GitHub General Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
-- **Diagrams:** posts with diagrams load the Mermaid library from the jsDelivr CDN, which receives your IP
-  address to deliver the file. jsDelivr uses CDN providers with servers worldwide, including outside the EU.
-  See the [jsDelivr privacy policy](https://www.jsdelivr.com/terms/privacy-policy-jsdelivr-net).
 - **Your settings:** your theme (light or dark) and your cookie choice are stored in your own browser
   (`localStorage`). They are never sent to me or to anyone else.
 
-The legal basis for hosting and diagrams is my legitimate interest in delivering a working website
+The legal basis for hosting is my legitimate interest in delivering a working website
 (Article 6(1)(f) GDPR). Storing your settings is strictly necessary for features you ask for.
 
 ## Google Analytics, only with your consent

@@ -11,14 +11,15 @@ Author: Wouter Fennis — Software Engineer and Scrum Master.
 _posts/          # All blog posts as Markdown files
 _projects/       # Project pages (collection, layout project.html)
 _config.yml      # Jekyll site configuration (theme, plugins, permalink pattern, default_image)
-_data/           # theme.yml (page background), mermaid.yml (pinned version), version.yml (release-please), authors.yml
+_data/           # theme.yml (page background), version.yml (release-please), authors.yml
 _layouts/        # Page templates; each starts with a comment describing it
 _includes/       # Partials (header, head, badges, tiles, breadcrumbs, related posts, ...)
-_plugins/        # Build hooks: image sizes + lazy loading, tag pages, JSON-LD extras, raw Markdown for llms-full.txt
+_plugins/        # Build hooks: image sizes + lazy loading, tag pages, JSON-LD extras, raw Markdown for llms-full.txt, Mermaid SVGs
 _sass/           # site.scss (tokens, base styles) and components.scss; assets/main.scss imports them
-assets/js/       # site-nav (mobile menu), theme-toggle, consent, code-copy, post-enhancements, mermaid-diagrams (module)
+assets/js/       # site-nav (mobile menu), theme-toggle, consent, code-copy, post-enhancements, diagram-viewer
+assets/diagrams/ # Mermaid diagrams rendered to SVG by `npm run diagrams` (committed, named after the source hash)
 category/        # One page per category; also the list of allowed categories for the checks
-test/            # Ruby minitest for _plugins (npm run test:ruby) with generated image fixtures
+test/            # Ruby minitest for _plugins (npm run test:ruby; shared setup in test_helper.rb) with generated fixtures
 Gemfile          # Ruby gems (jekyll ~4.3, minima theme, feed/seo/sitemap plugins, minitest in the test group)
 index.md         # Home page
 about.md         # About page
@@ -99,7 +100,7 @@ Using the **minima** theme (`~> 2.5`) with a custom visual layer. Social links (
 - Fonts are system stacks (sans UI, serif article body); there are no web fonts to load.
 - Category badges use `_includes/category-badge.html`; a new category needs a tint in the `$categories` list and the `--cat-*` variables.
 - Posts get a reading-progress bar, a contents list and heading anchors from `assets/js/post-enhancements.js`.
-- Mermaid rendering, theme re-rendering and the diagram viewer live in `assets/js/mermaid-diagrams.js` (an ES module); the pinned version comes from `_data/mermaid.yml`.
+- Mermaid diagrams are rendered ahead of the build: `npm run diagrams` writes a light and a dark SVG per diagram to `assets/diagrams/`, and `_plugins/mermaid_diagrams.rb` swaps each block for those images plus the source in a "Diagram as text" `<details>`. Pages load no Mermaid JavaScript; `assets/js/diagram-viewer.js` only adds the larger view (a native `<dialog>`). CI runs `npm run check:diagrams` (no browser needed).
 - Allowed categories for the checks come from the `category:` value of the pages in `category/`.
 - Google Analytics loads only after opt-in consent: banner in `_includes/consent.html`, logic in `assets/js/consent.js`
   (Global Privacy Control counts as a rejection; Do Not Track only adds a note to the banner), "Cookie settings" in the footer, details on `privacy.md`.
@@ -112,7 +113,7 @@ Using the **minima** theme (`~> 2.5`) with a custom visual layer. Social links (
 - Images are stored locally in `assets/images/YYYY/MM/` and referenced with paths like `![alt](/assets/images/2023/02/filename.png)`.
   When adding images for new posts, place them in `assets/images/YYYY/MM/` matching the post date and update the src accordingly.
 - Posts that are part of a series use a `Part N:` prefix in the title.
-- **Diagrams** use [Mermaid](https://mermaid.js.org/) as the standard library. Use a fenced ` ```mermaid ` code block in the post body. Add `mermaid: true` to the post's front matter so the Mermaid.js script is loaded on that page.
+- **Diagrams** use [Mermaid](https://mermaid.js.org/) as the standard library. Use a fenced ` ```mermaid ` code block in the post body. Start it with `accTitle:` and `accDescr:` (they become the alt text), run `npm run diagrams` and commit the SVGs, and add `mermaid: true` to the front matter for the larger-view script.
 
 ## Markdown quality gate
 
@@ -143,12 +144,14 @@ Token-saving scripts (`.claude/scripts/`, zero-token deterministic work):
 `npm run check:post -- <path>` lists checklist violations for one post (exit 1 when any),
 `npm run posts:index` prints one line per post (date-slug, categories, title, tags),
 `npm run check:site` crawls the built `_site` (links, images, titles, descriptions, H1, JSON-LD, sitemap),
+`npm run diagrams` renders new or changed Mermaid diagrams to `assets/diagrams/` with the installed Chrome (`-- --force` re-renders all),
+`npm run check:diagrams` fails when a diagram SVG is missing or unused,
 `npm run images:optimize` converts PNG/JPEG over 300 KB (front matter images to JPEG, others to WebP) and updates references.
 `settings.json` denies reads of `node_modules`, `_site`, `vendor`, `.bundle` and the lock files.
 
 Commands: `npm run lint:md` (also runs automatically via a hook after Markdown edits),
 `npm run lint:js` (ESLint, `eslint.config.mjs`), `npm run lint:css` (Stylelint on `_sass/`, `.stylelintrc.json`), `npm run lint` (all three),
-`npm test` (Node tests for `.claude/scripts/lib.mjs` and Ruby minitest for `_plugins/image_attributes.rb` in `test/`),
+`npm test` (Node tests for `.claude/scripts/lib.mjs` and Ruby minitest for `_plugins/image_attributes.rb` and `_plugins/mermaid_diagrams.rb` in `test/`),
 `npm run test:coverage` (same tests, writes `coverage/` for SonarQube Cloud),
 `bundle exec jekyll build` to verify the site builds.
 
@@ -160,4 +163,4 @@ Commands: `npm run lint:md` (also runs automatically via a hook after Markdown e
 - A value used in more than one place gets a single source (`_config.yml`, `_data/`, or the `category/` pages), never a copy.
 - Plugin changes come with a test in `test/`; fixtures are generated with sharp (see the test file header).
 
-CI: `.github/workflows/code-quality.yml` runs the linters and tests on every pull request and push to `main`; `.github/workflows/sonarqube.yml` sends the code and coverage to SonarQube Cloud (project `wouterfennis_blog` in the `wouterfennis` organization, the same as TimeForCode; needs the `SONAR_TOKEN` secret); `.github/workflows/site-checks.yml` runs on every pull request (build, `check:site`, `check:post` on changed posts and Lighthouse CI with the thresholds in `lighthouserc.json`). More background in `docs/`.
+CI: `.github/workflows/code-quality.yml` runs the linters and tests on every pull request and push to `main`; `.github/workflows/sonarqube.yml` sends the code and coverage to SonarQube Cloud (project `wouterfennis_blog` in the `wouterfennis` organization, the same as TimeForCode; needs the `SONAR_TOKEN` secret); `.github/workflows/site-checks.yml` runs on every pull request (`check:diagrams`, build, `check:site`, `check:post` on changed posts and Lighthouse CI with the thresholds in `lighthouserc.json`). More background in `docs/`.

@@ -10,11 +10,6 @@ export default [
     languageOptions: { ecmaVersion: 2022, sourceType: 'script', globals: globals.browser },
   },
   {
-    // Loaded with <script type="module"> (top-level await, dynamic import of Mermaid).
-    files: ['assets/js/mermaid-diagrams.js'],
-    languageOptions: { sourceType: 'module' },
-  },
-  {
     files: ['**/*.mjs'],
     languageOptions: { ecmaVersion: 2024, sourceType: 'module', globals: globals.node },
   },

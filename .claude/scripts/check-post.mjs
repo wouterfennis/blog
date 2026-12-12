@@ -1,7 +1,9 @@
 // Deterministic pre-publish checks for one post. Prints only findings.
 // Usage: npm run check:post -- _posts/YYYY-MM-DD-slug.md   (exit 1 when findings exist)
 import { basename } from 'node:path';
-import { readCategories, readPost } from './lib.mjs';
+import {
+  diagramText, mermaidBlocks, readCategories, readPost,
+} from './lib.mjs';
 
 const path = process.argv[2];
 if (!path) {
@@ -91,6 +93,11 @@ if (inFence) add(`line ${fenceStart}: unclosed code block`);
 if (!hasFeature) add('body: no feature image before first ## heading');
 if (hasMermaid && fm.mermaid !== true) add('front matter: body has mermaid block but mermaid: true is missing');
 if (!hasMermaid && fm.mermaid === true) add('front matter: mermaid: true set but body has no mermaid block');
+// The build turns diagrams into images; accTitle and accDescr become their alt text.
+mermaidBlocks(body).forEach((source, i) => {
+  const { title, description } = diagramText(source);
+  if (!title || !description) add(`diagram ${i + 1}: add accTitle and accDescr (the image's text alternative)`);
+});
 if (!hasReferences && !cats.includes('Scrum')) add('body: no "## References" section (required for non-Scrum posts)');
 
 const first = body.split('\n').find((l) => l.trim());

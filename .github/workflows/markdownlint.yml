@@ -24,6 +24,9 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
+        env:
+          # Diagrams are rendered locally (npm run diagrams); CI does not need Puppeteer's browser.
+          PUPPETEER_SKIP_DOWNLOAD: "true"
 
       - name: Lint markdown
         run: npm run lint:md

@@ -60,6 +60,8 @@ In the diagram below, you can see my broad idea for the migration.
 
 ```mermaid
 sequenceDiagram
+    accTitle: Copilot-driven blog migration workflow
+    accDescr: The author asks a plan agent for a migration plan, reviews it and iterates. The plan agent stores the plan in the agent state, where a migration agent retrieves it. The migration agent crawls the WordPress site, converts the content and commits it as Markdown to the blog repository. A pipeline retrieves the content, builds the new website and publishes it on GitHub Pages.
     participant Author
     participant PlanAgent
     participant AgentState

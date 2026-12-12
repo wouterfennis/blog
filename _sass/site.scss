@@ -219,46 +219,81 @@ table th {
   color: var(--muted);
 }
 
-/* Mermaid diagram + modal */
-.mermaid { cursor: zoom-in; }
-
-#mermaid-modal {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: rgb(0 0 0 / 75%);
-  z-index: 9999;
-  align-items: center;
-  justify-content: center;
-  padding: 2rem;
+/* Diagrams: build-time SVGs (_plugins/mermaid_diagrams.rb), one per theme, and the larger view
+   (assets/js/diagram-viewer.js, a native <dialog>) */
+.diagram {
+  margin: 1.5rem 0;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
 }
 
-#mermaid-modal.open { display: flex; }
-
-#mermaid-modal-content {
-  background: var(--background-color, #fff);
-  border-radius: 6px;
-  padding: 1.5rem;
-  width: 95vw;
-  max-height: 90vh;
-  overflow: auto;
-  position: relative;
-}
-
-#mermaid-modal-body svg {
+.diagram__img {
+  display: block;
   width: 100%;
   height: auto;
 }
 
-#mermaid-modal-close {
+.diagram__img--dark {
+  display: none;
+}
+
+.diagram,
+.diagram-viewer {
+  @include in-dark {
+    .diagram__img--light { display: none; }
+    .diagram__img--dark { display: block; }
+  }
+}
+
+.diagram__open {
+  display: block;
+  width: 100%;
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: zoom-in;
+}
+
+.diagram__source {
+  margin-top: 0.75rem;
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+}
+
+.diagram__source summary {
+  padding: 0.25rem 0;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.diagram-viewer {
+  width: 95vw;
+  max-width: none;
+  max-height: 90vh;
+  padding: 2.5rem 1.5rem 1.5rem;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.diagram-viewer::backdrop {
+  background: rgb(0 0 0 / 75%);
+}
+
+.diagram-viewer__close {
   position: absolute;
-  top: .5rem;
-  right: .75rem;
+  top: 0.5rem;
+  right: 0.75rem;
+  min-width: 2rem;
+  min-height: 2rem;
   font-size: 1.5rem;
+  line-height: 1;
+  color: inherit;
   cursor: pointer;
   background: none;
   border: none;
-  line-height: 1;
 }
 
 /* Accessibility utility */

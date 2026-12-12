@@ -94,7 +94,10 @@ Use it to verify that new posts are consistent with the existing style before pu
 
 - Use **[Mermaid](https://mermaid.js.org/)** for all diagrams (sequence diagrams, flowcharts, architecture overviews, etc.).
 - Embed diagrams with a fenced ` ```mermaid ` code block inside the post body.
-- Add `mermaid: true` to the post's front matter — this is required to load the Mermaid.js script on the page.
+- Start every diagram with `accTitle:` (a short name) and `accDescr:` (one or two sentences on what it shows).
+  The build turns the diagram into an image, and these two lines become its alt text; `npm run check:post` checks them.
+- After adding or changing a diagram, run `npm run diagrams` and commit the SVGs in `assets/diagrams/`.
+- Add `mermaid: true` to the post's front matter — this loads the larger-view script for diagrams on the page.
 - Always follow the diagram with an italicised caption that describes what the diagram shows, including the main keywords relevant to the post topic.
 - Example front matter:
 

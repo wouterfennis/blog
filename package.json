@@ -8,11 +8,12 @@
     "lint:css": "stylelint \"_sass/**/*.scss\"",
     "lint": "npm run lint:md && npm run lint:js && npm run lint:css",
     "test:js": "node --test .claude/scripts/lib.test.mjs",
-    "test:ruby": "bundle exec ruby test/image_attributes_test.rb",
+    "test:ruby": "bundle exec ruby -Itest -e \"Dir['test/*_test.rb'].each { |f| require_relative f }\"",
     "test": "npm run test:js && npm run test:ruby",
     "test:coverage": "npm run test:coverage:js && npm run test:ruby",
     "test:coverage:js": "node -e \"require('fs').mkdirSync('coverage',{recursive:true})\" && node --test --experimental-test-coverage --test-coverage-include=\".claude/scripts/**\" --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/lcov.info .claude/scripts/lib.test.mjs",
-    "sync:mermaid": "node -e \"const v=require('./node_modules/mermaid/package.json').version;require('fs').writeFileSync('_data/mermaid.yml','version: '+v+'\\n');\"",
+    "diagrams": "node .claude/scripts/render-diagrams.mjs",
+    "check:diagrams": "node .claude/scripts/render-diagrams.mjs --check",
     "check:post": "node .claude/scripts/check-post.mjs",
     "posts:index": "node .claude/scripts/posts-index.mjs",
     "images:optimize": "node .claude/scripts/optimize-images.mjs",
@@ -20,6 +21,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@mermaid-js/mermaid-cli": "^12.2.0",
     "eslint": "^10.17.0",
     "globals": "^17.15.0",
     "js-yaml": "^5.6.0",
@@ -27,9 +29,6 @@
     "sharp": "^0.35.6",
     "stylelint": "^18.2.0",
     "stylelint-config-standard-scss": "^18.0.0"
-  },
-  "dependencies": {
-    "mermaid": "^12.4.1"
   },
   "overrides": {
     "js-yaml": "$js-yaml",
