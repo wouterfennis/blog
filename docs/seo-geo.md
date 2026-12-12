@@ -36,15 +36,26 @@ Not built yet: topic or pillar pages, and links between projects and articles.
 
 ## Structured data (JSON-LD)
 
+The entities form one graph: the person is `https://woutercompiles.it/#person` and the site is
+`https://woutercompiles.it/#website`. Other pages refer to those ids instead of repeating loose copies.
+`_plugins/structured_data.rb` rewrites the `jekyll-seo-tag` output into this graph (tests in `test/structured_data_test.rb`).
+
 | Page | Types | Source |
 | --- | --- | --- |
-| All pages | `WebSite`, `Person` (with `sameAs`) | `jekyll-seo-tag`, `social:` in `_config.yml` |
-| Posts | `BlogPosting` (author, publisher, dates, `articleSection`) | `jekyll-seo-tag`, extended by `_plugins/post_structured_data.rb`; author URL from `_data/authors.yml` |
+| Home | `WebSite` (`#website`, publisher `#person`) | `jekyll-seo-tag`, rewritten by the plugin (site title as name) |
+| About | `ProfilePage` with the full `Person` (`#person`): `worksFor`, `sameAs`, `hasCredential` | JSON-LD block in `about.md`; the plugin adds the id and drops the tag's extra `WebSite` |
+| Posts | `BlogPosting`: author and publisher `#person`, dates, `articleSection`, `keywords` (tags), `wordCount`, `inLanguage`, `isPartOf` (site, series), `image` as `ImageObject` with size | `jekyll-seo-tag`, extended by the plugin |
+| Projects | `SoftwareSourceCode`: `codeRepository` (`github_url`), `programmingLanguage` (from the tags) | the plugin, replacing the tag's `BlogPosting` |
+| Other pages | `WebPage` with author `#person` and `isPartOf` `#website` | `jekyll-seo-tag`, extended by the plugin |
 | Posts, category pages, tag pages | `BreadcrumbList` | `_includes/breadcrumbs.html` (same data as the visible breadcrumbs) |
 | Posts with `faq:` | `FAQPage` | `_includes/faq.html` (same data as the visible FAQ section) |
-| About | `ProfilePage` with `Person`, `worksFor`, `hasCredential` | JSON-LD block in `about.md` |
+
+All pages with a local social image also get `og:image:width` and `og:image:height`.
 
 Rule: the visible content and the JSON-LD come from the same data, so they cannot drift apart.
+
+FAQ rich results only show in Google for well-known government and health sites, so `FAQPage` brings no snippet
+here. Keep `faq:` anyway: the questions and answers are visible on the page and easy for AI answer engines to quote.
 
 ## Author and entity
 

@@ -14,7 +14,7 @@ _config.yml      # Jekyll site configuration (theme, plugins, permalink pattern,
 _data/           # theme.yml (page background), version.yml (release-please), authors.yml
 _layouts/        # Page templates; each starts with a comment describing it
 _includes/       # Partials (header, head, badges, tiles, breadcrumbs, related posts, ...)
-_plugins/        # Build hooks: image sizes + lazy loading, tag pages, JSON-LD extras, raw Markdown for llms-full.txt, Mermaid SVGs
+_plugins/        # Build hooks: image sizes + lazy loading, tag pages, linked JSON-LD graph (structured_data.rb), raw Markdown for llms-full.txt, Mermaid SVGs
 _sass/           # site.scss (tokens, base styles) and components.scss; assets/main.scss imports them
 assets/js/       # site-nav (mobile menu), theme-toggle, consent, code-copy, post-enhancements, diagram-viewer
 assets/diagrams/ # Mermaid diagrams rendered to SVG by `npm run diagrams` (committed, named after the source hash)
@@ -152,7 +152,7 @@ Token-saving scripts (`.claude/scripts/`, zero-token deterministic work):
 
 Commands: `npm run lint:md` (also runs automatically via a hook after Markdown edits),
 `npm run lint:js` (ESLint, `eslint.config.mjs`), `npm run lint:css` (Stylelint on `_sass/`, `.stylelintrc.json`), `npm run lint` (all three),
-`npm test` (Node tests for `.claude/scripts/lib.mjs` and Ruby minitest for `_plugins/image_attributes.rb` and `_plugins/mermaid_diagrams.rb` in `test/`),
+`npm test` (Node tests for `.claude/scripts/lib.mjs` and Ruby minitest for the plugins in `_plugins/` (`test/*_test.rb`)),
 `npm run test:coverage` (same tests, writes `coverage/` for SonarQube Cloud),
 `bundle exec jekyll build` to verify the site builds.
 
