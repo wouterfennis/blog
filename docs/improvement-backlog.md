@@ -101,15 +101,15 @@ Done when: the header fits on one line at 768px and Topics is marked as the curr
 
 Branch `feat/structured-data-graph`, commit type `feat:`.
 
-- [ ] **P1** Give the JSON-LD entities fixed `@id`s (`/#person`, `/#website`) and reference them from jekyll-seo-tag output,
+- [x] **P1** Give the JSON-LD entities fixed `@id`s (`/#person`, `/#website`) and reference them from jekyll-seo-tag output,
   the About page and BlogPosting.
-- [ ] **P2** Extend BlogPosting in `_plugins/post_structured_data.rb`: `inLanguage`, `keywords` (tags), `wordCount`,
+- [x] **P2** Extend BlogPosting in `_plugins/structured_data.rb`: `inLanguage`, `keywords` (tags), `wordCount`,
   `isPartOf` (series), `image` as `ImageObject` with dimensions.
-- [ ] **P2** Emit `og:image:width` and `og:image:height`.
-- [ ] **P2** Project pages: replace the microdata in `_layouts/project.html` with `SoftwareSourceCode` JSON-LD
+- [x] **P2** Emit `og:image:width` and `og:image:height`.
+- [x] **P2** Project pages: replace the microdata in `_layouts/project.html` with `SoftwareSourceCode` JSON-LD
   (`codeRepository`, `programmingLanguage`, `author`).
 - [ ] **P2** Add certification verification links (Credly or Microsoft Learn) to the About page and `hasCredential.url`.
-- [ ] **P3** Note in `docs/seo-geo.md` that FAQ rich results only show for government and health sites in Google;
+- [x] **P3** Note in `docs/seo-geo.md` that FAQ rich results only show for government and health sites in Google;
   keep `faq:` for AI extraction. Update the structured data table.
 
 Done when: Google's Rich Results Test and the Schema.org validator report no errors for a post, the About page and a project.

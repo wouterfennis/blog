@@ -2,12 +2,13 @@
 layout: default
 ---
 {%- comment -%}
-  Single project page from the _projects collection.
+  Single project page from the _projects collection. Its SoftwareSourceCode JSON-LD comes from
+  _plugins/structured_data.rb (codeRepository from github_url, programmingLanguage from the tags).
 {%- endcomment -%}
-<article class="project" itemscope itemtype="http://schema.org/SoftwareSourceCode">
+<article class="project">
 
   <header class="project-header">
-    <h1 class="project-title" itemprop="name">{{ page.title | escape }}</h1>
+    <h1 class="project-title">{{ page.title | escape }}</h1>
     <p class="project-meta">
       <a href="{{ page.github_url }}" target="_blank" rel="noopener noreferrer">View repository on GitHub →</a>
     </p>
