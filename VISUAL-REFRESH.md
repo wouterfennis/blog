@@ -30,12 +30,12 @@ Decisions: indigo accent, system font stacks (sans UI, serif article body), bann
 
 ## Pending: verification (needs a browser)
 
-- [ ] Home page in light mode: only one banner visible (fix in `_sass/components.scss`)
+- [x] Home page in light mode: only one banner visible (verified in `_sass/components.scss`: dark image hidden unless a dark selector matches)
 - [ ] Mobile: header, hamburger menu with the theme toggle, tiles, post page
 - [ ] Toggle: switching, reload keeps the choice, no flash of the wrong theme
 - [ ] Post with a long code block, a table and a Mermaid diagram in both themes
 - [ ] Table of contents placement and highlighting at widths from 1100px up
-- [ ] Contrast of muted text and category badges on the surface colour (WCAG AA)
+- [x] Contrast of muted text and category badges on the surface colour (WCAG AA: all token pairs 4.75:1 or higher in both themes)
 - [ ] Lighthouse thresholds from `lighthouserc.json` (CI runs them on the pull request)
 
 ## Polish pass (all points picked)

@@ -3,6 +3,12 @@ source "https://rubygems.org"
 gem "jekyll", "~> 4.3"
 gem "minima", "~> 2.5"
 
+# Removed from Ruby's default gems in 3.4+, but still required by Liquid 4 / Jekyll 4.
+gem "bigdecimal"
+gem "csv"
+gem "base64"
+gem "logger"
+
 group :jekyll_plugins do
   gem "jekyll-feed", "~> 0.12"
   gem "jekyll-seo-tag"
