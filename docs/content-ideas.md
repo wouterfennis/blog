@@ -47,3 +47,15 @@ Categories are the four site categories; tags follow the front matter rules (4-8
 - **What failed or surprised:** to be written by the author (for example commit messages that do not follow the format, such as "Point 4").
 - **Tags:** release-please, conventional commits, semantic versioning, github actions, changelog, automation, blog, ci cd
 - **Link to:** [Migrate your WordPress blog to GitHub Pages with Jekyll](/2026/03/29/migrate-your-blog-towards-github-pages/)
+
+## 5. Building a sloped cabinet with JavaScript (series)
+
+- **Category:** Programming
+- **Type:** series (four parts), technical story with lessons learned
+- **Search intent:** "parametric cabinet design with code", "AI-generated woodworking plans", "drawers under a sloped roof"
+- **Angle:** a self-taught occasional carpenter who has never built a cabinet asks Claude a design question, sees it calculate with code and asks for the program instead. Programming skills (clean code, unit and property tests) stand in for missing carpentry experience: test the design's limits before the first saw cut, then let the real build judge it.
+- **First-hand evidence:** the [Slopespace](https://github.com/wouterfennis/slopespace) repository: `notes.md` (design decisions and open risks), `plans/`, `test/`, the example drawing book in `example/en/`.
+- **What failed or surprised:** the first design had a straight back; the two-piece back panel could bow at the seam; slide length limited by the roof. More after the build.
+- **Tags:** javascript, node.js, claude code, woodworking, parametric design, svg, ai pair programming, diy
+- **Link to:** [My experience with GitHub Copilot in an open-source project](/2025/11/14/my-experience-with-github-copilot-in-an-open-source-project/), [Snapshot testing in .NET with Verify](/2023/03/27/snapshot-testing-with-verify/)
+- **Outline:** [docs/outlines/slopespace-series.md](outlines/slopespace-series.md)
