@@ -16,7 +16,7 @@ _layouts/        # Page templates; each starts with a comment describing it
 _includes/       # Partials (header, head, badges, tiles, breadcrumbs, related posts, ...)
 _plugins/        # Build hooks: image sizes + lazy loading, tag pages, JSON-LD extras, raw Markdown for llms-full.txt
 _sass/           # site.scss (tokens, base styles) and components.scss; assets/main.scss imports them
-assets/js/       # theme-toggle, code-copy, post-enhancements, mermaid-diagrams (module)
+assets/js/       # site-nav (mobile menu), theme-toggle, consent, code-copy, post-enhancements, mermaid-diagrams (module)
 category/        # One page per category; also the list of allowed categories for the checks
 test/            # Ruby minitest for _plugins (npm run test:ruby) with generated image fixtures
 Gemfile          # Ruby gems (jekyll ~4.3, minima theme, feed/seo/sitemap plugins, minitest in the test group)

@@ -11,7 +11,7 @@ Priority: **P1** high impact or low effort, **P2** worthwhile, **P3** polish.
 | --- | --- | --- | --- |
 | 1 | Quick template fixes | P1 | none |
 | 2 | Descriptive image alt text | P1 | none |
-| 3 | Privacy-friendly analytics | P1 | decision on tool |
+| 3 | Privacy-friendly analytics | P1 | none |
 | 4 | Accessible navigation and post controls | P1 | none |
 | 5 | Build-time Mermaid diagrams | P1 | none |
 | 6 | Site search and header restructure | P1 | 4 |
@@ -19,7 +19,7 @@ Priority: **P1** high impact or low effort, **P2** worthwhile, **P3** polish.
 | 8 | AI and Bing discovery | P2 | none |
 | 9 | Image formats and icons | P2 | 2 |
 | 10 | Category and tag page content | P2 | 1 |
-| 11 | Comments and end-of-post actions | P2 | decision on giscus |
+| 11 | End-of-post actions | P2 | none |
 | 12 | Tile and modern CSS polish | P3 | 4 |
 | 13 | Stricter quality gates in CI | P2 | 1 to 6 |
 
@@ -51,11 +51,12 @@ Done when: `npm run check:post` passes for every post and `npm run lint:md` is c
 
 ## PR 3: Privacy-friendly analytics
 
-Branch `feat/privacy-analytics`, commit type `feat:`. Needs a decision first: cookieless tool or consent banner.
+Branch `feat/privacy-analytics`, commit type `feat:`. Decided: keep GA4 behind an opt-in consent banner (#65).
 
-- [ ] **P1** Replace GA4 in `_includes/google-analytics.html` with cookieless analytics (Plausible, GoatCounter or
-  Cloudflare Web Analytics), or add consent handling (Consent Mode v2).
-- [ ] **P1** Add a short privacy page (what is measured, which tool, no cookies) and link it in the footer.
+- [x] **P1** Load GA4 only after opt-in consent (`assets/js/consent.js`, Consent Mode v2); Global Privacy Control
+  counts as a refusal, Do Not Track adds a note to the banner.
+- [x] **P1** Add a privacy page (`/privacy/`: what is measured, which tools, cookies, retention, rights) and link it
+  in the footer together with a "Cookie settings" button.
 
 Done when: no cookies are set on first visit, and the privacy page is in the sitemap.
 
@@ -63,13 +64,13 @@ Done when: no cookies are set on first visit, and the privacy page is in the sit
 
 Branch `fix/a11y-navigation`, commit type `fix:`.
 
-- [ ] **P1** Mobile menu: replace the minima checkbox trick in `_includes/header.html` with
+- [x] **P1** Mobile menu: replace the minima checkbox trick in `_includes/header.html` with
   `<button aria-expanded aria-controls>` and give the hamburger an accessible name (small script).
-- [ ] **P2** Copy button (`assets/js/code-copy.js`): announce "Copied" through an `aria-live="polite"` region; label code
+- [x] **P2** Copy button (`assets/js/code-copy.js`): announce "Copied" through an `aria-live="polite"` region; label code
   regions with the language ("C# code sample").
-- [ ] **P2** Heading anchors (`assets/js/post-enhancements.js`): keep the `#` link out of the heading's accessible name.
-- [ ] **P2** Table of contents: insert it after the post header in DOM order and show it as `<details>` below 1100px.
-- [ ] **P2** Check that tag chips, badges and heading anchors are at least 24×24px (WCAG 2.5.8).
+- [x] **P2** Heading anchors (`assets/js/post-enhancements.js`): keep the `#` link out of the heading's accessible name.
+- [x] **P2** Table of contents: insert it after the post header in DOM order and show it as `<details>` below 1100px.
+- [x] **P2** Check that tag chips, badges and heading anchors are at least 24×24px (WCAG 2.5.8).
 
 Done when: the menu, copy button and contents list work with keyboard only and with a screen reader (NVDA or Narrator).
 
@@ -145,14 +146,16 @@ Branch `feat/topic-pages`, commit type `feat:`. Mostly writing; depends on PR 1 
 
 Done when: every category page has unique intro text and `check:site` passes.
 
-## PR 11: Comments and end-of-post actions
+## PR 11: End-of-post actions
 
-Branch `feat/post-engagement`, commit type `feat:`. Needs a decision first: giscus or no comments.
+Branch `feat/post-engagement`, commit type `feat:`.
+Comments are deliberately left out: no giscus or other comment system (decided 2026-12-12).
 
-- [ ] **P1** Add giscus (GitHub Discussions), loaded on click or lazily, or change the About page sentence about feedback.
-- [ ] **P2** End-of-post call to action: RSS or newsletter, discussion link, share links (plain links, no third-party scripts).
+- [ ] **P2** End-of-post call to action: RSS link and share links (plain links, no third-party scripts).
+- [ ] **P2** Check that the About page does not invite comments on posts; point feedback to the existing contact options.
 
-Done when: the About page and the post layout tell the same story about feedback.
+Done when: every post ends with the RSS and share links, and the About page and the post layout tell the same story
+about feedback.
 
 ## PR 12: Tile and modern CSS polish
 
