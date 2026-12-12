@@ -16,7 +16,7 @@ faq:
 
 Authentication is often a broad, difficult and not straightforward topic to work on as a software engineer. There are endless options to secure your application and just as many ways to implement each option. And once your team has it all worked out, the business wants to onboard a new client that doesn't want to or cannot follow the previously built secure route. Just as with functional requirements, security requirements are rarely static or require continuous maintenance and upgrading.
 
-![Featured image for 2024-06-16-client-certificates-in-asp-net]({{ '/assets/images/2024/06/client-certificate-blog.jpg' | relative_url }})
+![Illustration of a knight guarding a castle gate with a padlock shield]({{ '/assets/images/2024/06/client-certificate-blog.jpg' | relative_url }})
 
 One aspect of security which I find interesting is Client Certificate Authentication. It may sound a bit old school to send along a certificate with your request, with the JWT authentication methods that are in fashion for the past years. However, I think it still has a valuable purpose to fulfill. For another angle on authentication in Azure, see my post on [SQL Server authentication and authorization with managed identities](/2023/04/19/sql-server-authentication-and-authorization-on-azure-with-managed-identities/).
 

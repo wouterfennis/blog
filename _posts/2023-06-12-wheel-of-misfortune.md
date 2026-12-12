@@ -18,7 +18,7 @@ Getting software to production is one thing, maintaining it however is a whole o
 
 Nobody likes to be called in the middle of the night to be confronted with a failing system without a clear symptom of what is going on. So why wait until problems arise before you tackle them? There is often only so much that can go wrong, and if you already have a mitigation plan ready you'll be back in your bed in no time.
 
-![Featured image for 2023-06-12-wheel-of-misfortune]({{ '/assets/images/2023/06/Wheel_of_Fortune_logo-3.png' | relative_url }})
+![Wheel of Misfortune logo, a parody of the Wheel of Fortune game show logo]({{ '/assets/images/2023/06/Wheel_of_Fortune_logo-3.png' | relative_url }})
 
 A tool I've been using to help teams think openly about this is the Wheel of Misfortune. It contains all the scenarios you would rather not encounter on a Friday afternoon. The team spins the wheel and one of the scenarios will be picked at random, the team will then sit together and determine what steps they would do to mitigate. This may sound easier than it is. Because there are often more variables involved once you start brainstorming about a specific scenario.
 

@@ -16,7 +16,7 @@ faq:
 
 You open a pull request for a README, and half of the review comments are about missing blank lines and inconsistent list indentation instead of the actual content. Markdown is a common language among developers for its simplicity, whether you're crafting a README for your open-source project, writing technical documentation, or drafting a blog post. However, as straightforward as it may seem, writing clean and consistent Markdown can sometimes be a challenge — this is where Markdownlint becomes an indispensable tool.
 
-![Featured image for 2025-05-19-markdownlint-a-developers-best-friend-for-cleaner-markdown]({{ '/assets/images/2025/05/5feac392-d10a-4354-8313-c34c56087cdf.jpg' | relative_url }})
+![Fountain pen correcting a page of text with highlighted and underlined mistakes]({{ '/assets/images/2025/05/5feac392-d10a-4354-8313-c34c56087cdf.jpg' | relative_url }})
 
 ## Key takeaways
 

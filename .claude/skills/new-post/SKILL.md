@@ -33,7 +33,7 @@ Read `.claude/rules/writing-style.md` before creating anything. The front matter
    ````markdown
    <!-- TODO: opening hook — relatable problem, observation or anecdote. Never start with a definition or "In this post I will...". -->
 
-   ![Featured image for YYYY-MM-DD-slug-from-title]({{ '/assets/images/YYYY/MM/filename.ext' | relative_url }})
+   ![TODO describe what the image shows]({{ '/assets/images/YYYY/MM/filename.ext' | relative_url }})
    <!-- TODO: add the image file and make it match the image: front matter -->
 
    ## Scope
@@ -62,7 +62,7 @@ Read `.claude/rules/writing-style.md` before creating anything. The front matter
    ````markdown
    <!-- TODO: opening hook — team scenario or seasonal context. -->
 
-   ![Featured image for YYYY-MM-DD-slug-from-title]({{ '/assets/images/YYYY/MM/filename.ext' | relative_url }})
+   ![TODO describe what the image shows]({{ '/assets/images/YYYY/MM/filename.ext' | relative_url }})
    <!-- TODO: add the image file -->
 
    ## [Theme 1]
@@ -87,7 +87,7 @@ Read `.claude/rules/writing-style.md` before creating anything. The front matter
    ````markdown
    <!-- TODO: opening context — why you attended, general impression. -->
 
-   ![Featured image for YYYY-MM-DD-slug-from-title]({{ '/assets/images/YYYY/MM/filename.ext' | relative_url }})
+   ![TODO describe what the image shows]({{ '/assets/images/YYYY/MM/filename.ext' | relative_url }})
    <!-- TODO: add the image file -->
 
    ## [Talk or theme cluster 1]
