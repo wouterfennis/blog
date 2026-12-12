@@ -1,6 +1,7 @@
 # Tests for _plugins/raw_markdown.rb: absolute image URLs and the header of the per-post Markdown copy.
 # Run: npm run test:ruby   (or: bundle exec ruby -Itest test/raw_markdown_test.rb)
 require_relative 'test_helper'
+require 'tmpdir'
 require_relative '../_plugins/raw_markdown'
 
 class RawMarkdownTest < Minitest::Test
@@ -32,5 +33,22 @@ class RawMarkdownTest < Minitest::Test
     refute_includes doc, '> '
     refute_includes doc, 'updated'
     assert doc.end_with?("---\n\nText\n")
+  end
+
+  def test_generator_writes_a_markdown_copy_per_post
+    Dir.mktmpdir do |dir|
+      site = Jekyll::Site.new(Jekyll.configuration('source' => dir, 'destination' => File.join(dir, '_site'),
+                                                   'quiet' => true, 'url' => 'https://x.test'))
+      site.posts.docs << FakePost.new({ 'title' => 'Hi' }, '/2026/01/02/hi/', Time.new(2026, 1, 2), site, 'Body')
+      RawMarkdown::Generator.new.generate(site)
+      copy = site.static_files.last
+      assert_instance_of RawMarkdown::Copy, copy
+      assert copy.modified?
+      assert_kind_of Time, copy.modified_time
+      assert copy.write(site.dest)
+      written = File.read(File.join(site.dest, '2026/01/02/hi/index.md'))
+      assert written.start_with?("# Hi\n\nURL: https://x.test/2026/01/02/hi/")
+      assert written.end_with?("---\n\nBody\n")
+    end
   end
 end

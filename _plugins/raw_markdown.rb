@@ -7,7 +7,7 @@
 require 'fileutils'
 
 module RawMarkdown
-  module_function
+  extend self
 
   def absolute(markdown, base)
     markdown.gsub(/\{\{\s*'([^']+)'\s*\|\s*relative_url\s*\}\}/) { "#{base}#{Regexp.last_match(1)}" }
