@@ -48,6 +48,9 @@ google_analytics: G-SZPGCBPM4T
 # Contact for privacy requests, shown on /privacy/ (GDPR Article 13).
 privacy_email: "privacy@woutercompiles.it"
 
+# Social preview image for generated pages without their own image (tag pages, see _plugins/tag_pages.rb).
+default_image: /assets/images/blog-banner.png
+
 # Pagination (optional, requires jekyll-paginate plugin)
 # paginate: 5
 # paginate_path: "/page:num/"
@@ -112,5 +115,6 @@ exclude:
   - CLAUDE.md
   - CONTRIBUTING.md
   - CHANGELOG.md
-  - VISUAL-REFRESH.md
+  - test
+  - eslint.config.mjs
   - LICENSE

@@ -1,0 +1,7 @@
+# Page background per colour scheme, kept in one place because three consumers need it:
+# - the --bg design token (assets/main.scss -> _sass/site.scss)
+# - the theme-color meta tags and the early theme script (_includes/head.html)
+# - the header toggle, which reads the values from those meta tags (assets/js/theme-toggle.js)
+background:
+  light: "#ffffff"
+  dark: "#14171a"

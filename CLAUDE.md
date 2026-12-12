@@ -9,15 +9,29 @@ Author: Wouter Fennis — Software Engineer and Scrum Master.
 
 ```text
 _posts/          # All blog posts as Markdown files
-_config.yml      # Jekyll site configuration (theme, plugins, permalink pattern)
-Gemfile          # Ruby gems (jekyll ~4.3, minima theme, feed/seo/sitemap plugins)
+_projects/       # Project pages (collection, layout project.html)
+_config.yml      # Jekyll site configuration (theme, plugins, permalink pattern, default_image)
+_data/           # theme.yml (page background), mermaid.yml (pinned version), version.yml (release-please), authors.yml
+_layouts/        # Page templates; each starts with a comment describing it
+_includes/       # Partials (header, head, badges, tiles, breadcrumbs, related posts, ...)
+_plugins/        # Build hooks: image sizes + lazy loading, tag pages, JSON-LD extras, raw Markdown for llms-full.txt
+_sass/           # site.scss (tokens, base styles) and components.scss; assets/main.scss imports them
+assets/js/       # theme-toggle, code-copy, post-enhancements, mermaid-diagrams (module)
+category/        # One page per category; also the list of allowed categories for the checks
+test/            # Ruby minitest for _plugins (npm run test:ruby) with generated image fixtures
+Gemfile          # Ruby gems (jekyll ~4.3, minima theme, feed/seo/sitemap plugins, minitest in the test group)
 index.md         # Home page
 about.md         # About page
 .github/
   workflows/
-    deploy.yml   # CI: build + deploy to GitHub Pages on push to main
+    deploy.yml          # Build + deploy to GitHub Pages on push to main
+    code-quality.yml    # ESLint, Stylelint and tests (npm run lint:js, lint:css, test)
+    site-checks.yml     # PR: build, check:site, check:post, Lighthouse CI
+    markdownlint.yml    # Markdown lint on push and pull request
+    release-please.yml  # Release PR and versioning
   dependabot.yml # Monthly grouped dependency update PRs (npm, gems, actions)
-docs/            # seo-geo.md (SEO/GEO architecture and how to add a post), identity.md, content-ideas.md
+docs/            # seo-geo.md (SEO/GEO architecture and how to add a post), identity.md, content-ideas.md, improvement-backlog.md
+plan/            # Earlier SEO plan (2026-09), superseded by docs/improvement-backlog.md
 .claude/
   rules/         # writing-style + language (loaded when touching _posts/), conventional-commits
   agents/        # Subagents (see "Claude Code tooling" below)
@@ -78,12 +92,14 @@ Enable GitHub Pages in the repo settings under **Pages → Source → GitHub Act
 
 Using the **minima** theme (`~> 2.5`) with a custom visual layer. Social links (GitHub, LinkedIn) are configured in `_config.yml` under `minima.social_links`.
 
-- Styles live in `assets/main.scss` (design tokens as CSS variables, base typography) and `_sass/components.scss` (header, badges, tiles, post extras).
-- Colours are CSS variables: change the indigo accent, surfaces and category tints once in the `:root` block (and `dark-tokens` mixin) of `assets/main.scss`. Use the `in-dark` mixin for rules that differ in dark mode.
+- `assets/main.scss` is only glue (Liquid values from `_data/theme.yml`, then imports). Styles live in `_sass/site.scss` (design tokens as CSS variables, base typography, minima overrides) and `_sass/components.scss` (header, badges, tiles, post extras).
+- Colours are CSS variables: change the indigo accent, surfaces and category tints once in the `:root` block (and `dark-tokens` mixin) of `_sass/site.scss`. The page background (`--bg`) is the exception: it lives in `_data/theme.yml`, because the `theme-color` meta tags and scripts need the same value. Use the `in-dark` mixin for rules that differ in dark mode.
 - Dark mode follows the OS and can be overridden with the header toggle (`assets/js/theme-toggle.js`, choice saved in `localStorage`, applied early by a script in `_includes/head.html`).
 - Fonts are system stacks (sans UI, serif article body); there are no web fonts to load.
 - Category badges use `_includes/category-badge.html`; a new category needs a tint in the `$categories` list and the `--cat-*` variables.
 - Posts get a reading-progress bar, a contents list and heading anchors from `assets/js/post-enhancements.js`.
+- Mermaid rendering, theme re-rendering and the diagram viewer live in `assets/js/mermaid-diagrams.js` (an ES module); the pinned version comes from `_data/mermaid.yml`.
+- Allowed categories for the checks come from the `category:` value of the pages in `category/`.
 - Google Analytics loads only after opt-in consent: banner in `_includes/consent.html`, logic in `assets/js/consent.js`
   (Global Privacy Control counts as a rejection; Do Not Track only adds a note to the banner), "Cookie settings" in the footer, details on `privacy.md`.
   Update `privacy.md` and bump `VERSION` in `consent.js` when tracking changes, so visitors are asked again.
@@ -130,6 +146,16 @@ Token-saving scripts (`.claude/scripts/`, zero-token deterministic work):
 `settings.json` denies reads of `node_modules`, `_site`, `vendor`, `.bundle` and the lock files.
 
 Commands: `npm run lint:md` (also runs automatically via a hook after Markdown edits),
+`npm run lint:js` (ESLint, `eslint.config.mjs`), `npm run lint:css` (Stylelint on `_sass/`, `.stylelintrc.json`), `npm run lint` (all three),
+`npm test` (Node tests for `.claude/scripts/lib.mjs` and Ruby minitest for `_plugins/image_attributes.rb` in `test/`),
 `bundle exec jekyll build` to verify the site builds.
 
-CI: `.github/workflows/site-checks.yml` runs on every pull request (build, `check:site`, `check:post` on changed posts and Lighthouse CI with the thresholds in `lighthouserc.json`). More background in `docs/`.
+## Code conventions
+
+- Every include, layout, plugin and script starts with a short comment: what it does, its parameters and who uses it.
+  Comments explain *why*; keep them when you change the code.
+- Browser JS is modern ES (`const`/`let`, arrow functions); ESLint enforces it. Inline scripts only when they must run before first paint.
+- A value used in more than one place gets a single source (`_config.yml`, `_data/`, or the `category/` pages), never a copy.
+- Plugin changes come with a test in `test/`; fixtures are generated with sharp (see the test file header).
+
+CI: `.github/workflows/code-quality.yml` runs the linters and tests on every pull request and push to `main`; `.github/workflows/site-checks.yml` runs on every pull request (build, `check:site`, `check:post` on changed posts and Lighthouse CI with the thresholds in `lighthouserc.json`). More background in `docs/`.

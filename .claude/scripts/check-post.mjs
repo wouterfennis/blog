@@ -1,7 +1,7 @@
 // Deterministic pre-publish checks for one post. Prints only findings.
 // Usage: npm run check:post -- _posts/YYYY-MM-DD-slug.md   (exit 1 when findings exist)
 import { basename } from 'node:path';
-import { readPost } from './lib.mjs';
+import { readCategories, readPost } from './lib.mjs';
 
 const path = process.argv[2];
 if (!path) {
@@ -21,12 +21,13 @@ if (fm.layout !== 'post') add('front matter: layout must be "post"');
 if (!fm.title) add('front matter: title missing');
 if (String(fm.date ?? '') !== name.slice(0, 10)) add(`front matter: date "${fm.date}" does not match filename`);
 
-const allowed = ['Programming', 'Architecture', 'CI CD', 'Scrum'];
+// Allowed categories come from the category/ pages, so they cannot drift from the site.
+const allowed = readCategories();
 const cats = [].concat(fm.categories ?? []);
 if (!cats.length) add('front matter: categories missing');
 for (const c of cats) if (!allowed.includes(c)) add(`front matter: unknown category "${c}"`);
 
-const tags = [].concat(fm.tags ?? []);
+const tags = [].concat(fm.tags ?? []).map(String);
 if (tags.length < 4 || tags.length > 8) add(`front matter: ${tags.length} tags (want 4-8)`);
 for (const t of tags) if (t !== t.toLowerCase()) add(`front matter: tag "${t}" is not lowercase`);
 
@@ -87,8 +88,8 @@ lines.forEach((line, i) => {
 
 if (inFence) add(`line ${fenceStart}: unclosed code block`);
 if (!hasFeature) add('body: no feature image before first ## heading');
-if (hasMermaid && fm.mermaid !== 'true') add('front matter: body has mermaid block but mermaid: true is missing');
-if (!hasMermaid && fm.mermaid === 'true') add('front matter: mermaid: true set but body has no mermaid block');
+if (hasMermaid && fm.mermaid !== true) add('front matter: body has mermaid block but mermaid: true is missing');
+if (!hasMermaid && fm.mermaid === true) add('front matter: mermaid: true set but body has no mermaid block');
 if (!hasReferences && !cats.includes('Scrum')) add('body: no "## References" section (required for non-Scrum posts)');
 
 const first = body.split('\n').find((l) => l.trim());
