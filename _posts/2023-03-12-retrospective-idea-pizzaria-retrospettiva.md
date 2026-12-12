@@ -16,7 +16,7 @@ faq:
 
 Retrospectives have a tendency to sometimes be repetitive and less fruitful. However, sometimes just a simple change of scenery can already open up a new perspective of underlying problems or successes that a Scrum team has been through. One method I've tried in practice is bringing the retrospective in an authentic Italian vibe. And what is the first thing people associate with Italia? Pizza 🍕 of course!
 
-![Featured image for 2023-03-12-retrospective-idea-pizzaria-retrospettiva]({{ '/assets/images/2023/03/Pizza-1024x483.jpg' | relative_url }})
+![Hands pulling a cheesy slice from a pepperoni pizza in its box]({{ '/assets/images/2023/03/Pizza-1024x483.jpg' | relative_url }})
 
 ## Key takeaways
 

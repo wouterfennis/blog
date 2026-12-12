@@ -31,10 +31,11 @@ Use it to verify that new posts are consistent with the existing style before pu
 - Use this exact format:
 
   ```markdown
-  ![Featured image for YYYY-MM-DD-slug-from-title]({{ '/assets/images/YYYY/MM/filename.ext' | relative_url }})
+  ![Describe what the image shows]({{ '/assets/images/YYYY/MM/filename.ext' | relative_url }})
   ```
 
-- The alt text must follow the pattern `Featured image for <filename-without-extension>`.
+- The alt text describes what the image shows, in one short sentence without "image of" (for example
+  `Tent and sleeping bag on a rock ledge at sunset`). Never use the filename, the slug or "Featured image for".
 
 ## Heading structure
 

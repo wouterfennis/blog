@@ -15,7 +15,7 @@ faq:
 
 Creating APIs is quite simple nowadays. You can have a functional API up and running in the Azure cloud within minutes. By using an OpenAPI library like Swagger to publish your API's definition, other systems can easily integrate and utilize its functionality. The real challenge, as with many programming aspects, lies in maintaining the software once other parties start using your API. To help your customers integrate with your API, but also to have some influence over the way the API is called, a client can be created on the maintainer side and distributed using a NuGet package.
 
-![Featured image for 2024-03-09-distributing-your-api-definition-as-a-nuget-client]({{ '/assets/images/2024/03/distributingAPIs-Klein.jpg' | relative_url }})
+![Illustration of developers packing parts of an API cloud into boxes on a delivery truck]({{ '/assets/images/2024/03/distributingAPIs-Klein.jpg' | relative_url }})
 
 ## Key takeaways
 

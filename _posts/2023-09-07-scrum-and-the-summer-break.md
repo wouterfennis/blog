@@ -16,7 +16,7 @@ faq:
 
 It's something people can look forward to months in advance: Good weather, nice scenery, not having to think about work, and always a bit on the short side once it's coming to an end. The Summer Break. Although let's not forget the heroic colleagues that stay behind, ploughing on, waiting for the postcard you always forget to send from your destination. In this article I'll zoom in on how a team can prepare itself for this period and how to get back together in the original formation in the months that follow.
 
-![Featured image for 2023-09-07-scrum-and-the-summer-break]({{ '/assets/images/2023/09/camping-1024x682.jpg' | relative_url }})
+![Tent and sleeping bag on a rock ledge at sunset, overlooking a desert valley]({{ '/assets/images/2023/09/camping-1024x682.jpg' | relative_url }})
 
 ## Key takeaways
 
