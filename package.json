@@ -17,15 +17,19 @@
     "check:post": "node .claude/scripts/check-post.mjs",
     "posts:index": "node .claude/scripts/posts-index.mjs",
     "images:optimize": "node .claude/scripts/optimize-images.mjs",
-    "check:site": "node .claude/scripts/check-site.mjs"
+    "check:site": "node .claude/scripts/check-site.mjs",
+    "serve:site": "http-server _site -p 4001 -s -c-1",
+    "check:a11y": "pa11y-ci --config .pa11yci.cjs && pa11y-ci --config .pa11yci-dark.cjs"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@mermaid-js/mermaid-cli": "^12.2.0",
     "eslint": "^10.17.0",
     "globals": "^17.15.0",
+    "http-server": "^14.1.1",
     "js-yaml": "^5.6.0",
     "markdownlint-cli": "^0.50.1",
+    "pa11y-ci": "^5.0.0",
     "sharp": "^0.35.6",
     "stylelint": "^18.2.0",
     "stylelint-config-standard-scss": "^18.0.0"

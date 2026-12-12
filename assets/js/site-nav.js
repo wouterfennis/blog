@@ -1,7 +1,8 @@
 // Mobile menu button in _includes/header.html, loaded on every page by _layouts/default.html.
 // Below 601px the links collapse behind a real button with aria-expanded, so screen readers hear
-// "Menu, collapsed/expanded". Escape and a click outside close the menu; without JavaScript the
-// js-nav class is never set and the links stay visible.
+// "Menu, collapsed/expanded". Escape and a click outside close the menu. The collapsed state comes from
+// CSS and the js class that the inline script in _includes/head.html sets before first paint (no layout
+// shift); without JavaScript there is no js class and the links stay visible.
 (() => {
   const nav = document.querySelector('.site-nav');
   const btn = nav?.querySelector('.nav-toggle');
@@ -12,7 +13,6 @@
     btn.setAttribute('aria-expanded', String(open));
   };
 
-  nav.classList.add('js-nav');
   btn.addEventListener('click', () => setOpen(btn.getAttribute('aria-expanded') !== 'true'));
 
   document.addEventListener('keydown', (e) => {

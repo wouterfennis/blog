@@ -56,6 +56,16 @@ jobs:
           done
           exit $status
 
+      # Every sitemap URL against WCAG 2 AA with axe and HTML_CodeSniffer (config: .pa11yci.cjs),
+      # served locally on port 4001. Uses the runner's Chrome instead of a Puppeteer download.
+      - name: Accessibility (pa11y-ci)
+        run: |
+          npm run serve:site > /dev/null 2>&1 &
+          npx --yes wait-on@8 --timeout 30000 http://localhost:4001/sitemap.xml
+          npm run check:a11y
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+
       - name: Lighthouse CI
         run: npx --yes @lhci/cli@0.17.x autorun --config=lighthouserc.json
 

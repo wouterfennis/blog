@@ -45,7 +45,9 @@ $categories: programming, architecture, ci-cd, scrum;
   }
 }
 
-/* Menu button (assets/js/site-nav.js): only on small screens, and only once the script runs */
+/* Menu button (assets/js/site-nav.js): only on small screens and only with JavaScript. The js class on the
+   root element comes from the inline script in _includes/head.html, so the menu is collapsed from the first
+   paint; waiting for the deferred site-nav.js caused a large layout shift. */
 .nav-toggle {
   display: none;
 }
@@ -57,11 +59,11 @@ $categories: programming, architecture, ci-cd, scrum;
   }
 
   /* Without the script the links stay visible, in the header flow instead of over the page */
-  .site-nav:not(.js-nav) {
+  :root:not(.js) .site-nav {
     position: static;
   }
 
-  .site-nav.js-nav .nav-toggle {
+  .js .site-nav .nav-toggle {
     display: flex;
     float: right;
     align-items: center;
@@ -89,7 +91,7 @@ $categories: programming, architecture, ci-cd, scrum;
     padding: 0.5rem 0.75rem;
   }
 
-  .site-nav.js-nav:not(.is-open) .trigger {
+  .js .site-nav:not(.is-open) .trigger {
     display: none;
   }
 
@@ -265,7 +267,8 @@ figure.highlight {
 
 .post-content a:not(.heading-anchor, .badge),
 .page-content p a:not(.badge),
-.site-footer p a {
+.site-footer p a,
+.consent p a {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-decoration-color: color-mix(in srgb, var(--accent) 50%, transparent);
@@ -274,7 +277,8 @@ figure.highlight {
 
 .post-content a:not(.heading-anchor, .badge):hover,
 .page-content p a:not(.badge):hover,
-.site-footer p a:hover {
+.site-footer p a:hover,
+.consent p a:hover {
   text-decoration-thickness: 2px;
   text-decoration-color: var(--accent);
 }
@@ -750,8 +754,9 @@ a.badge--lg {
   margin-bottom: 1rem;
 }
 
+/* Muted, not faded: opacity pulled the count below 4.5:1 contrast in light mode (found by pa11y). */
 .topics__tag-count {
-  opacity: 0.75;
+  color: var(--muted);
 }
 
 .latest-posts__heading {

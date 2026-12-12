@@ -12,9 +12,11 @@
   <meta name="theme-color" content="{{ _theme_bg.dark }}" media="(prefers-color-scheme: dark)" data-scheme="dark" data-light="{{ _theme_bg.light }}" data-dark="{{ _theme_bg.dark }}">
   {%- comment -%}
     Applies a saved theme choice before the stylesheet loads, so a visitor who picked a theme
-    never sees a flash of the other one. Must stay inline and synchronous; see assets/js/theme-toggle.js.
+    never sees a flash of the other one, and marks the root element with a js class, so the mobile menu
+    (assets/js/site-nav.js) starts collapsed instead of collapsing after load (layout shift).
+    Must stay inline and synchronous; see assets/js/theme-toggle.js.
   {%- endcomment %}
-  <script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);document.querySelectorAll('meta[name=theme-color]').forEach(function(m){m.removeAttribute('media');m.content=m.getAttribute('data-'+t);});}}catch(e){}</script>
+  <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);document.querySelectorAll('meta[name=theme-color]').forEach(function(m){m.removeAttribute('media');m.content=m.getAttribute('data-'+t);});}}catch(e){}</script>
   {%- comment -%} Thin pages (tag pages with few posts, see _plugins/tag_pages.rb) stay out of search results. {%- endcomment -%}
   {%- if page.noindex %}
   <meta name="robots" content="noindex, follow">
