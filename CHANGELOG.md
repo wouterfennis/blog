@@ -1,5 +1,21 @@
 # Changelog
 
+## [1.4.0](https://github.com/wouterfennis/blog/compare/v1.3.0...v1.4.0) (2026-12-12)
+
+
+### Features
+
+* add new agents for content strategy and pre-publish review processes ([#52](https://github.com/wouterfennis/blog/issues/52)) ([66ff613](https://github.com/wouterfennis/blog/commit/66ff613a985f9edaf5edfa2d1c6120dea92fcac8))
+* add Wouter's Projects section ([#51](https://github.com/wouterfennis/blog/issues/51)) ([447e7ad](https://github.com/wouterfennis/blog/commit/447e7ad1b1e83d3faac4c33d9adc19580874443c))
+* load Google Analytics only after opt-in consent ([#65](https://github.com/wouterfennis/blog/issues/65)) ([c5b1373](https://github.com/wouterfennis/blog/commit/c5b13733f386ff7870149413baabcf521d2121f4))
+
+
+### Bug Fixes
+
+* describe feature images in alt text ([#62](https://github.com/wouterfennis/blog/issues/62)) ([22b4cb6](https://github.com/wouterfennis/blog/commit/22b4cb685c49976c47a88515cc689f36f77d6e8e))
+* stop publishing internal files and refresh dependencies ([#58](https://github.com/wouterfennis/blog/issues/58)) ([6fc661f](https://github.com/wouterfennis/blog/commit/6fc661f083091cc817fc7e162a6f70eeb5dafe82))
+* tidy templates for SEO and accessibility ([#59](https://github.com/wouterfennis/blog/issues/59)) ([e0a62ca](https://github.com/wouterfennis/blog/commit/e0a62ca0c38ce4d0aa0394e8269a2d06dd23fd15))
+
 ## [1.3.0](https://github.com/wouterfennis/blog/compare/v1.2.1...v1.3.0) (2026-04-01)
 
 
