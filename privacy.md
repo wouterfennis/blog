@@ -42,7 +42,8 @@ visitors find the blog. Until then, no Google script is loaded and no Google coo
 - **Settings:** Google signals and ad personalisation are switched off. The data is not used for advertising
   and not combined with your Google account.
 - **Legal basis:** your consent (Article 6(1)(a) GDPR and Article 11.7a of the Dutch Telecommunications Act).
-- **Retention:** event data is kept for 2 months, then deleted by Google.
+- **Retention:** event data is kept for 2 months, and data linked to your visitor ID for 2 months after
+  your last visit. Google then deletes it.
 - **Transfers:** Google LLC is certified under the EU-US Data Privacy Framework, which covers transfers to the United States.
 
 | Cookie | Set by | Purpose | Expires |
