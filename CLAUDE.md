@@ -101,6 +101,9 @@ Using the **minima** theme (`~> 2.5`) with a custom visual layer. Social links (
 - Posts get a reading-progress bar, a contents list and heading anchors from `assets/js/post-enhancements.js`.
 - Mermaid rendering, theme re-rendering and the diagram viewer live in `assets/js/mermaid-diagrams.js` (an ES module); the pinned version comes from `_data/mermaid.yml`.
 - Allowed categories for the checks come from the `category:` value of the pages in `category/`.
+- Google Analytics loads only after opt-in consent: banner in `_includes/consent.html`, logic in `assets/js/consent.js`
+  (Global Privacy Control counts as a rejection; Do Not Track only adds a note to the banner), "Cookie settings" in the footer, details on `privacy.md`.
+  Update `privacy.md` and bump `VERSION` in `consent.js` when tracking changes, so visitors are asked again.
 
 ## Content conventions
 

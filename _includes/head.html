@@ -1,5 +1,6 @@
 {%- comment -%}
-  Document head: meta tags, SEO tags (jekyll-seo-tag), stylesheet, favicon, feed link and analytics.
+  Document head: meta tags, SEO tags (jekyll-seo-tag), stylesheet, favicon and feed link.
+  Analytics are not loaded here: see _includes/consent.html (opt-in only).
   The theme-color values come from _data/theme.yml; data-light/data-dark let scripts switch them.
 {%- endcomment -%}
 {%- assign _theme_bg = site.data.theme.background -%}
@@ -17,7 +18,4 @@
   <link rel="stylesheet" href="{{ "/assets/main.css" | relative_url }}">
   <link rel="icon" href="{{ "/assets/favicon.svg" | relative_url }}" type="image/svg+xml">
   {%- feed_meta -%}
-  {%- if jekyll.environment == 'production' and site.google_analytics -%}
-    {%- include google-analytics.html -%}
-  {%- endif -%}
 </head>
