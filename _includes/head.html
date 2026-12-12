@@ -1,9 +1,18 @@
+{%- comment -%}
+  Document head: meta tags, SEO tags (jekyll-seo-tag), stylesheet, favicon, feed link and analytics.
+  The theme-color values come from _data/theme.yml; data-light/data-dark let scripts switch them.
+{%- endcomment -%}
+{%- assign _theme_bg = site.data.theme.background -%}
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#14171a" media="(prefers-color-scheme: dark)">
-  <script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);document.querySelectorAll('meta[name=theme-color]').forEach(function(m){m.removeAttribute('media');m.content=t==='dark'?'#14171a':'#ffffff';});}}catch(e){}</script>
+  <meta name="theme-color" content="{{ _theme_bg.light }}" media="(prefers-color-scheme: light)" data-light="{{ _theme_bg.light }}" data-dark="{{ _theme_bg.dark }}">
+  <meta name="theme-color" content="{{ _theme_bg.dark }}" media="(prefers-color-scheme: dark)" data-light="{{ _theme_bg.light }}" data-dark="{{ _theme_bg.dark }}">
+  {%- comment -%}
+    Applies a saved theme choice before the stylesheet loads, so a visitor who picked a theme
+    never sees a flash of the other one. Must stay inline and synchronous; see assets/js/theme-toggle.js.
+  {%- endcomment %}
+  <script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);document.querySelectorAll('meta[name=theme-color]').forEach(function(m){m.removeAttribute('media');m.content=m.getAttribute('data-'+t);});}}catch(e){}</script>
   {%- seo -%}
   <link rel="stylesheet" href="{{ "/assets/main.css" | relative_url }}">
   <link rel="icon" href="{{ "/assets/favicon.svg" | relative_url }}" type="image/svg+xml">

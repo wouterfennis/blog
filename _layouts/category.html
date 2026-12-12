@@ -1,6 +1,10 @@
 ---
 layout: default
 ---
+{%- comment -%}
+  Category page: posts whose categories contain page.category. One page per category in category/;
+  the check scripts read the allowed categories from those pages.
+{%- endcomment -%}
 
 <div class="category-archive category-archive--{{ page.category | slugify }}">
 

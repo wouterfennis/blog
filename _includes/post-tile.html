@@ -1,3 +1,7 @@
+{%- comment -%}
+  Post card for lists. Params: post, heading_level (default "h2"), lead (true = full-width first tile).
+  The image link is hidden from assistive tech because the title link goes to the same place.
+{%- endcomment -%}
 {%- assign _pt_post = include.post -%}
 {%- assign _pt_heading = include.heading_level | default: "h2" -%}
 {%- assign _pt_date_format = site.minima.date_format | default: "%b %-d, %Y" -%}

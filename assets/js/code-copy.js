@@ -1,29 +1,32 @@
-document.querySelectorAll('pre > code').forEach(function(codeEl) {
+// Code block helpers for posts, loaded by _layouts/post.html:
+// a Copy button, a language label from the fenced block's identifier and keyboard access to scrollable blocks.
+document.querySelectorAll('pre > code').forEach((codeEl) => {
   // Mermaid blocks are replaced by rendered diagrams, so a copy button would be left dangling.
   if (codeEl.classList.contains('language-mermaid')) return;
-  var btn = document.createElement('button');
+  const pre = codeEl.parentElement;
+
+  const btn = document.createElement('button');
   btn.textContent = 'Copy';
   btn.className = 'code-copy-btn';
   btn.setAttribute('aria-label', 'Copy code to clipboard');
-  btn.addEventListener('click', function() {
-    navigator.clipboard.writeText(codeEl.innerText).then(function() {
-      btn.textContent = 'Copied!';
-      setTimeout(function() { btn.textContent = 'Copy'; }, 1500);
-    }).catch(function() {
-      btn.textContent = 'Failed';
-      setTimeout(function() { btn.textContent = 'Copy'; }, 1500);
-    });
+  const flash = (text) => {
+    btn.textContent = text;
+    setTimeout(() => { btn.textContent = 'Copy'; }, 1500);
+  };
+  btn.addEventListener('click', () => {
+    navigator.clipboard.writeText(codeEl.innerText).then(() => flash('Copied!'), () => flash('Failed'));
   });
+
   // Scrollable code blocks must be reachable by keyboard.
-  codeEl.parentElement.setAttribute('tabindex', '0');
-  codeEl.parentElement.setAttribute('role', 'region');
-  codeEl.parentElement.setAttribute('aria-label', 'Code sample');
-  codeEl.parentElement.insertAdjacentElement('afterend', btn);
+  pre.setAttribute('tabindex', '0');
+  pre.setAttribute('role', 'region');
+  pre.setAttribute('aria-label', 'Code sample');
+  pre.insertAdjacentElement('afterend', btn);
 
   // Language label from the fenced block's identifier (language-csharp, language-yaml, ...).
-  var match = /language-([\w+#-]+)/.exec(codeEl.className);
-  if (match && ['mermaid', 'plaintext', 'text'].indexOf(match[1]) === -1) {
-    var label = document.createElement('span');
+  const match = /language-([\w+#-]+)/.exec(codeEl.className);
+  if (match && !['plaintext', 'text'].includes(match[1])) {
+    const label = document.createElement('span');
     label.className = 'code-lang';
     label.setAttribute('aria-hidden', 'true');
     label.textContent = match[1];

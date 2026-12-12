@@ -15,7 +15,7 @@ module TagPages
         'tag' => entry['name'],
         'description' => "All #{entry['count']} blog posts tagged #{entry['name']} on #{site.config['title']}.",
         'permalink' => entry['url'],
-        'image' => '/assets/images/blog-banner.png',
+        'image' => site.config['default_image'],
       }
       @content = ''
     end
