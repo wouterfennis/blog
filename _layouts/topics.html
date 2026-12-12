@@ -1,0 +1,38 @@
+---
+layout: default
+---
+{%- comment -%}
+  Topics hub (topics.md, /topics/), linked from the header instead of one link per category:
+  every category page (pages with `category:` in category/) with its description and post count,
+  then the most used tags (site.tag_index from _plugins/tag_pages.rb) and a link to all tags.
+  Parameter: page.popular_tags (optional) = how many tags to show, default 16.
+{%- endcomment -%}
+<div class="topics">
+
+  <h1 class="archive__heading">{{ page.title | escape }}</h1>
+  <p class="category-archive__description">{{ page.description | escape }}</p>
+
+  <h2 class="latest-posts__heading">Categories</h2>
+  <ul class="topics__categories">
+    {%- assign category_pages = site.pages | where_exp: "p", "p.category" | sort: "title" -%}
+    {%- for cp in category_pages -%}
+    {%- assign topic_posts = site.posts | where_exp: "post", "post.categories contains cp.category" -%}
+    <li class="topic-card topic-card--{{ cp.category | slugify }}">
+      <h3 class="topic-card__title"><a href="{{ cp.url | relative_url }}">{{ cp.title | escape }}</a></h3>
+      <p class="topic-card__description">{{ cp.description | escape }}</p>
+      <p class="topic-card__meta">{{ topic_posts.size }} posts</p>
+    </li>
+    {%- endfor -%}
+  </ul>
+
+  <h2 class="latest-posts__heading">Popular tags</h2>
+  {%- assign tag_limit = page.popular_tags | default: 16 -%}
+  {%- assign linked_tags = site.tag_index | where_exp: "e", "e.url" | sort: "count" | reverse -%}
+  <ul class="post-tags topics__tags">
+    {%- for entry in linked_tags limit: tag_limit -%}
+    <li class="post-tags__item"><a class="post-tags__link" href="{{ entry.url | relative_url }}" rel="tag">{{ entry.name | escape }} <span class="topics__tag-count">({{ entry.count }})</span></a></li>
+    {%- endfor -%}
+  </ul>
+  <p class="topics__all-tags"><a href="{{ '/tags/' | relative_url }}">Browse all tags</a></p>
+
+</div>
