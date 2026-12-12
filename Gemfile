@@ -27,5 +27,5 @@ gem "http_parser.rb", "~> 0.6.0", :platforms => [:jruby]
 # Not needed to build the site.
 group :test do
   gem "minitest", "~> 5.25"
-  gem "simplecov", require: false
+  gem "simplecov", "~> 1.3", require: false
 end

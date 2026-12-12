@@ -5,7 +5,7 @@
 require 'simplecov'
 SimpleCov.start do
   coverage_dir 'coverage/ruby'
-  add_filter { |file| !file.filename.include?('/_plugins/') }
+  skip { |file| !file.filename.include?('/_plugins/') }
 end
 
 require 'minitest/autorun'
