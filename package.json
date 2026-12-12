@@ -19,7 +19,7 @@
     "images:optimize": "node .claude/scripts/optimize-images.mjs",
     "check:site": "node .claude/scripts/check-site.mjs",
     "serve:site": "http-server _site -p 4001 -s -c-1",
-    "check:a11y": "pa11y-ci --config .pa11yci.cjs"
+    "check:a11y": "pa11y-ci --config .pa11yci.cjs && pa11y-ci --config .pa11yci-dark.cjs"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

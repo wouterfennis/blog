@@ -754,8 +754,9 @@ a.badge--lg {
   margin-bottom: 1rem;
 }
 
+/* Muted, not faded: opacity pulled the count below 4.5:1 contrast in light mode (found by pa11y). */
 .topics__tag-count {
-  opacity: 0.75;
+  color: var(--muted);
 }
 
 .latest-posts__heading {

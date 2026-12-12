@@ -145,7 +145,7 @@ Token-saving scripts (`.claude/scripts/`, zero-token deterministic work):
 `npm run check:post -- <path>` lists checklist violations for one post (exit 1 when any),
 `npm run posts:index` prints one line per post (date-slug, categories, title, tags),
 `npm run check:site` crawls the built `_site` (links, images, titles, descriptions, H1, JSON-LD, sitemap),
-`npm run serve:site` serves `_site` on port 4001 and `npm run check:a11y` then tests every sitemap URL with pa11y-ci (axe + HTML_CodeSniffer, WCAG 2 AA, config `.pa11yci.cjs`; set `CHROME_PATH` to your Chrome),
+`npm run serve:site` serves `_site` on port 4001 and `npm run check:a11y` then tests every sitemap URL with pa11y-ci in light and dark mode (axe + HTML_CodeSniffer, WCAG 2 AA, config `.pa11yci.cjs` and `.pa11yci-dark.cjs`; set `CHROME_PATH` to your Chrome),
 `npm run diagrams` renders new or changed Mermaid diagrams to `assets/diagrams/` with the installed Chrome (`-- --force` re-renders all),
 `npm run check:diagrams` fails when a diagram SVG is missing or unused,
 `node .claude/scripts/indexnow.mjs --dry-run` shows what the deploy job submits to IndexNow,
