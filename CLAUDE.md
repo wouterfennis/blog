@@ -26,6 +26,7 @@ about.md         # About page
   workflows/
     deploy.yml          # Build + deploy to GitHub Pages on push to main
     code-quality.yml    # ESLint, Stylelint and tests (npm run lint:js, lint:css, test)
+    sonarqube.yml       # SonarQube Cloud analysis with test coverage (config: sonar-project.properties)
     site-checks.yml     # PR: build, check:site, check:post, Lighthouse CI
     markdownlint.yml    # Markdown lint on push and pull request
     release-please.yml  # Release PR and versioning
@@ -145,6 +146,7 @@ Token-saving scripts (`.claude/scripts/`, zero-token deterministic work):
 Commands: `npm run lint:md` (also runs automatically via a hook after Markdown edits),
 `npm run lint:js` (ESLint, `eslint.config.mjs`), `npm run lint:css` (Stylelint on `_sass/`, `.stylelintrc.json`), `npm run lint` (all three),
 `npm test` (Node tests for `.claude/scripts/lib.mjs` and Ruby minitest for `_plugins/image_attributes.rb` in `test/`),
+`npm run test:coverage` (same tests, writes `coverage/` for SonarQube Cloud),
 `bundle exec jekyll build` to verify the site builds.
 
 ## Code conventions
@@ -155,4 +157,4 @@ Commands: `npm run lint:md` (also runs automatically via a hook after Markdown e
 - A value used in more than one place gets a single source (`_config.yml`, `_data/`, or the `category/` pages), never a copy.
 - Plugin changes come with a test in `test/`; fixtures are generated with sharp (see the test file header).
 
-CI: `.github/workflows/code-quality.yml` runs the linters and tests on every pull request and push to `main`; `.github/workflows/site-checks.yml` runs on every pull request (build, `check:site`, `check:post` on changed posts and Lighthouse CI with the thresholds in `lighthouserc.json`). More background in `docs/`.
+CI: `.github/workflows/code-quality.yml` runs the linters and tests on every pull request and push to `main`; `.github/workflows/sonarqube.yml` sends the code and coverage to SonarQube Cloud (project `wouterfennis_blog` in the `wouterfennis` organization, the same as TimeForCode; needs the `SONAR_TOKEN` secret); `.github/workflows/site-checks.yml` runs on every pull request (build, `check:site`, `check:post` on changed posts and Lighthouse CI with the thresholds in `lighthouserc.json`). More background in `docs/`.
