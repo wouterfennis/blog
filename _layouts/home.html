@@ -1,14 +1,19 @@
 ---
 layout: default
 ---
+{%- comment -%}
+  Home page: decorative banner (light and dark variant, sizes added by _plugins/image_attributes.rb),
+  visible H1 (page.heading) with intro and profile sidebar, featured posts, topics, latest posts.
+  With an odd number of featured posts the first tile is a full-width lead tile, so the grid stays even.
+{%- endcomment -%}
 
 <div class="home">
 
   {%- if page.hero_image -%}
   <div class="hero-image">
-    <img class="hero-image__img--light" src="{{ page.hero_image | relative_url }}" alt="" width="1536" height="330" fetchpriority="high">
+    <img class="hero-image__img--light" src="{{ page.hero_image | relative_url }}" alt="" fetchpriority="high">
     {%- if page.hero_image_dark -%}
-    <img class="hero-image__img--dark" src="{{ page.hero_image_dark | relative_url }}" alt="" width="1536" height="331" loading="lazy">
+    <img class="hero-image__img--dark" src="{{ page.hero_image_dark | relative_url }}" alt="" loading="lazy">
     {%- endif -%}
   </div>
   {%- endif -%}

@@ -4,6 +4,12 @@
   "scripts": {
     "lint:md": "markdownlint \"**/*.md\" --ignore node_modules --ignore _site --ignore vendor",
     "lint:md:fix": "markdownlint \"**/*.md\" --fix --ignore node_modules --ignore _site --ignore vendor",
+    "lint:js": "eslint .",
+    "lint:css": "stylelint \"_sass/**/*.scss\"",
+    "lint": "npm run lint:md && npm run lint:js && npm run lint:css",
+    "test:js": "node --test .claude/scripts/lib.test.mjs",
+    "test:ruby": "bundle exec ruby test/image_attributes_test.rb",
+    "test": "npm run test:js && npm run test:ruby",
     "sync:mermaid": "node -e \"const v=require('./node_modules/mermaid/package.json').version;require('fs').writeFileSync('_data/mermaid.yml','version: '+v+'\\n');\"",
     "check:post": "node .claude/scripts/check-post.mjs",
     "posts:index": "node .claude/scripts/posts-index.mjs",
@@ -11,14 +17,20 @@
     "check:site": "node .claude/scripts/check-site.mjs"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
+    "js-yaml": "^5.6.0",
     "markdownlint-cli": "^0.50.1",
-    "sharp": "^0.35.6"
+    "sharp": "^0.35.6",
+    "stylelint": "^18.2.0",
+    "stylelint-config-standard-scss": "^18.0.0"
   },
   "dependencies": {
     "mermaid": "^12.4.1"
   },
   "overrides": {
-    "js-yaml": "^5.4.3",
+    "js-yaml": "$js-yaml",
     "katex": "^0.19.0",
     "smol-toml": "^1.9.1"
   }

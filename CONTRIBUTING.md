@@ -29,11 +29,16 @@ Every commit **must** follow the [Conventional Commits](https://www.conventional
 
 ### Blog-specific mapping
 
+The same table is used by Claude Code in `.claude/rules/conventional-commits.md`; keep both in sync.
+
 | What you are doing | Commit prefix | Version bump |
 | --- | --- | --- |
-| Adding a new blog post | `feat:` | minor — `1.x.0` |
-| Fixing a typo or editing an existing post | `fix:` | patch — `1.0.x` |
-| Site redesign or breaking URL change | `feat!:` | major — `x.0.0` |
+| Adding a new post | `feat:` | minor — `1.x.0` |
+| Updating or significantly expanding an existing post | `feat:` | minor — `1.x.0` |
+| Fixing a typo or small edit in an existing post | `fix:` | patch — `1.0.x` |
+| Repairing a broken link or image | `fix:` | patch — `1.0.x` |
+| Site redesign or any breaking URL change | `feat!:` | major — `x.0.0` |
+| Docs, tooling, CI, or Claude Code configuration (no site content change) | `docs:`, `chore:`, `ci:` | none |
 
 `feat!:` signals a breaking change. Alternatively, add `BREAKING CHANGE: <description>` in the commit footer.
 
@@ -111,12 +116,13 @@ bundle exec jekyll serve --livereload
 # Site available at http://localhost:4000
 ```
 
-Markdown linting:
+Linting and tests (the same commands run in CI):
 
 ```bash
 npm ci
-npm run lint:md
-npm run lint:md:fix   # auto-fix where possible
+npm run lint          # Markdown, JavaScript and SCSS
+npm run lint:md:fix   # auto-fix Markdown where possible
+npm test              # Node tests for .claude/scripts, Ruby tests for _plugins
 ```
 
 ## Working with Claude Code

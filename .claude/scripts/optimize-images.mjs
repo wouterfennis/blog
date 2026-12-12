@@ -3,7 +3,7 @@
 // social network renders WebP previews. Images only used inside posts become WebP. GIF and SVG are skipped.
 // Usage: npm run images:optimize [-- --min-kb 300 --max-width 1600] [-- path/to/image.png ...]
 import { readFileSync, readdirSync, statSync, writeFileSync, unlinkSync } from 'node:fs';
-import { extname, join, parse } from 'node:path';
+import { join, parse } from 'node:path';
 import sharp from 'sharp';
 
 const args = process.argv.slice(2);

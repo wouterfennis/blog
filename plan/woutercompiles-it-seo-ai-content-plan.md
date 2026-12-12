@@ -1,5 +1,8 @@
 # Wouter Compiles IT — SEO, AI-Crawler & Content Improvement Plan
 
+> **Status (2026-12-12): superseded** by [docs/improvement-backlog.md](../docs/improvement-backlog.md), which is the
+> current plan. Kept for history only; do not add new items here.
+
 **Site:** <https://woutercompiles.it/> (Jekyll, `minima` theme, GitHub Pages)
 **Repo:** <https://github.com/wouterfennis/blog>
 **Prepared:** 2026-09-10
