@@ -84,6 +84,21 @@ To set this up:
 2. Generate a new token with at least `repo` scope (classic) or the fine-grained permissions listed above.
 3. In this repository go to **Settings > Secrets and variables > Actions** and create a secret named `RELEASE_PLEASE_TOKEN` with the token value.
 
+### Token expiry
+
+The token expires (GitHub suggests 90 days by default), and nothing warns you when it does:
+the Release Please run on `main` fails, no Release PR appears, and the version stops moving.
+Prefer a fine-grained token with a long expiry, and put a reminder in your calendar a week before it ends.
+
+Signs that the token has expired:
+
+- The **Release Please** workflow run fails with `release-please failed: Bad credentials`.
+- `gh run list --workflow release-please.yml` shows a row of failed runs after each merge to `main`.
+
+To fix it, generate a new token as described above, replace the value of the `RELEASE_PLEASE_TOKEN` secret,
+and re-run the latest failed Release Please run (`gh run rerun <run-id>`) or merge the next pull request.
+Release-please then picks up every commit since the last release, so nothing is lost.
+
 ## Content and SEO rules
 
 Follow [docs/seo-geo.md](docs/seo-geo.md) when adding or changing posts. A pull request runs the site checks (build, `npm run check:site`, `npm run check:post` on changed posts and Lighthouse CI).
