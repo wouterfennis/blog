@@ -2,6 +2,8 @@
 title: "OMP Travel Time"
 description: "A PowerShell module that shows real-time, traffic-aware travel time to your home address directly in your Oh My Posh terminal prompt."
 github_url: "https://github.com/wouterfennis/omp-travel-time"
+image: /assets/images/projects/omp-travel-time.png
+image_alt: "Oh My Posh prompt with the travel time segment showing 7 minutes"
 tags: [powershell, oh my posh, google routes api, windows, terminal, developer tools]
 order: 3
 related_posts:

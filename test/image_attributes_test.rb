@@ -56,6 +56,13 @@ class ImageAttributesTest < Minitest::Test
     assert_includes second, 'loading="lazy"'
   end
 
+  def test_project_tiles_follow_the_same_eager_then_lazy_rule
+    tile = '<img class="project-tile__image" src="/images/sample.png">'
+    first, second = ImageAttributes.process(SITE, tile * 2, false).scan(/<img[^>]*>/)
+    refute_includes first, 'loading='
+    assert_includes second, 'loading="lazy"'
+  end
+
   # The post image and the tile each have their own "first" (a related-posts tile below the content).
   def test_first_tile_after_the_post_images_is_still_eager
     tile = '<img class="post-tile__image" src="/images/sample.png">'

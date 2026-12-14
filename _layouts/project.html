@@ -4,6 +4,7 @@ layout: default
 {%- comment -%}
   Single project page from the _projects collection. Its SoftwareSourceCode JSON-LD comes from
   _plugins/structured_data.rb (codeRepository from github_url, programmingLanguage from the tags).
+  The front matter `image` (with `image_alt`) is shown above the content and is also the og:image.
 {%- endcomment -%}
 <article class="project">
 
@@ -20,6 +21,10 @@ layout: default
     </ul>
     {%- endif -%}
   </header>
+
+  {%- if page.image -%}
+  <img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | escape }}" class="project-image">
+  {%- endif -%}
 
   <div class="project-content">
     {{ content }}

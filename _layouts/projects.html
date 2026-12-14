@@ -3,6 +3,7 @@ layout: default
 ---
 {%- comment -%}
   Projects overview: one card per item in the _projects collection, sorted by `order` (used by projects.md).
+  The card image is the project's front matter `image`; its alt is empty because the title right below names it.
 {%- endcomment -%}
 
 <div class="projects-index">
@@ -18,9 +19,14 @@ layout: default
   <div class="project-tiles">
     {%- for project in sorted_projects -%}
     <article class="project-tile">
-      <h2><a href="{{ project.url | relative_url }}">{{ project.title | escape }}</a></h2>
-      <p>{{ project.description | escape }}</p>
-      <a href="{{ project.github_url }}" target="_blank" rel="noopener noreferrer">View on GitHub →</a>
+      {%- if project.image -%}
+      <img src="{{ project.image | relative_url }}" alt="" class="project-tile__image">
+      {%- endif -%}
+      <div class="project-tile__body">
+        <h2><a href="{{ project.url | relative_url }}">{{ project.title | escape }}</a></h2>
+        <p>{{ project.description | escape }}</p>
+        <a href="{{ project.github_url }}" target="_blank" rel="noopener noreferrer">View on GitHub →</a>
+      </div>
     </article>
     {%- endfor -%}
   </div>

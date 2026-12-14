@@ -2,6 +2,8 @@
 title: "Cifra"
 description: "A web application that generates pre-formatted Excel exam grading spreadsheets from reusable class and test definitions, eliminating repetitive manual setup."
 github_url: "https://github.com/wouterfennis/Cifra"
+image: /assets/images/projects/cifra.png
+image_alt: "GitHub repository card for Cifra"
 tags: [dotnet, csharp, blazor, aspnet, excel, education, docker]
 order: 4
 ---

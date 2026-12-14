@@ -37,11 +37,11 @@ module ImageAttributes
     size ? %( width="#{size[0]}" height="#{size[1]}") : ''
   end
 
-  # Post images and post tiles load lazily, except the first of each (the likely LCP element).
+  # Post images and post or project tiles load lazily, except the first of each (the likely LCP element).
   def loading_attributes(tag, in_post_content, eager_left)
     return '' if tag =~ /\bloading=/i
 
-    is_tile = tag.include?('post-tile__image')
+    is_tile = tag.include?('post-tile__image') || tag.include?('project-tile__image')
     if in_post_content && eager_left[:content]
       eager_left[:content] = false
       ''
