@@ -5,7 +5,7 @@ github_url: "https://github.com/wouterfennis/omp-travel-time"
 image: /assets/images/projects/omp-travel-time.png
 image_alt: "Oh My Posh prompt with the travel time segment showing 7 minutes"
 tags: [powershell, oh my posh, google routes api, windows, terminal, developer tools]
-order: 3
+order: 4
 related_posts:
   - /2025/11/14/my-experience-with-github-copilot-in-an-open-source-project/
 ---

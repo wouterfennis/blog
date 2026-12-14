@@ -5,7 +5,7 @@ github_url: "https://github.com/wouterfennis/blog"
 image: /assets/images/projects/wouter-compiles-it.jpg
 image_alt: "Home page of the Wouter Compiles IT blog"
 tags: [jekyll, github pages, github actions, ruby, mermaid, seo, claude code, github copilot]
-order: 6
+order: 3
 ---
 
 ## About this project
