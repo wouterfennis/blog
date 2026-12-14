@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.6.0](https://github.com/wouterfennis/blog/compare/v1.5.0...v1.6.0) (2026-12-14)
+
+
+### Features
+
+* add Slopespace to the projects page ([#84](https://github.com/wouterfennis/blog/issues/84)) ([3f49d5e](https://github.com/wouterfennis/blog/commit/3f49d5ebe594dc7d9af1c283c9bc31d14fe94060))
+* add the Fennis Aannemersbedrijf website to the projects page ([#82](https://github.com/wouterfennis/blog/issues/82)) ([9199d98](https://github.com/wouterfennis/blog/commit/9199d98dd1751a414ecb98863de1ceff9bca7b9c))
+* show a picture on every project card and project page ([#80](https://github.com/wouterfennis/blog/issues/80)) ([ff1c8bd](https://github.com/wouterfennis/blog/commit/ff1c8bdf8ae7d2a3be83ac4a73d553c4238ec8d4))
+
 ## [1.5.0](https://github.com/wouterfennis/blog/compare/v1.4.0...v1.5.0) (2026-12-12)
 
 
