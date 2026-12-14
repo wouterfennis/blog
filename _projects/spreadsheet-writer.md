@@ -5,7 +5,7 @@ github_url: "https://github.com/wouterfennis/SpreadsheetWriter"
 image: /assets/images/projects/spreadsheet-writer.png
 image_alt: "GitHub repository card for SpreadsheetWriter"
 tags: [dotnet, csharp, excel, epplus, nuget, fluent api]
-order: 5
+order: 8
 ---
 
 ## About this project

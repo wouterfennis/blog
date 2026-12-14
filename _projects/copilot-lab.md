@@ -5,7 +5,7 @@ github_url: "https://github.com/wouterfennis/copilot-lab"
 image: /assets/images/projects/copilot-lab.png
 image_alt: "GitHub repository card for Copilot Lab"
 tags: [github copilot, ai, developer tools, prompt engineering, testing, dotnet, csharp]
-order: 2
+order: 7
 related_posts:
   - /2025/11/14/my-experience-with-github-copilot-in-an-open-source-project/
 ---

@@ -5,7 +5,7 @@ github_url: "https://github.com/wouterfennis/Cifra"
 image: /assets/images/projects/cifra.png
 image_alt: "GitHub repository card for Cifra"
 tags: [dotnet, csharp, blazor, aspnet, excel, education, docker]
-order: 4
+order: 5
 ---
 
 ## About this project

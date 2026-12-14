@@ -5,7 +5,7 @@ github_url: "https://github.com/wouterfennis/Aannemersbedrijf-Fennis-Website"
 image: /assets/images/projects/aannemersbedrijf-fennis.jpg
 image_alt: "Home page of the Fennis Bouw- en Aannemersbedrijf website"
 tags: [html, css, javascript, github pages, seo, lighthouse, sonarqube]
-order: 7
+order: 6
 ---
 
 ## About this project
