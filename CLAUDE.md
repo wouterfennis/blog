@@ -28,10 +28,11 @@ about.md         # About page
     deploy.yml          # Build + deploy to GitHub Pages on push to main
     code-quality.yml    # ESLint, Stylelint and tests (npm run lint:js, lint:css, test)
     sonarqube.yml       # SonarQube Cloud analysis with test coverage (config: sonar-project.properties)
+    dependency-security.yml # Dependency review on PRs, npm audit + bundler-audit (high and up)
     site-checks.yml     # PR: build, check:site, check:post, pa11y-ci, Lighthouse CI
     markdownlint.yml    # Markdown lint on push and pull request
     release-please.yml  # Release PR and versioning
-  dependabot.yml # Monthly grouped dependency update PRs (npm, gems, actions)
+  dependabot.yml # Monthly grouped dependency update PRs (npm, gems, actions); security updates and alerts are on in the repo settings
 docs/            # seo-geo.md (SEO/GEO architecture and how to add a post), identity.md, content-ideas.md, improvement-backlog.md
 plan/            # Earlier SEO plan (2026-09), superseded by docs/improvement-backlog.md
 .claude/
@@ -154,6 +155,7 @@ Token-saving scripts (`.claude/scripts/`, zero-token deterministic work):
 
 Commands: `npm run lint:md` (also runs automatically via a hook after Markdown edits),
 `npm run lint:js` (ESLint, `eslint.config.mjs`), `npm run lint:css` (Stylelint on `_sass/`, `.stylelintrc.json`), `npm run lint` (all three),
+`npm run audit` (npm audit and bundler-audit, high severity and up; `gem install bundler-audit` first),
 `npm test` (Node tests for `.claude/scripts/lib.mjs` and `post-checks.mjs` and Ruby minitest for the plugins in `_plugins/` (`test/*_test.rb`)),
 `npm run test:coverage` (same tests, writes `coverage/` for SonarQube Cloud),
 `bundle exec jekyll build` to verify the site builds.
@@ -166,4 +168,4 @@ Commands: `npm run lint:md` (also runs automatically via a hook after Markdown e
 - A value used in more than one place gets a single source (`_config.yml`, `_data/`, or the `category/` pages), never a copy.
 - Plugin changes come with a test in `test/`; fixtures are generated with sharp (see the test file header).
 
-CI: `.github/workflows/code-quality.yml` runs the linters and tests on every pull request and push to `main`; `.github/workflows/sonarqube.yml` sends the code and coverage to SonarQube Cloud (project `wouterfennis_blog` in the `wouterfennis` organization, the same as TimeForCode; needs the `SONAR_TOKEN` secret); `.github/workflows/site-checks.yml` runs on every pull request (`check:diagrams`, build, `check:site`, `check:post` on changed posts, `check:a11y` and Lighthouse CI with the thresholds in `lighthouserc.json`: performance 0.9, LCP 2.5 s, CLS 0.1). More background in `docs/`.
+CI: `.github/workflows/code-quality.yml` runs the linters and tests on every pull request and push to `main`; `.github/workflows/sonarqube.yml` sends the code and coverage to SonarQube Cloud (project `wouterfennis_blog` in the `wouterfennis` organization, the same as TimeForCode; needs the `SONAR_TOKEN` secret); `.github/workflows/site-checks.yml` runs on every pull request (`check:diagrams`, build, `check:site`, `check:post` on changed posts, `check:a11y` and Lighthouse CI with the thresholds in `lighthouserc.json`: performance 0.9, LCP 2.5 s, CLS 0.1); `.github/workflows/dependency-security.yml` runs GitHub's dependency review on pull requests and `npm audit` plus `bundler-audit` on pull requests and pushes to `main` (fails on high or critical). Dependabot alerts, Dependabot security updates, secret scanning and push protection are enabled in the repository settings. More background in `docs/`.

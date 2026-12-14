@@ -19,7 +19,10 @@
     "images:optimize": "node .claude/scripts/optimize-images.mjs",
     "check:site": "node .claude/scripts/check-site.mjs",
     "serve:site": "http-server _site -p 4001 -s -c-1",
-    "check:a11y": "pa11y-ci --config .pa11yci.cjs && pa11y-ci --config .pa11yci-dark.cjs"
+    "check:a11y": "pa11y-ci --config .pa11yci.cjs && pa11y-ci --config .pa11yci-dark.cjs",
+    "audit": "npm run audit:npm && npm run audit:gems",
+    "audit:npm": "npm audit --audit-level=high",
+    "audit:gems": "bundle-audit check --update"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

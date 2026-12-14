@@ -1,0 +1,64 @@
+# Checks the external libraries (npm packages, Ruby gems, GitHub Actions) for known vulnerabilities.
+# - dependency-review: on pull requests, fails when a change adds or upgrades to a dependency with a
+#   known vulnerability of high severity or worse (GitHub Advisory Database).
+# - audit: npm audit and bundler-audit on everything already in the lock files, also on pushes to main.
+# Dependabot alerts and security updates (repository settings) cover new advisories between pushes.
+name: Dependency security
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dependency-security-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  dependency-review:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Review dependency changes
+        uses: actions/dependency-review-action@v4
+        with:
+          fail-on-severity: high
+          comment-summary-in-pr: on-failure
+
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+
+      - name: Setup Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: ".ruby-version"
+
+      # High and critical only: the moderate glob advisory in pa11y-ci (test tooling, never shipped)
+      # has no fix without a breaking downgrade. npm audit reads package-lock.json; no install needed.
+      - name: Audit npm packages
+        run: npm audit --audit-level=high
+
+      # bundler-audit reads Gemfile.lock against the ruby-advisory-db; it is not in the Gemfile
+      # because the site build does not need it.
+      - name: Audit Ruby gems
+        run: |
+          gem install bundler-audit --no-document
+          bundle-audit check --update
