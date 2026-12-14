@@ -2,6 +2,8 @@
 title: "Wouter Compiles IT blog"
 description: "The source of this blog: a Jekyll site on GitHub Pages, migrated from WordPress with GitHub Copilot and extended with Claude Code tooling."
 github_url: "https://github.com/wouterfennis/blog"
+image: /assets/images/projects/wouter-compiles-it.jpg
+image_alt: "Home page of the Wouter Compiles IT blog"
 tags: [jekyll, github pages, github actions, ruby, mermaid, seo, claude code, github copilot]
 order: 6
 ---

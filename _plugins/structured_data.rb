@@ -76,7 +76,8 @@ module StructuredData
       '@context' => 'https://schema.org', '@type' => 'SoftwareSourceCode', '@id' => "#{data['url']}#software",
       'name' => fm['title'], 'description' => fm['description'], 'url' => data['url'],
       'codeRepository' => fm['github_url'], 'programmingLanguage' => languages.empty? ? nil : languages,
-      'keywords' => fm['tags'], 'author' => ctx[:person], 'isPartOf' => ctx[:website]
+      'keywords' => fm['tags'], 'author' => ctx[:person], 'isPartOf' => ctx[:website],
+      'image' => image_object(data['image'], doc[:image_size])
     }.compact
   end
 

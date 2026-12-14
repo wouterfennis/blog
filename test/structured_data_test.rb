@@ -61,6 +61,13 @@ class StructuredDataTest < Minitest::Test
     refute out.key?('datePublished')
   end
 
+  def test_project_image_becomes_an_image_object
+    doc = { url: '/projects/x/', collection: 'projects', data: { 'title' => 'X' }, image_size: [1200, 600] }
+    out = StructuredData.transform({ '@type' => 'BlogPosting', 'image' => 'https://example.com/x.png' }, doc, CTX)
+    assert_equal({ '@type' => 'ImageObject', 'url' => 'https://example.com/x.png', 'width' => 1200, 'height' => 600 },
+                 out['image'])
+  end
+
   def test_profile_page_person_gets_the_shared_id
     out = StructuredData.transform({ '@type' => 'ProfilePage', 'mainEntity' => { 'name' => 'Ada' } }, { url: '/about/' }, CTX)
     assert_equal PERSON_ID, out['mainEntity']['@id']

@@ -2,6 +2,8 @@
 title: "Copilot Lab"
 description: "A hands-on lab series for learning to use GitHub Copilot responsibly and effectively, covering prompting, planning, testing, and prompt governance."
 github_url: "https://github.com/wouterfennis/copilot-lab"
+image: /assets/images/projects/copilot-lab.png
+image_alt: "GitHub repository card for Copilot Lab"
 tags: [github copilot, ai, developer tools, prompt engineering, testing, dotnet, csharp]
 order: 2
 related_posts:
