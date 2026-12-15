@@ -32,11 +32,11 @@ You can also browse [all tags](/tags/).
 
 - Professional Scrum Master II (Scrum.org)
 - Professional Scrum Master I (Scrum.org)
-- Microsoft Certified: DevOps Engineer Expert (AZ-400)
-- Microsoft Certified: Azure Developer Associate (AZ-204)
-- Microsoft Certified: Azure Security Engineer Associate (AZ-500)
-- Microsoft Certified: Azure Fundamentals (AZ-900)
-- GitHub Copilot (GH-300)
+- [Microsoft Certified: DevOps Engineer Expert (AZ-400)](https://learn.microsoft.com/api/credentials/share/en-gb/WouterFennis-5565/7E0B9E34C6436319?sharingId=70D15BEC4D1F9C80)
+- [Microsoft Certified: Azure Developer Associate (AZ-204)](https://learn.microsoft.com/api/credentials/share/en-gb/WouterFennis-5565/2418E9CB166F6BE8?sharingId=70D15BEC4D1F9C80)
+- [Microsoft Certified: Azure Security Engineer Associate (AZ-500)](https://learn.microsoft.com/api/credentials/share/en-gb/WouterFennis-5565/72F77F5B503A4B07?sharingId=70D15BEC4D1F9C80)
+- [Microsoft Certified: Azure Fundamentals (AZ-900)](https://learn.microsoft.com/api/credentials/share/en-gb/WouterFennis-5565/6376CB45572FDED?sharingId=70D15BEC4D1F9C80)
+- [GitHub Copilot (GH-300)](https://learn.microsoft.com/api/credentials/share/en-gb/WouterFennis-5565/5AD47978E6E5DCF0?sharingId=70D15BEC4D1F9C80)
 - Anthropic Courses: Claude with the Anthropic API
 
 <script type="application/ld+json">
@@ -54,11 +54,11 @@ You can also browse [all tags](/tags/).
     "hasCredential": [
       { "@type": "EducationalOccupationalCredential", "name": "Professional Scrum Master II", "recognizedBy": { "@type": "Organization", "name": "Scrum.org" } },
       { "@type": "EducationalOccupationalCredential", "name": "Professional Scrum Master I", "recognizedBy": { "@type": "Organization", "name": "Scrum.org" } },
-      { "@type": "EducationalOccupationalCredential", "name": "Microsoft Certified: DevOps Engineer Expert (AZ-400)", "recognizedBy": { "@type": "Organization", "name": "Microsoft" } },
-      { "@type": "EducationalOccupationalCredential", "name": "Microsoft Certified: Azure Developer Associate (AZ-204)", "recognizedBy": { "@type": "Organization", "name": "Microsoft" } },
-      { "@type": "EducationalOccupationalCredential", "name": "Microsoft Certified: Azure Security Engineer Associate (AZ-500)", "recognizedBy": { "@type": "Organization", "name": "Microsoft" } },
-      { "@type": "EducationalOccupationalCredential", "name": "Microsoft Certified: Azure Fundamentals (AZ-900)", "recognizedBy": { "@type": "Organization", "name": "Microsoft" } },
-      { "@type": "EducationalOccupationalCredential", "name": "GitHub Copilot (GH-300)", "recognizedBy": { "@type": "Organization", "name": "GitHub" } },
+      { "@type": "EducationalOccupationalCredential", "name": "Microsoft Certified: DevOps Engineer Expert (AZ-400)", "url": "https://learn.microsoft.com/api/credentials/share/en-gb/WouterFennis-5565/7E0B9E34C6436319?sharingId=70D15BEC4D1F9C80", "recognizedBy": { "@type": "Organization", "name": "Microsoft" } },
+      { "@type": "EducationalOccupationalCredential", "name": "Microsoft Certified: Azure Developer Associate (AZ-204)", "url": "https://learn.microsoft.com/api/credentials/share/en-gb/WouterFennis-5565/2418E9CB166F6BE8?sharingId=70D15BEC4D1F9C80", "recognizedBy": { "@type": "Organization", "name": "Microsoft" } },
+      { "@type": "EducationalOccupationalCredential", "name": "Microsoft Certified: Azure Security Engineer Associate (AZ-500)", "url": "https://learn.microsoft.com/api/credentials/share/en-gb/WouterFennis-5565/72F77F5B503A4B07?sharingId=70D15BEC4D1F9C80", "recognizedBy": { "@type": "Organization", "name": "Microsoft" } },
+      { "@type": "EducationalOccupationalCredential", "name": "Microsoft Certified: Azure Fundamentals (AZ-900)", "url": "https://learn.microsoft.com/api/credentials/share/en-gb/WouterFennis-5565/6376CB45572FDED?sharingId=70D15BEC4D1F9C80", "recognizedBy": { "@type": "Organization", "name": "Microsoft" } },
+      { "@type": "EducationalOccupationalCredential", "name": "GitHub Copilot (GH-300)", "url": "https://learn.microsoft.com/api/credentials/share/en-gb/WouterFennis-5565/5AD47978E6E5DCF0?sharingId=70D15BEC4D1F9C80", "recognizedBy": { "@type": "Organization", "name": "GitHub" } },
       { "@type": "EducationalOccupationalCredential", "name": "Claude with the Anthropic API", "recognizedBy": { "@type": "Organization", "name": "Anthropic" } }
     ]
   }
