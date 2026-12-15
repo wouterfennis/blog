@@ -4,8 +4,7 @@ Writing brief for a series about [Slopespace](https://github.com/wouterfennis/sl
 that turns a few dimensions into a complete drawing book for a two-drawer cabinet under a sloped roof
 (a "knieschot", knee wall). Short entry in [content-ideas.md](../content-ideas.md).
 
-Status (2026-12-15): outline only, no post file yet. The cabinet has not been built. The original Claude Code
-thread is in [slopespace-transcript.md](slopespace-transcript.md) (Dutch, tool work summarised in brackets).
+Status (2026-12-15): outline only, no post file yet. The cabinet has not been built.
 
 ## Origin story
 
@@ -29,7 +28,7 @@ earlier woodworking experience. The calculations and saw cuts are already in fro
 
 ### Beats from the original thread
 
-Facts from [slopespace-transcript.md](slopespace-transcript.md) that Part 1 can use:
+Facts from the original Claude Code thread that Part 1 can use:
 
 - **Prompt first.** The opening question was about writing a prompt, not about the cabinet. Claude's template
   included "ask questions if something is missing, before you draw", which made it ask before it assumed.
@@ -160,7 +159,7 @@ pages and nesting → SVG sheets, HTML book, CSV files, PDF. Side branch: invali
 ## Notes for the author
 
 - The project page `_projects/slopespace.md` exists (PR #84); link it from Part 1.
-- The transcript is Dutch: translate quotes in the post, and keep them short.
+- The original thread is Dutch: translate quotes in the post, and keep them short.
 - The first version wrote Dutch file names (`maten.json`, `genereer.js`); worth one sentence, since Part 2 covers the
   switch to an English codebase.
 - It is Node.js, not a browser app; the Docker web form is a nice extra for Part 1 or 3.
