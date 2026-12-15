@@ -10,7 +10,7 @@ order: 2
 
 ## About this project
 
-Slopespace started with a design question: how do you fit two drawers under a sloped roof, in the space behind a knee wall? Instead of an answer I wanted a program, so I could refine the design myself and test it before the first saw cut.
+Slopespace started with a question about writing a prompt for a design: how do you fit two drawers under a sloped roof, in the space behind a knee wall? Instead of an answer I wanted a program, so I could refine the design myself and test it before the first saw cut.
 
 You enter a few dimensions in `dimensions.json` and Slopespace generates a complete drawing book for a two-drawer plywood cabinet with ball-bearing slides. Everything is calculated from your dimensions: the sloped side walls, the wedge-shaped drawer boxes, the maximum slide length the roof allows, the cut list and the layout of the parts on the sheets. Unusable dimensions stop the generator with a clear message instead of a drawing that cannot be built.
 
