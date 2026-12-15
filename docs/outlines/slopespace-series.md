@@ -56,6 +56,10 @@ Facts from [slopespace-transcript.md](slopespace-transcript.md) that Part 1 can 
 You cannot verify carpentry you have never done, but you can verify software. Tests, property tests with random
 dimensions and clear validation errors push the design to its limits before the first saw cut.
 
+The series is about more than tests (decided 2026-12-15): learning carpentry through a program, assumptions
+(Claude's and my own, such as the rough first measurements) and refactoring mathematical code I could not have
+written myself. Tests are the tool that makes that possible, not the goal.
+
 Honest limit, to state in the post: tests prove that the model is consistent with itself and with the rules I put
 in. They do not catch a slide that is 2 mm off, wood that moves, or a wall that is not straight. That is what
 Part 4 is for.
