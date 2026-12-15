@@ -12,7 +12,7 @@ order: 8
 
 Generating Excel output in a .NET application typically means writing verbose, imperative code: instantiate a workbook, get a worksheet, set cell A1, set cell A2, apply formatting to a range, and so on. SpreadsheetWriter wraps that complexity behind a clean fluent interface so the intent of the spreadsheet structure is visible at a glance in the code.
 
-The library targets common scenarios where you need to produce consistently-formatted Excel files from code — reports, data exports, generated templates — without tying your domain logic directly to EPPlus. The abstractions layer keeps the consumer code testable and leaves room to swap the underlying engine if needed.
+The library targets common scenarios where you need to produce consistently-formatted Excel files from code — reports, data exports, generated templates — without tying your domain logic directly to EPPlus. The abstractions layer keeps the consumer code testable and leaves room to swap the underlying engine if needed. [Cifra](/projects/cifra/) uses it to generate its exam grading spreadsheets.
 
 ## Key features
 
