@@ -4,16 +4,17 @@ title: "Part 1: Building a sloped cabinet with JavaScript"
 date: 2026-12-15
 categories: [Programming]
 image: /assets/images/2026/12/slopespace-overview.jpg
-description: "A software engineer learns carpentry through code: a sloped cabinet, the assumptions of an AI and refactoring maths I could not have written myself."
+description: "How I learn carpentry through JavaScript: a sloped cabinet, the assumptions of an AI and refactoring maths I could not have written myself."
 tags: [javascript, node.js, claude code, woodworking, refactoring, ai pair programming, diy]
 mermaid: true
 ---
 
 I wanted to build a cabinet under the sloped roof of our bedroom, so I asked Claude to help me get drawings I could
-saw from. A little later I had a complete set of drawings, made by a program Claude had written to draw them. The
-program turned out to be the interesting part. I did not need an answer, I needed the program. I have built a few things in wood, but never a
-cabinet, let alone one with a 44-degree slope at the back. What I do know is how to design, write and test software. So before a single
-plank gets sawn, this cabinet goes through the callus-free hands of a software engineer. This is the first part of a series about
+saw from. A little later I had a complete set of drawings, made by a JavaScript program Claude had written to draw
+them. The program turned out to be the interesting part. I did not need an answer, I needed the program. I have
+built a few things in wood, but never a cabinet, let alone one with a 44-degree slope at the back. What I do know is
+how to design, write and test software. So before a single plank gets sawn, this cabinet goes through the
+callus-free hands of a software engineer. This is the first part of a series about
 [Slopespace](https://github.com/wouterfennis/slopespace), from that first conversation up to the moment the saw comes
 out.
 
@@ -149,9 +150,10 @@ findings became a set of improvement plans.
 
 Here is the problem. Refactoring code means changing its structure without changing its behaviour, and I could not
 judge the behaviour. I can follow most of the trigonometry, but I could not have written it, and I certainly cannot
-tell at a glance whether it is right. So the plans put the safety net first: snapshot tests that compare the generated
-cut list, sheet layout and parts list for the default dimensions, written before any refactoring started. The rule for every step was simple. The
-output must stay identical, down to the millimetre, unless the plan says otherwise.
+tell at a glance whether it is right. So the plans put the safety net first: snapshot tests that compare the
+generated cut list, sheet layout and parts list for the default dimensions, written before any refactoring started.
+The rule for every step was simple. The output must stay identical, down to the millimetre, unless the plan says
+otherwise.
 
 That is how the geometry got readable names, one small step at a time:
 
