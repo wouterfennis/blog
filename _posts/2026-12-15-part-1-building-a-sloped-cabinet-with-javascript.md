@@ -11,8 +11,7 @@ mermaid: true
 
 I wanted to build a cabinet under the sloped roof of our bedroom, so I asked Claude to help me get drawings I could
 saw from. A little later I had a complete set of drawings, made by a program Claude had written to draw them. The
-cabinet was wrong: it had a straight back, and the space under a sloped roof does not. But the program was the
-interesting part. I did not need an answer, I needed the program. I have built a few things in wood, but never a
+program turned out to be the interesting part. I did not need an answer, I needed the program. I have built a few things in wood, but never a
 cabinet, let alone one with a 44-degree slope at the back. What I do know is how to design, write and test software. So before a single
 plank gets sawn, this cabinet goes through the callus-free hands of a software engineer. This is the first part of a series about
 [Slopespace](https://github.com/wouterfennis/slopespace), from that first conversation up to the moment the saw comes
