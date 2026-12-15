@@ -47,6 +47,8 @@ paper, and certainly not something I could check on paper.
 
 ## About this series
 
+![Slopespace logo: a sloped wooden line over two stacked drawers, next to the name Slopespace]({{ '/assets/images/2026/12/slopespace-logo.webp' | relative_url }})
+
 Slopespace is the program that came out of this. You give it a few dimensions and it produces a drawing book for the
 cabinet: drawings of every side and every part, a list of the parts to saw, how to lay them out on the plywood
 sheets, and the saw cuts in the order you make them. It is a Node.js command-line tool without runtime
