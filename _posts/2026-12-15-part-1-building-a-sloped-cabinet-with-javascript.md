@@ -150,7 +150,8 @@ findings became a set of improvement plans.
 
 Here is the problem. Refactoring code means changing its structure without changing its behaviour, and I could not
 judge the behaviour. I can follow most of the trigonometry, but I could not have written it, and I certainly cannot
-tell at a glance whether it is right. So the plans put the safety net first: snapshot tests that compare the
+tell at a glance whether it is right. So the plans put the safety net first:
+[snapshot tests](/2023/03/27/snapshot-testing-with-verify/) that compare the
 generated cut list, sheet layout and parts list for the default dimensions, written before any refactoring started.
 The rule for every step was simple. The output must stay identical, down to the millimetre, unless the plan says
 otherwise.
