@@ -30,8 +30,8 @@ You can also browse [all tags](/tags/).
 
 ## Certifications
 
-- Professional Scrum Master II (Scrum.org)
-- Professional Scrum Master I (Scrum.org)
+- [Professional Scrum Master II (Scrum.org)](https://www.scrum.org/certificates/820968)
+- [Professional Scrum Master I (Scrum.org)](https://www.scrum.org/certificates/425591)
 - [Microsoft Certified: DevOps Engineer Expert (AZ-400)](https://learn.microsoft.com/api/credentials/share/en-gb/WouterFennis-5565/7E0B9E34C6436319?sharingId=70D15BEC4D1F9C80)
 - [Microsoft Certified: Azure Developer Associate (AZ-204)](https://learn.microsoft.com/api/credentials/share/en-gb/WouterFennis-5565/2418E9CB166F6BE8?sharingId=70D15BEC4D1F9C80)
 - [Microsoft Certified: Azure Security Engineer Associate (AZ-500)](https://learn.microsoft.com/api/credentials/share/en-gb/WouterFennis-5565/72F77F5B503A4B07?sharingId=70D15BEC4D1F9C80)
@@ -49,11 +49,11 @@ You can also browse [all tags](/tags/).
     "url": "{{ '/about/' | absolute_url }}",
     "jobTitle": "Senior Software Engineer, Lead Developer and Scrum Master",
     "worksFor": { "@type": "Organization", "name": "Info Support", "url": "https://www.infosupport.com/" },
-    "sameAs": ["{{ site.author.linkedin }}", "{{ site.author.github }}"],
+    "sameAs": ["{{ site.author.linkedin }}", "{{ site.author.github }}", "https://www.scrum.org/user/519597"],
     "knowsAbout": [".NET", "C#", "Azure", "CI/CD", "Software architecture", "Scrum"],
     "hasCredential": [
-      { "@type": "EducationalOccupationalCredential", "name": "Professional Scrum Master II", "recognizedBy": { "@type": "Organization", "name": "Scrum.org" } },
-      { "@type": "EducationalOccupationalCredential", "name": "Professional Scrum Master I", "recognizedBy": { "@type": "Organization", "name": "Scrum.org" } },
+      { "@type": "EducationalOccupationalCredential", "name": "Professional Scrum Master II", "url": "https://www.scrum.org/certificates/820968", "recognizedBy": { "@type": "Organization", "name": "Scrum.org" } },
+      { "@type": "EducationalOccupationalCredential", "name": "Professional Scrum Master I", "url": "https://www.scrum.org/certificates/425591", "recognizedBy": { "@type": "Organization", "name": "Scrum.org" } },
       { "@type": "EducationalOccupationalCredential", "name": "Microsoft Certified: DevOps Engineer Expert (AZ-400)", "url": "https://learn.microsoft.com/api/credentials/share/en-gb/WouterFennis-5565/7E0B9E34C6436319?sharingId=70D15BEC4D1F9C80", "recognizedBy": { "@type": "Organization", "name": "Microsoft" } },
       { "@type": "EducationalOccupationalCredential", "name": "Microsoft Certified: Azure Developer Associate (AZ-204)", "url": "https://learn.microsoft.com/api/credentials/share/en-gb/WouterFennis-5565/2418E9CB166F6BE8?sharingId=70D15BEC4D1F9C80", "recognizedBy": { "@type": "Organization", "name": "Microsoft" } },
       { "@type": "EducationalOccupationalCredential", "name": "Microsoft Certified: Azure Security Engineer Associate (AZ-500)", "url": "https://learn.microsoft.com/api/credentials/share/en-gb/WouterFennis-5565/72F77F5B503A4B07?sharingId=70D15BEC4D1F9C80", "recognizedBy": { "@type": "Organization", "name": "Microsoft" } },
