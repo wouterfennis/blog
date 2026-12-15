@@ -77,7 +77,7 @@ Part 4 is for.
 
 - **Category:** Programming
 - **Type:** series, technical post told as a story (short code samples only)
-- **Tags:** javascript, node.js, claude code, woodworking, parametric design, svg, ai pair programming, diy
+- **Tags:** javascript, node.js, claude code, woodworking, refactoring, svg, ai pair programming, diy
 - **Feature image:** `example/en/01-overview.svg` from the Slopespace repo (own MIT-licensed work), converted to
   PNG or JPEG under `assets/images/YYYY/MM/`.
 

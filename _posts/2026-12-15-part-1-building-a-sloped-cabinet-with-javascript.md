@@ -5,7 +5,7 @@ date: 2026-12-15
 categories: [Programming]
 image: /assets/images/2026/12/slopespace-overview.jpg
 description: "A software engineer learns carpentry through code: a sloped cabinet, the assumptions of an AI and refactoring maths I could not have written myself."
-tags: [javascript, node.js, claude code, woodworking, parametric design, ai pair programming, diy]
+tags: [javascript, node.js, claude code, woodworking, refactoring, ai pair programming, diy]
 mermaid: true
 ---
 
