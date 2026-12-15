@@ -18,7 +18,7 @@ plank gets sawn, this cabinet goes through the callus-free hands of a software e
 [Slopespace](https://github.com/wouterfennis/slopespace), from that first conversation up to the moment the saw comes
 out.
 
-![3D drawing of a two-drawer plywood cabinet with a sloped back]({{ '/assets/images/2026/12/slopespace-overview.jpg' | relative_url }})
+![3D drawing of a two-drawer plywood cabinet with a sloped back, with the Slopespace logo in the corner]({{ '/assets/images/2026/12/slopespace-overview.jpg' | relative_url }})
 
 ## A first cabinet with a slope in it
 
