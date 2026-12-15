@@ -29,7 +29,7 @@ drawers for clothes there.
 My carpentry is self-taught and occasional. I can saw straight and screw things together, but I have never built a
 cabinet. And this one is not a box. The slope makes almost everything harder. The side walls follow the roof, so
 they are cut at an angle. The base and the top meet that sloped back at an angle too, so their back edges cannot be
-cut square. And the roof decides how long each drawer can be: the upper drawer gets runners of at most 350 mm, the
+cut square. And the roof decides how long each drawer can be: the upper drawer gets slides of at most 350 mm, the
 lower one 650 mm.
 
 ![Side view of the cabinet: the sloped back runs from the top front to the back of the floor, with a short upper drawer and a long lower drawer underneath it]({{ '/assets/images/2026/12/slopespace-side-section.webp' | relative_url }})
@@ -37,7 +37,7 @@ lower one 650 mm.
 *The cabinet seen from the side, cut through the middle. Every angled edge follows from the slope of the roof.*
 
 Every one of those dimensions depends on the others. Change the height of the lower drawer, and the upper drawer,
-its runners, the side walls and the list of parts to saw all move. That is not something I wanted to work out on
+its slides, the side walls and the list of parts to saw all move. That is not something I wanted to work out on
 paper, and certainly not something I could check on paper.
 
 ## About this series
@@ -62,14 +62,14 @@ list: the space, the material, the hardware, the joints, the drawings I wanted, 
 was "ask questions if something is missing, before you draw". That turned out to be the most useful line of all.
 
 I filled it in: a space of 1600 × 800 × 700 mm (width, depth, height), two drawers, 18 mm plywood, screws. Claude
-asked four questions (one cabinet or two, full width or not, which drawer runners, which handles) and then designed
+asked four questions (one cabinet or two, full width or not, which drawer slides, which handles) and then designed
 the cabinet. To produce the drawings it wrote a small Node.js program. Not because I asked for JavaScript: Python was
 not installed on my machine, so Node.js it was.
 
 The result looked impressive. Drawings from every side, the cabinet pulled apart to show how it fits together, every
 part with its holes, and how to cut it all from the plywood sheets. And it was a rectangular cabinet with a straight
 back, 780 mm deep, with an empty lower drawer of about 36 kg. Claude had flagged risks itself: the very wide drawers,
-runners of 700 mm that are hard to find, and "the design has not been physically tested, build one drawer first".
+slides of 700 mm that are hard to find, and "the design has not been physically tested, build one drawer first".
 What it had not flagged was the shape of the room. So I replied with one sentence: a knee wall slopes at the back.
 
 > Then my design is wrong. I assumed a straight back of 800 mm deep over the full height.
@@ -101,11 +101,11 @@ saw cut the way I review a pull request.
 
 What I can do is what I do every working day. Keep the code clean, make the rules explicit, write tests, and iterate.
 If I cannot judge whether a cabinet is right, I can at least make the generator tell me when it is *impossible*: a
-part with a negative size, a drawer taller than the space it slides into, a runner that runs into the roof.
+part with a negative size, a drawer taller than the space it slides into, a slide that runs into the roof.
 
 Where my experience does not help is the physical world. The straight back was the first example, but not the last.
 Weight kept me busy as well. A drawer 1.5 metres wide, made of plywood and filled with clothes, gets heavy, and drawer
-runners do not carry unlimited weight: most pairs I could buy are rated for 45 kg. So I kept looking for places where
+slides do not carry unlimited weight: most pairs I could buy are rated for 45 kg. So I kept looking for places where
 the cabinet could lose weight without losing strength. None of that came from a failing test. It came from me looking
 at a drawing and imagining it in my hands. Tests can only check the rules I put in; deciding on the rules is still my
 job.
@@ -124,8 +124,8 @@ Today the input is a small JSON file. The defaults are still the dimensions from
 }
 ```
 
-Most of it reads as you would expect. `flatDepth` is the short flat piece of ceiling before the slope starts, the
-slides are the drawer runners, and `kerf` is the width of the saw blade, the material you lose with every cut.
+Most of it reads as you would expect. `flatDepth` is the short flat piece of ceiling before the slope starts
+and `kerf` is the width of the saw blade, the material you lose with every cut.
 Running `node generate.js` turns that into the drawing book, a printable HTML page with all drawings, and CSV files
 for the parts list and the saw cuts.
 
@@ -156,7 +156,7 @@ What I like most is what happens when the numbers cannot be built. The generator
 Error: dimensions.json: "slides.lengthUpper" (360 mm) is too long for the upper drawer; the roof slope allows at most 350 mm (back height 35.7 mm)
 ```
 
-That message is a design rule turned into code. On paper I would have bought 360 mm runners and discovered during
+That message is a design rule turned into code. On paper I would have bought 360 mm slides and discovered during
 assembly that the drawer hits the roof. Here the generator finds out first, and tells me the limit.
 
 ## How much truth is in a vibe-coded design?
@@ -175,14 +175,14 @@ really rules for the design:
 
 - No hardcoded dimensions in texts or drawings: every number comes from the generator's calculations.
 - A changed snapshot is a suspected bug first, and only updated after it has been explained.
-- A change to the construction, the runners or the weight they carry must state its assumption, because the drawings
+- A change to the construction, the slides or the weight they carry must state its assumption, because the drawings
   have not been tested physically.
 
 That last rule matters most. Claude makes assumptions all the time, as the straight back showed. I want them written
 down where I can see them.
 
-And then there is what tests cannot check. A runner that is 2 mm off. Wood that moves. A wall that is not straight.
-The notes in the repository list the open risks honestly: 650 mm runners are not available everywhere, and the empty
+And then there is what tests cannot check. A slide that is 2 mm off. Wood that moves. A wall that is not straight.
+The notes in the repository list the open risks honestly: 650 mm slides are not available everywhere, and the empty
 lower drawer still weighs about 23 kg. No test suite answers those. Only the real world does: the tape measure in the
 bedroom, and a trial drawer in the workshop.
 
