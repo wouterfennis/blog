@@ -110,10 +110,15 @@ Slopespace felt similar, with one big difference: there I knew the domain, here 
 of a saw cut the way I review a pull request.
 
 So the review became a way of learning. Every drawing raised a question, and the answer was in the code, in a note
-or one question away. Why is the drawer box 26 mm narrower than the opening? Because a side-mounted drawer slide
-needs 13 mm of space on each side. Why does a saw cut cost 3 mm? Because the blade turns that much wood into dust.
-Why does a cut need an angle at all? Because the base meets a sloped back, and the saw blade has to be tilted to make
-the edge fit. None of this is new to a carpenter, but I learned it in the order the cabinet needed it.
+or one question away. A few examples:
+
+- **Why is the drawer box 26 mm narrower than the opening?** A side-mounted drawer slide needs 13 mm of space on
+  each side.
+- **Why does a saw cut cost 3 mm?** The blade turns that much wood into dust.
+- **Why does a cut need an angle at all?** The base meets a sloped back, and the saw blade has to be tilted to make
+  the edge fit.
+
+None of this is new to a carpenter, but I learned it in the order the cabinet needed it.
 
 Some of it I had to work out by thinking about wood, not code. Weight is the best example. A drawer 1.5 metres
 wide, made of plywood and filled with clothes, gets heavy, and drawer slides do not carry unlimited weight: most pairs
