@@ -26,6 +26,11 @@ In Dutch houses the low wall under a sloped roof is called a *knieschot*, a knee
 awkward: deep at the floor, shallow at the top. Ours is in a bedroom, about 1600 mm wide, and I wanted two large
 drawers for clothes there.
 
+![Side view of an attic: a sloped roof, a low knee wall on each side and the empty triangular space behind the knee wall]({{ '/assets/images/2026/12/attic-knee-wall.webp' | relative_url }})
+
+*An attic seen from the side. The knee wall closes off the low part under the roof, and the space behind it is
+usually left empty.*
+
 My carpentry is self-taught and occasional. I can saw straight and screw things together, but I have never built a
 cabinet. And this one is not a box. The slope makes almost everything harder. The side walls follow the roof, so
 they are cut at an angle. The base and the top meet that sloped back at an angle too, so their back edges cannot be
