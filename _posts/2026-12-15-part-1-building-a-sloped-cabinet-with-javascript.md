@@ -52,7 +52,7 @@ paper, and certainly not something I could check on paper.
 Slopespace is the program that came out of this. You give it a few dimensions and it produces a drawing book for the
 cabinet: drawings of every side and every part, a list of the parts to saw, how to lay them out on the plywood
 sheets, and the saw cuts in the order you make them. It is a Node.js command-line tool without runtime
-dependencies, built with Claude Code. Most of the code is vibe coded: I steered, reviewed and tested, Claude wrote.
+dependencies, built with Claude Code. Most of the code is vibe-coded: I steered, reviewed and tested, Claude wrote.
 
 Two things in this story calculate, so to keep them apart: *Claude* is the AI I worked with, and *the generator* is
 Slopespace, the program that calculates the cabinet. Claude wrote the generator; the generator draws the cabinet.
@@ -238,8 +238,8 @@ far wider range than I would ever try by hand. Partly because of the rules in `C
 and a changed snapshot is a suspected bug first, only accepted after it has been explained.
 
 And then there is what tests cannot check. A slide that is 2 mm off. Wood that moves. A wall that is not straight.
-The notes in the repository list the open risks honestly: 650 mm slides are not available everywhere, and the empty
-lower drawer still weighs about 23 kg. No test suite answers those. Only the real world does: the tape measure in the
+The notes in the repository list the open risks honestly: 650 mm slides are not available everywhere, and even in the
+sloped design the empty lower drawer still weighs about 23 kg, down from 36 kg in the first one. No test suite answers those. Only the real world does: the tape measure in the
 bedroom, and a trial drawer in the workshop.
 
 ## Conclusion
