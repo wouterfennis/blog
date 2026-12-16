@@ -11,12 +11,11 @@ mermaid: true
 
 I wanted to build a cabinet under the sloped roof of our attic, so I asked Claude to help me get drawings I could
 saw from. A little later I had a complete set of drawings, made by a JavaScript program Claude had written to draw
-them. The program turned out to be the interesting part. I have
-built a few things in wood, but never a cabinet, let alone one with a 44-degree slope at the back. What I do know is
-how to design, write and test software. So before a single plank gets sawn, this cabinet goes through the
-callus-free hands of a software engineer. This is the first part of a series about
-[Slopespace](https://github.com/wouterfennis/slopespace), from that first conversation up to the moment the saw comes
-out.
+them. The program turned out to be the interesting part. I have built a few things in wood, but never a cabinet, let
+alone one with a 44-degree slope at the back. What I do know is how to design, write and test software. So before a
+single plank gets sawn, this cabinet goes through the callus-free hands of a software engineer. This is the first
+part of a series about [Slopespace](https://github.com/wouterfennis/slopespace), from that first conversation up to
+the moment the saw comes out.
 
 ![3D drawing of a two-drawer plywood cabinet with a sloped back, with the Slopespace logo in the corner]({{ '/assets/images/2026/12/slopespace-overview.jpg' | relative_url }})
 
@@ -49,7 +48,7 @@ paper, and certainly not something I could check on paper.
 
 I wanted drawings to saw and assemble from, so I first asked Claude what it needed to know. It came back with a
 list: the space, the material, the hardware, the joints, the drawings I wanted, and a few requirements. One of those
-was "ask questions if something is missing, before you draw". That turned out to be the most useful line of all.
+was "ask questions if something is missing, before you draw". It sounded like the perfect safeguard.
 
 I filled it in: a space of 1600 × 800 × 700 mm (width, depth, height), two drawers, 18 mm plywood, screws. Claude
 asked four questions (one cabinet or two, full width or not, which drawer slides, which handles) and then designed
@@ -62,15 +61,15 @@ back, 780 mm deep, with an empty lower drawer of about 36 kg. Claude had flagged
 slides of 700 mm that are hard to find, and "the design has not been physically tested, build one drawer first".
 What it had not flagged was the shape of the room. So I replied with one sentence: a knee wall slopes at the back.
 Claude admitted it had assumed a straight back over the full height, asked what the slope looked like, and
-redesigned the cabinet. That exchange is the whole series
-in a nutshell. Claude was confident and productive, and wrong about the one thing I knew without thinking. I did not
+redesigned the cabinet. Four questions, and not one about the shape of the room. That exchange is the whole series in
+a nutshell. Claude was confident and productive, and wrong about the one thing I knew without thinking. I did not
 know how to design the cabinet, but I did know what the space looked like.
 
 Then came the question that changed the project. I asked Claude to save the notes and the program so I could enter
 other dimensions later. It turned the program into a generator: one file with dimensions, a script to double-click,
 and an error message when a drawer no longer fits. From that moment I was no longer asking for drawings. I had a
-program, and a program I can change, run and test. An answer in a chat cannot be tested; a program can. Change one
-dimension and the angles, the parts list and the sheet layout follow.
+program I could change, run and test. An answer in a chat cannot be tested; a program can. Change one dimension and
+the angles, the parts list and the sheet layout follow.
 
 I moved the generator into its own repository, named it Slopespace and kept working on it.
 
@@ -82,9 +81,9 @@ them. It is a Node.js command-line tool without runtime dependencies, built with
 vibe-coded: I steered, reviewed and tested, Claude wrote.
 
 Why not SketchUp or Fusion? I did not want to learn 3D modelling and fiddle with a user interface for a single
-cabinet. Those tools always struck me as complex tooling for complex designs. This cabinet is not simple, but it was
-not worth that learning curve while building the cabinet itself is already one. And honestly, I wanted to see how
-far I could stretch AI to help me with something I had never done before.
+cabinet. Those tools always struck me as complex tooling for complex designs. This cabinet is not simple, but
+learning to build it was already enough of a learning curve. And honestly, I wanted to see how far I could stretch
+AI to help me with something I had never done before.
 
 ## Learning carpentry from a program
 
@@ -116,14 +115,16 @@ So I kept looking for places where the cabinet could lose weight without losing 
 now about 23 kg, which leaves about 22 kg for its contents. None of that came from a failing test. It came from me
 looking at a drawing and imagining it in my hands, full of heavy items.
 
-That is why the repository has an instruction file for Claude, `CLAUDE.md`, with this rule: a change to the
-construction, the slides or the weight they carry must state its assumption, because the drawings have not been
-tested physically. I want the assumptions written down where I can see them, so that I can challenge them.
+Because Claude fills gaps like this, the repository has an instruction file for Claude, `CLAUDE.md`, with this rule:
+a change to the construction, the slides or the weight they carry must state its assumption, because the drawings
+have not been tested physically. I want the assumptions written down where I can see them, so that I can challenge
+them.
 
 My own assumptions turned out to be no better. To save weight, I asked Claude to drop the divider between the two
 drawers. It seemed an easy win, until Claude pointed out what that divider had been doing: holding the side walls
 apart at the top, exactly where the upper slides hang. Without it, the walls may lean inwards and the upper drawer may
-stick. In Part 4 the build will show whether that divider was necessary after all, or whether leaving it out was the right call.
+stick. In Part 4 the build will show whether that divider was necessary after all, or whether leaving it out was the
+right call.
 
 ## Refactoring maths I could not have written
 
@@ -135,8 +136,8 @@ findings became a set of improvement plans.
 Here is the problem. Refactoring code means changing its structure without changing its behaviour, and I could not
 judge the behaviour. I can follow most of the trigonometry, but I could not have written it, and I certainly cannot
 tell at a glance whether it is right. So the plans put the safety net first:
-[snapshot tests](/2023/03/27/snapshot-testing-with-verify/) that compare the
-generated cut list, sheet layout and parts list for the default dimensions, written before any refactoring started.
+[snapshot tests](/2023/03/27/snapshot-testing-with-verify/) that compare the generated cut list, sheet layout and
+parts list for the default dimensions, written before any refactoring started.
 The rule for every step was simple. The output must stay identical, down to the millimetre, unless the plan says
 otherwise.
 
@@ -167,10 +168,9 @@ Today the input is a small JSON file. The defaults are still the dimensions from
 }
 ```
 
-Most of it reads as you would expect. `flatDepth` is the short flat piece of ceiling before the slope starts
-and `kerf` is the width of the saw blade, the material you lose with every cut.
-Running `node generate.js` turns that into the drawing book, a printable HTML page with all drawings, and CSV files
-for the parts list and the saw cuts.
+Most of it reads as you would expect. `flatDepth` is the short flat piece of ceiling before the slope starts and
+`kerf` is the width of the saw blade, the material you lose with every cut. Running `node generate.js` turns that
+into the drawing book, a printable HTML page with all drawings, and CSV files for the parts list and the saw cuts.
 
 ![Sheet layout from the Slopespace drawing book: an 18 mm plywood sheet of 2440 × 1220 mm with the cabinet base, a pair of side walls split along a diagonal, drawer sides and drawer panels, 87% of the sheet used]({{ '/assets/images/2026/12/slopespace-sheet-layout.webp' | relative_url }})
 
@@ -221,7 +221,8 @@ is still my job.
 
 And then there is what tests cannot check. A slide that is 2 mm off. Wood that moves. A wall that is not straight.
 The notes in the repository list the open risks honestly: 650 mm slides are not available everywhere, and I do
-not know yet whether 22 kg is enough for a drawer full of heavy items. No test suite answers those. Only the real world does: the tape measure in the attic, and a trial drawer in the workshop.
+not know yet whether 22 kg is enough for a drawer full of heavy items. No test suite answers those. Only the real
+world does: the tape measure in the attic, and a trial drawer in the workshop.
 
 ## Conclusion
 
