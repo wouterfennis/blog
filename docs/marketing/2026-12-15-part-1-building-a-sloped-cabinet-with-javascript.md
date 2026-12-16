@@ -11,7 +11,7 @@ I wanted a cabinet under the sloped roof of our attic. I have never built one, s
 
 You can't test an answer in a chat, but you can test a program. Change one dimension and the angles, parts list and saw cuts follow. If the numbers can't be built, the generator refuses and names the limit. That happens before I buy drawer slides that are too long.
 
-Claude confidently assumed a straight back. I knew the roof slopes. My own first measurements were wrong as well.
+Claude confidently assumed a straight back. I knew the roof slopes. My own assumptions were no better: I dropped a divider to save weight, and only the build will tell whether that was wise.
 
 Part 1 of my Slopespace series: learning carpentry through code before a single plank gets sawn.
 
