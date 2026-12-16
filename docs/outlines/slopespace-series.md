@@ -160,8 +160,6 @@ pages and nesting → SVG sheets, HTML book, CSV files, PDF. Side branch: invali
 
 - The project page `_projects/slopespace.md` exists (PR #84); link it from Part 1.
 - The original thread is Dutch: translate quotes in the post, and keep them short.
-- The first version wrote Dutch file names (`maten.json`, `genereer.js`); worth one sentence, since Part 2 covers the
-  switch to an English codebase.
 - It is Node.js, not a browser app; the Docker web form is a nice extra for Part 1 or 3.
 - Do not make it an advert for Claude: my judgement versus the AI's assumptions is the stronger angle.
 - Do not promise that the drawings are correct until Part 4.
