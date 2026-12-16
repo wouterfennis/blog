@@ -79,8 +79,7 @@ I moved the generator into its own repository, named it Slopespace and kept work
 You give Slopespace a few dimensions and it produces a drawing book for the cabinet: drawings of every side and every
 part, a list of the parts to saw, how to lay them out on the plywood sheets, and the saw cuts in the order you make
 them. It is a Node.js command-line tool without runtime dependencies, built with Claude Code. Most of the code is
-vibe-coded: I steered, reviewed and tested, Claude wrote. The first version was Dutch, down to the file names. The
-switch to English is one of the stories in Part 2.
+vibe-coded: I steered, reviewed and tested, Claude wrote.
 
 Why not SketchUp or Fusion? I did not want to learn 3D modelling and fiddle with a user interface for a single
 cabinet. Those tools always struck me as complex tooling for complex designs. This cabinet is not simple, but it was
