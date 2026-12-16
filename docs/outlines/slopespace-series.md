@@ -136,6 +136,9 @@ pages and nesting → SVG sheets, HTML book, CSV files, PDF. Side branch: invali
   orders and the one with the fewest sheets wins, `saw-cuts.csv` in executable order.
 - **Part 4:** trial drawer box first, re-measure the space (profile, wall, skirting), slide availability and load
   capacity. Feed what went wrong back into the code and tests.
+- **Part 4, the divider (promised in Part 1):** I dropped the divider between the drawers to save weight; without it
+  the side walls may lean inwards at the top front, where the upper slides hang (temporary batten during assembly).
+  Part 4 must say whether the divider was necessary after all or whether leaving it out was the right call.
 - **Part 4, measuring backwards (2026-12-13):** the design existed before the space was measured properly, so the
   measurements had to be checked against the design afterwards. The first input in the original thread was a rough
   700 mm high and 800 mm deep; the measured space ended up at 605 × 937 mm. Story beats:
