@@ -120,10 +120,11 @@ That is why the repository has an instruction file for Claude, `CLAUDE.md`, with
 construction, the slides or the weight they carry must state its assumption, because the drawings have not been
 tested physically. I want the assumptions written down where I can see them, so that I can challenge them.
 
-My own assumptions turned out to be no better. The dimensions I gave in that first conversation, 700 mm high and
-800 mm deep, were rough. When I measured properly, the space was 605 mm high and 937 mm deep. The generator had
-calculated those first numbers perfectly, and they were wrong all the same. How I found that out is a story for
-Part 4.
+My own assumptions turned out to be no better. To save weight, I asked Claude to drop the divider between the two
+drawers. It seemed an easy win, until Claude pointed out what that divider had been doing: holding the side walls
+apart at the top, exactly where the upper slides hang. Without it, the walls may lean inwards and the upper drawer may
+stick. The assembly steps now ask for a temporary batten across the front until the back panel is on. In Part 4 the
+build will show whether that divider was necessary after all, or whether leaving it out was the right call.
 
 ## Refactoring maths I could not have written
 
