@@ -114,7 +114,7 @@ the clothes. A 36 kg drawer on 45 kg slides leaves almost nothing for what the d
 
 So I kept looking for places where the cabinet could lose weight without losing strength. The empty lower drawer is
 now about 23 kg, which leaves about 22 kg for its contents. None of that came from a failing test. It came from me
-looking at a drawing and imagining it in my hands, full of clothes or whatever else ends up in a drawer.
+looking at a drawing and imagining it in my hands, full of heavy items.
 
 That is why the repository has an instruction file for Claude, `CLAUDE.md`, with this rule: a change to the
 construction, the slides or the weight they carry must state its assumption, because the drawings have not been
