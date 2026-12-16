@@ -113,7 +113,7 @@ strength. None of that came from a failing test. It came from me looking at a dr
 
 The straight back was the first assumption that went wrong, but not the last. Claude fills gaps without saying so,
 and it does that confidently. The generator's own notes still list a few, for example that a plain rectangular
-drawer box is the obvious construction here. It probably is, but nobody has built one yet.
+drawer box is the obvious construction here. It probably is, but I have not built one yet.
 
 That is why the repository has an instruction file for Claude, `CLAUDE.md`, with this rule: a change to the
 construction, the slides or the weight they carry must state its assumption, because the drawings have not been
