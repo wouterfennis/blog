@@ -221,7 +221,7 @@ is still my job.
 
 And then there is what tests cannot check. A slide that is 2 mm off. Wood that moves. A wall that is not straight.
 The notes in the repository list the open risks honestly: 650 mm slides are not available everywhere, and I do
-not know yet whether 22 kg is enough for a drawer full of winter clothes. No test suite answers those. Only the real world does: the tape measure in the attic, and a trial drawer in the workshop.
+not know yet whether 22 kg is enough for a drawer full of heavy items. No test suite answers those. Only the real world does: the tape measure in the attic, and a trial drawer in the workshop.
 
 ## Conclusion
 
