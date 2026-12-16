@@ -61,15 +61,15 @@ back, 780 mm deep, with an empty lower drawer of about 36 kg. Claude had flagged
 slides of 700 mm that are hard to find, and "the design has not been physically tested, build one drawer first".
 What it had not flagged was the shape of the room. So I replied with one sentence: a knee wall slopes at the back.
 Claude admitted it had assumed a straight back over the full height, asked what the slope looked like, and
-redesigned the cabinet. Four questions, and not one about the shape of the room. That exchange is the whole series in
-a nutshell. Claude was confident and productive, and wrong about the one thing I knew without thinking. I did not
-know how to design the cabinet, but I did know what the space looked like.
+redesigned the cabinet. It had asked me four questions, but not one about the shape of the room. Looking back, that
+exchange sums up the whole series: Claude was confident and productive, and wrong about the one thing I knew without
+thinking. I did not know how to design the cabinet, but I did know what the space looked like.
 
 Then came the question that changed the project. I asked Claude to save the notes and the program so I could enter
 other dimensions later. It turned the program into a generator: one file with dimensions, a script to double-click,
-and an error message when a drawer no longer fits. From that moment I was no longer asking for drawings. I had a
-program I could change, run and test. An answer in a chat cannot be tested; a program can. Change one dimension and
-the angles, the parts list and the sheet layout follow.
+and an error message when a drawer no longer fits. From then on I was no longer asking for drawings; I had a program
+I could change, run and test. That is the big difference with an answer in a chat, which you can only take or leave.
+Change one dimension and the angles, the parts list and the sheet layout follow.
 
 I moved the generator into its own repository, named it Slopespace and kept working on it.
 
@@ -112,8 +112,8 @@ pair, but those are hardly sold here: most pairs I could buy carry 45 kg. And a 
 the clothes. A 36 kg drawer on 45 kg slides leaves almost nothing for what the drawer is for.
 
 So I kept looking for places where the cabinet could lose weight without losing strength. The empty lower drawer is
-now about 23 kg, which leaves about 22 kg for its contents. None of that came from a failing test. It came from me
-looking at a drawing and imagining it in my hands, full of heavy items.
+now about 23 kg, which leaves about 22 kg for its contents. No test told me to do this; I saw it by looking at a
+drawing and imagining the drawer in my hands, full of heavy items.
 
 Because Claude fills gaps like this, the repository has an instruction file for Claude, `CLAUDE.md`, with this rule:
 a change to the construction, the slides or the weight they carry must state its assumption, because the drawings
@@ -133,13 +133,12 @@ of names like `SLOW`, `GCLR`, `PHk` and `ANG`, and some texts in the drawings ha
 saw angle of 46°. Change the roof and the drawing would contradict itself. I asked Claude for a code review, and the
 findings became a set of improvement plans.
 
-Here is the problem. Refactoring code means changing its structure without changing its behaviour, and I could not
-judge the behaviour. I can follow most of the trigonometry, but I could not have written it, and I certainly cannot
-tell at a glance whether it is right. So the plans put the safety net first:
+But refactoring means changing the structure of code without changing its behaviour, and I could not judge the
+behaviour. I can follow most of the trigonometry, but I could not have written it, and I certainly cannot tell at a
+glance whether it is right. So the plans put the safety net first:
 [snapshot tests](/2023/03/27/snapshot-testing-with-verify/) that compare the generated cut list, sheet layout and
-parts list for the default dimensions, written before any refactoring started.
-The rule for every step was simple. The output must stay identical, down to the millimetre, unless the plan says
-otherwise.
+parts list for the default dimensions, written before any refactoring started. Every step had to keep the output
+identical, down to the millimetre, unless the plan said otherwise.
 
 That is how the geometry got readable names, one small step at a time:
 
@@ -151,8 +150,8 @@ const backPanelHorizontalThickness = Math.round(THICKNESS_9 * Math.hypot(1, slop
 ```
 
 The last line taught me something. A 9 mm back panel at a slope is about 13 mm thick when you measure it
-horizontally. The first version had "13 mm" typed into a drawing; now it follows from the slope. I did not need to
-understand the maths fully to make that change safely. I needed tests that would shout if a single number moved.
+horizontally. The first version had "13 mm" typed into a drawing; now it follows from the slope. I could make that
+change safely without fully understanding the maths, because the tests would shout if a single number moved.
 
 ## From a few numbers to saw cuts
 
@@ -212,24 +211,22 @@ assembly that the drawer hits the roof. Here the generator finds out first, and 
 I did not write most of the code and I could not have designed the cabinet myself. So why would I trust the saw
 cuts?
 
-Because of what I do every working day: keep the code clean, make the rules explicit, write tests and iterate. If I
-cannot judge whether a cabinet is right, I can at least make the generator tell me when it is *impossible*: a part
-with a negative size, a drawer taller than the space it slides into, a slide that runs into the roof. The tests then
-check that the calculations agree with themselves and with those rules, over far more rooms than I would ever try by
-hand. How they do that is the subject of Part 2. Tests only check the rules I put in, though; deciding on the rules
-is still my job.
+What I can rely on is what I do every working day: keep the code clean, make the rules explicit, write tests and
+iterate. If I cannot judge whether a cabinet is right, I can at least make the generator tell me when it is
+*impossible*: a part with a negative size, a drawer taller than the space it slides into, a slide that runs into the
+roof. The tests then check that the calculations agree with themselves and with those rules, over far more rooms than
+I would ever try by hand. How they do that is the subject of Part 2. Tests only check the rules I put in, though;
+deciding on the rules is still my job.
 
 And then there is what tests cannot check: a slide that is 2 mm off, wood that moves and a wall that is not
-straight.
-The notes in the repository list the open risks honestly: 650 mm slides are not available everywhere, and I do
-not know yet whether 22 kg is enough for a drawer full of heavy items. No test suite answers those. Only the real
-world does: the tape measure in the attic, and a trial drawer in the workshop.
+straight. The notes in the repository list the open risks honestly: 650 mm slides are not available everywhere, and
+I do not know yet whether 22 kg is enough for a drawer full of heavy items. No test suite can answer that; the tape
+measure in the attic and a trial drawer in the workshop can.
 
 ## Conclusion
 
-I wanted to build a cabinet, and I ended up with a program first. That program turned out to be more useful than any
-answer. With an answer I would have had a drawing I could not check. With a program I have a design I can change,
-question and learn from. It taught me carpentry in the order the cabinet needed it, it made Claude's assumptions and
+I wanted to build a cabinet, and I ended up with a program first. I am glad I did: an answer would have given me a
+drawing I could not check, while the program gives me a design I can change, question and learn from. It taught me carpentry in the order the cabinet needed it, it made Claude's assumptions and
 mine visible, and the tests made it safe to reshape the maths. My software habits stand in for carpentry experience
 I do not have, up to a point: they make the design consistent, not true.
 
