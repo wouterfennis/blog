@@ -243,4 +243,3 @@ on the sheets and planning the saw cuts, and in Part 4 the saw finally comes out
 - [Node.js test runner documentation](https://nodejs.org/api/test.html)
 - [Claude Code documentation](https://code.claude.com/docs)
 - [Snapshot testing in .NET with Verify](/2023/03/27/snapshot-testing-with-verify/)
-- [Soft-close side-mount drawer slides at Meubelbeslagcenter (Dutch)](https://www.meubelbeslagcenter.nl/softclose-ladegeleiders-300mm-zijmontage)
