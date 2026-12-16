@@ -104,16 +104,17 @@ or one question away. A few examples:
 
 None of this is new to a carpenter, but I learned it in the order the cabinet needed it.
 
-Some of it I had to work out by thinking about wood, not code. Weight is the best example. A drawer 1.5 metres
-wide, made of plywood and filled with clothes, gets heavy, and drawer slides do not carry unlimited weight: most pairs
-I could buy are rated for 45 kg. So I kept looking for places where the cabinet could lose weight without losing
-strength. None of that came from a failing test. It came from me looking at a drawing and imagining it in my hands.
-
 ## Assumptions, Claude's and mine
 
 The straight back was the first assumption that went wrong, but not the last. Claude fills gaps without saying so,
-and it does that confidently. The generator's own notes still list a few, for example that a plain rectangular
-drawer box is the obvious construction here. It probably is, but I have not built one yet.
+and it does that confidently. Weight is the best example. Claude built the cabinet from birch plywood, one of the
+heaviest kinds there is, and the empty lower drawer came to 36 kg. It did ask for strong slides, at least 60 kg a
+pair, but those are hardly sold here: most pairs I could buy carry 45 kg. And a drawer for clothes also has to carry
+the clothes. A 36 kg drawer on 45 kg slides leaves almost nothing for what the drawer is for.
+
+So I kept looking for places where the cabinet could lose weight without losing strength. The empty lower drawer is
+now about 23 kg, which leaves about 22 kg for its contents. None of that came from a failing test. It came from me
+looking at a drawing and imagining it in my hands, full of clothes.
 
 That is why the repository has an instruction file for Claude, `CLAUDE.md`, with this rule: a change to the
 construction, the slides or the weight they carry must state its assumption, because the drawings have not been
@@ -219,9 +220,8 @@ hand. How they do that is the subject of Part 2. Tests only check the rules I pu
 is still my job.
 
 And then there is what tests cannot check. A slide that is 2 mm off. Wood that moves. A wall that is not straight.
-The notes in the repository list the open risks honestly: 650 mm slides are not available everywhere, and even in the
-sloped design the empty lower drawer still weighs about 23 kg, down from 36 kg in the first one. No test suite
-answers those. Only the real world does: the tape measure in the attic, and a trial drawer in the workshop.
+The notes in the repository list the open risks honestly: 650 mm slides are not available everywhere, and I do
+not know yet whether 22 kg is enough for a drawer full of winter clothes. No test suite answers those. Only the real world does: the tape measure in the attic, and a trial drawer in the workshop.
 
 ## Conclusion
 
