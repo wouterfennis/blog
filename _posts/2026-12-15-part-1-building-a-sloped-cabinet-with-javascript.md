@@ -236,6 +236,9 @@ and how the limits in Slopespace's web form are found by asking the generator it
 on the sheets and planning the saw cuts, and in Part 4 the saw finally comes out. More about the project is on the
 [Slopespace project page](/projects/slopespace/).
 
+*I wrote this post with Claude as editor: it helped with structure, review and English. The story, the choices and
+the mistakes are mine.*
+
 ## References
 
 - [Slopespace on GitHub](https://github.com/wouterfennis/slopespace)
