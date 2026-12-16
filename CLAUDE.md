@@ -33,7 +33,7 @@ about.md         # About page
     markdownlint.yml    # Markdown lint on push and pull request
     release-please.yml  # Release PR and versioning
   dependabot.yml # Monthly grouped dependency update PRs (npm, gems, actions); security updates and alerts are on in the repo settings
-docs/            # seo-geo.md (SEO/GEO architecture and how to add a post), identity.md, content-ideas.md, improvement-backlog.md
+docs/            # seo-geo.md (SEO/GEO architecture and how to add a post), identity.md, content-ideas.md, improvement-backlog.md, marketing/ (LinkedIn post per article)
 plan/            # Earlier SEO plan (2026-09), superseded by docs/improvement-backlog.md
 .claude/
   rules/         # writing-style + language (loaded when touching _posts/), conventional-commits
