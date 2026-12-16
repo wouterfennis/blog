@@ -84,6 +84,8 @@ Use it to verify that new posts are consistent with the existing style before pu
 - Every technical and programming post **must** end with a `## References` section.
 - Use an unordered list of markdown links: `- [Link text](url)`.
 - Scrum and opinion posts only include References when external sources are explicitly cited.
+- Do not name or link shops, suppliers or other companies selling products (for example where you bought drawer
+  slides). Link documentation, open-source projects and articles instead.
 
 ## Code samples
 
