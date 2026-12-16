@@ -76,6 +76,8 @@ Use it to verify that new posts are consistent with the existing style before pu
 
 - Title must include the part prefix: `"Part N: Actual Title Here"` (e.g. `"Part 1: Building an Oh My Posh extension with Copilot"`).
 - The opening paragraph must state this is part of a series and what the series covers.
+- Each part keeps to its own topic: material a later part covers is only hinted at, not explained, so every part has
+  its own reason to be read.
 
 ## References section
 

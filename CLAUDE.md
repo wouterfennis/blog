@@ -129,7 +129,7 @@ Using the **minima** theme (`~> 2.5`) with a custom visual layer. Social links (
 Subagents (`.claude/agents/`) edit files directly and report briefly what they changed.
 Each has a "Token discipline" section (targeted reads, no re-reads, batched edits); keep it when changing an agent:
 
-- `pre-publish-reviewer` — full pre-publish checklist and SEO pass for one post. Use it before every publish.
+- `pre-publish-reviewer` — editorial review (argument, series overlap, repetition, order), then the full pre-publish checklist and SEO pass for one post. Use it before every publish.
 - `content-strategist` — read-only content strategy report across all posts.
 - `english-spelling-and-grammar-assistant` — spelling and grammar fixes for a file or text.
 

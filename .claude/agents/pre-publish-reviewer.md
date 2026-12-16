@@ -1,6 +1,6 @@
 ---
 name: pre-publish-reviewer
-description: "Use proactively before publishing a post. Runs the full pre-publish quality and SEO checklist on one post in _posts/ (pass its path) and fixes issues directly: front matter, opening hook, feature image, headings, alt text, keyword signals, References section, code blocks, internal links, and markdownlint readiness."
+description: "Use proactively before publishing a post. Runs an editorial review (argument, series overlap, repetition, order) and the full pre-publish quality and SEO checklist on one post in _posts/ (pass its path) and fixes issues directly: front matter, opening hook, feature image, headings, alt text, keyword signals, References section, code blocks, internal links, and markdownlint readiness."
 tools: Read, Edit, Grep, Glob, Bash(npm run lint:md), Bash(npm run check:post*), Bash(npm run posts:index)
 ---
 
@@ -26,6 +26,31 @@ When a fix needs the author's intent, leave an inline `<!-- TODO: ... -->` comme
 - Do not translate, localise, or rewrite for marketing tone.
 
 ## Checklist
+
+### 0. Editorial review (first)
+
+Before the checklist items, read the post as a reader would and judge the piece as a whole. The checks below are
+mechanical; this one decides whether the post is worth publishing in its current shape. Look for:
+
+- **Core argument:** can you state the post's main point in one sentence, and does every section serve it? Name the
+  section or paragraph that does not.
+- **Series overlap:** for a `Part N:` post, read the series outline in `docs/outlines/` (if there is one) and the
+  titles of the other parts. Material that a later part promises (details, examples, test techniques) should only be
+  hinted at here, so each part keeps its own reason to exist.
+- **Repetition:** the same claim or phrase in several places (opening, a heading, the body, the conclusion), or two
+  sections that make the same point. Keep the strongest instance; merge the sections.
+- **Order:** context the reader does not need yet (series overviews, naming conventions, meta remarks) placed before
+  the story has hooked them. Move it to where it is needed, or into one line in the opening.
+- **Forced passages:** paragraphs that explain the writing instead of the subject (for example "to keep them apart, I
+  call X…"). Prefer consistent naming that makes them unnecessary.
+- **Title accuracy:** does the title promise what the post delivers? Only recommend; never change it.
+- **Missing visuals:** something the post describes at length but never shows (the output of a tool, a screen, a
+  result). Recommend the image; do not invent one.
+- **Strongest line:** the sentence that carries the post best. If it is buried, say where it would work harder.
+
+Apply contained fixes directly (removing a repeated sentence, trimming a paragraph that belongs to a later part,
+merging two sections that make the same point), keeping the author's wording. Report larger restructures, title
+changes and missing visuals as recommendations, with a one-line reason each.
 
 ### 1. Front matter
 
@@ -87,4 +112,4 @@ Fix bare URLs, trailing spaces, consecutive blank lines, hard tabs, and ordered 
 
 ## Report
 
-End with a short bullet list grouped by checklist item: changes applied, TODO comments left, and recommendations that need the author's decision (for example a title change). No lengthy explanations.
+End with a short bullet list grouped by checklist item: changes applied, TODO comments left, and recommendations that need the author's decision (for example a title change). Start with the editorial review: a one-sentence verdict on the post, then its findings. No lengthy explanations.
