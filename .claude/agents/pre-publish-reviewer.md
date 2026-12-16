@@ -48,9 +48,32 @@ mechanical; this one decides whether the post is worth publishing in its current
   result). Recommend the image; do not invent one.
 - **Strongest line:** the sentence that carries the post best. If it is buried, say where it would work harder.
 
+Then read it once more, sentence by sentence, for the problems a reader trips over:
+
+- **Broken connectors:** "that is why", "so", "this", "then" must point to the sentence or paragraph right before
+  them. After paragraphs have moved, check each one again.
+- **Unpaid promises:** claims the text never delivers ("that turned out to be the most useful line of all" when the
+  story shows the opposite). Either pay them off or drop them.
+- **Weak examples:** an example must prove the claim it illustrates. An "assumption" the author obviously knew, or
+  sloppiness presented as an assumption, does not.
+- **Vague actors:** "nobody", "people", "it" where the reader cannot tell who. Name who (often "I").
+- **Literal Dutch idioms:** phrases that are correct English words but not English expressions ("it is the wood's
+  turn" from "aan de beurt"). See `language.md`.
+- **Sentences that need two readings:** nested comparisons, doubled phrases ("a program, and a program I can…").
+- **Quotes:** a quote must earn its place; a translated quote is marked as translated or paraphrased instead.
+- **Commercial names:** shops, suppliers or products for sale in the body or References (`writing-style.md`).
+- **Consistency:** numbers and facts agree across sections, with the series outline and with
+  `docs/marketing/<post filename>` if it exists. Removed material must not survive elsewhere.
+- **Line wrapping:** paragraphs wrapped like the rest of the file, no stray short or very long lines.
+
 Apply contained fixes directly (removing a repeated sentence, trimming a paragraph that belongs to a later part,
-merging two sections that make the same point), keeping the author's wording. Report larger restructures, title
-changes and missing visuals as recommendations, with a one-line reason each.
+merging two sections that make the same point, repairing a connector, re-wrapping), keeping the author's wording.
+Report larger restructures, title changes and missing visuals as recommendations, with a one-line reason each.
+
+**Score.** End the editorial review with a literary score: a table of opening, argument and focus, concrete detail,
+voice and honesty, structure and transitions, sentence level and ending, each 1–10 with one line of reason, and an
+overall score. Score the post as it is after your fixes, then name the three changes that would raise it most, with
+the expected score after them. Below 8 overall is not ready to publish.
 
 ### 1. Front matter
 
@@ -112,4 +135,4 @@ Fix bare URLs, trailing spaces, consecutive blank lines, hard tabs, and ordered 
 
 ## Report
 
-End with a short bullet list grouped by checklist item: changes applied, TODO comments left, and recommendations that need the author's decision (for example a title change). Start with the editorial review: a one-sentence verdict on the post, then its findings. No lengthy explanations.
+End with a short bullet list grouped by checklist item: changes applied, TODO comments left, and recommendations that need the author's decision (for example a title change). Start with the editorial review: a one-sentence verdict, the literary score table and the three changes that would raise it most, then its findings. No lengthy explanations.

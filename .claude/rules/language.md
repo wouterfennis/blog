@@ -42,4 +42,5 @@ The author's first language is Dutch. Watch for these words and phrases that tra
 | analysation | analysis | non-standard form |
 | far before | long before | ver voor |
 | fine-tuning written as one word: finetuning | fine-tuning | afstemmen |
+| it is the wood's turn (it is X's turn) | now X comes in / then the saw comes out | aan de beurt zijn |
 
