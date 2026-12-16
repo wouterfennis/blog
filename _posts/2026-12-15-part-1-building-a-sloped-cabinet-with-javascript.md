@@ -61,10 +61,8 @@ part with its holes, and how to cut it all from the plywood sheets. And it was a
 back, 780 mm deep, with an empty lower drawer of about 36 kg. Claude had flagged risks itself: the very wide drawers,
 slides of 700 mm that are hard to find, and "the design has not been physically tested, build one drawer first".
 What it had not flagged was the shape of the room. So I replied with one sentence: a knee wall slopes at the back.
-
-> Then my design is wrong. I assumed a straight back of 800 mm deep over the full height.
-
-It asked what the slope looked like, I described it, and it redesigned the cabinet. That exchange is the whole series
+Claude admitted it had assumed a straight back over the full height, asked what the slope looked like, and
+redesigned the cabinet. That exchange is the whole series
 in a nutshell. Claude was confident and productive, and wrong about the one thing I knew without thinking. I did not
 know how to design the cabinet, but I did know what the space looked like.
 
