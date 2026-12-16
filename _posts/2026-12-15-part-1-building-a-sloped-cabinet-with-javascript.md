@@ -123,8 +123,7 @@ tested physically. I want the assumptions written down where I can see them, so 
 My own assumptions turned out to be no better. To save weight, I asked Claude to drop the divider between the two
 drawers. It seemed an easy win, until Claude pointed out what that divider had been doing: holding the side walls
 apart at the top, exactly where the upper slides hang. Without it, the walls may lean inwards and the upper drawer may
-stick. The assembly steps now ask for a temporary batten across the front until the back panel is on. In Part 4 the
-build will show whether that divider was necessary after all, or whether leaving it out was the right call.
+stick. In Part 4 the build will show whether that divider was necessary after all, or whether leaving it out was the right call.
 
 ## Refactoring maths I could not have written
 
