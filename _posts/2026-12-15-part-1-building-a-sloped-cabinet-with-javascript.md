@@ -234,7 +234,7 @@ I do not have, up to a point: they make the design consistent, not true.
 The calculations and saw cuts are ready, but nothing in this post proves that they are right. In Part 2 I go deeper
 into the tests: the property tests with random dimensions, the snapshots, the code review that became a set of plans,
 and how the limits in Slopespace's web form are found by asking the generator itself. Part 3 covers fitting the parts
-on the sheets and planning the saw cuts, and in Part 4 it is the wood's turn. More about the project is on the
+on the sheets and planning the saw cuts, and in Part 4 the saw finally comes out. More about the project is on the
 [Slopespace project page](/projects/slopespace/).
 
 ## References
