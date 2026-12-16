@@ -219,7 +219,8 @@ check that the calculations agree with themselves and with those rules, over far
 hand. How they do that is the subject of Part 2. Tests only check the rules I put in, though; deciding on the rules
 is still my job.
 
-And then there is what tests cannot check. A slide that is 2 mm off. Wood that moves. A wall that is not straight.
+And then there is what tests cannot check: a slide that is 2 mm off, wood that moves and a wall that is not
+straight.
 The notes in the repository list the open risks honestly: 650 mm slides are not available everywhere, and I do
 not know yet whether 22 kg is enough for a drawer full of heavy items. No test suite answers those. Only the real
 world does: the tape measure in the attic, and a trial drawer in the workshop.
