@@ -174,6 +174,11 @@ and `kerf` is the width of the saw blade, the material you lose with every cut.
 Running `node generate.js` turns that into the drawing book, a printable HTML page with all drawings, and CSV files
 for the parts list and the saw cuts.
 
+![Sheet layout from the Slopespace drawing book: an 18 mm plywood sheet of 2440 × 1220 mm with the cabinet base, a pair of side walls split along a diagonal, drawer sides and drawer panels, 87% of the sheet used]({{ '/assets/images/2026/12/slopespace-sheet-layout.webp' | relative_url }})
+
+*One page of the drawing book: the first of five plywood sheets. The two sloped side walls come from one rectangle,
+cut along the diagonal first.*
+
 The way I work with it is a loop between me, Claude and the generator, and only at the end the real world:
 
 ```mermaid
