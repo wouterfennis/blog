@@ -9,7 +9,7 @@ tags: [javascript, node.js, claude code, woodworking, refactoring, ai pair progr
 mermaid: true
 ---
 
-I wanted to build a cabinet under the sloped roof of our bedroom, so I asked Claude to help me get drawings I could
+I wanted to build a cabinet under the sloped roof of our attic, so I asked Claude to help me get drawings I could
 saw from. A little later I had a complete set of drawings, made by a JavaScript program Claude had written to draw
 them. The program turned out to be the interesting part. I did not need an answer, I needed the program. I have
 built a few things in wood, but never a cabinet, let alone one with a 44-degree slope at the back. What I do know is
@@ -23,7 +23,7 @@ out.
 ## A first cabinet with a slope in it
 
 In Dutch houses the low wall under a sloped roof is called a *knieschot*, a knee wall. The space behind it is
-awkward: deep at the floor, shallow at the top. Ours is in a bedroom, about 1600 mm wide, and I wanted two large
+awkward: deep at the floor, shallow at the top. Ours is in the attic, about 1600 mm wide, and I wanted two large
 drawers for clothes there.
 
 ![Side view of an attic with a standing person for scale: a sloped roof with a dormer on one side, a low knee wall on each side and the empty triangular space behind each knee wall]({{ '/assets/images/2026/12/attic-knee-wall.webp' | relative_url }})
@@ -240,7 +240,7 @@ and a changed snapshot is a suspected bug first, only accepted after it has been
 And then there is what tests cannot check. A slide that is 2 mm off. Wood that moves. A wall that is not straight.
 The notes in the repository list the open risks honestly: 650 mm slides are not available everywhere, and even in the
 sloped design the empty lower drawer still weighs about 23 kg, down from 36 kg in the first one. No test suite answers those. Only the real world does: the tape measure in the
-bedroom, and a trial drawer in the workshop.
+attic, and a trial drawer in the workshop.
 
 ## Conclusion
 
