@@ -11,7 +11,7 @@ mermaid: true
 
 I wanted to build a cabinet under the sloped roof of our attic, so I asked Claude to help me get drawings I could
 saw from. A little later I had a complete set of drawings, made by a JavaScript program Claude had written to draw
-them. The program turned out to be the interesting part. I did not need an answer, I needed the program. I have
+them. The program turned out to be the interesting part. I have
 built a few things in wood, but never a cabinet, let alone one with a 44-degree slope at the back. What I do know is
 how to design, write and test software. So before a single plank gets sawn, this cabinet goes through the
 callus-free hands of a software engineer. This is the first part of a series about
@@ -45,27 +45,6 @@ Every one of those dimensions depends on the others. Change the height of the lo
 its slides, the side walls and the list of parts to saw all move. That is not something I wanted to work out on
 paper, and certainly not something I could check on paper.
 
-## About this series
-
-![Slopespace logo: a sloped wooden line over two stacked drawers, next to the name Slopespace]({{ '/assets/images/2026/12/slopespace-logo.webp' | relative_url }})
-
-Slopespace is the program that came out of this. You give it a few dimensions and it produces a drawing book for the
-cabinet: drawings of every side and every part, a list of the parts to saw, how to lay them out on the plywood
-sheets, and the saw cuts in the order you make them. It is a Node.js command-line tool without runtime
-dependencies, built with Claude Code. Most of the code is vibe-coded: I steered, reviewed and tested, Claude wrote.
-
-Two things in this story calculate, so to keep them apart: *Claude* is the AI I worked with, and *the generator* is
-Slopespace, the program that calculates the cabinet. Claude wrote the generator; the generator draws the cabinet.
-
-This series is about more than tests. It is about learning a craft through a program, about assumptions (Claude's
-and my own) and about changing mathematical code that I could not have written myself. Tests are the tool that makes
-that last part possible, not the goal.
-
-This first part is about how the project started and why I wanted code instead of an answer. Part 2 goes into the
-tests, Part 3 into fitting the parts on the sheets and planning the saw cuts, and Part 4 into the actual build. The
-cabinet has not been built yet, so nothing in this post proves that the drawings are right. That is a promise I can
-only keep, or break, in Part 4.
-
 ## Give me the program, not the answer
 
 I wanted drawings to saw and assemble from, so I first asked Claude what it needed to know. It came back with a
@@ -95,8 +74,15 @@ and an error message when a drawer no longer fits. From that moment I was no lon
 program, and a program I can change, run and test. An answer in a chat cannot be tested; a program can. Change one
 dimension and the angles, the parts list and the sheet layout follow.
 
-I moved it into its own repository, named it Slopespace and kept working on it. The first version was Dutch, down to
-the file names. The switch to English is one of the stories in Part 2.
+I moved the generator into its own repository, named it Slopespace and kept working on it.
+
+![Slopespace logo: a sloped wooden line over two stacked drawers, next to the name Slopespace]({{ '/assets/images/2026/12/slopespace-logo.webp' | relative_url }})
+
+You give Slopespace a few dimensions and it produces a drawing book for the cabinet: drawings of every side and every
+part, a list of the parts to saw, how to lay them out on the plywood sheets, and the saw cuts in the order you make
+them. It is a Node.js command-line tool without runtime dependencies, built with Claude Code. Most of the code is
+vibe-coded: I steered, reviewed and tested, Claude wrote. The first version was Dutch, down to the file names. The
+switch to English is one of the stories in Part 2.
 
 Why not SketchUp or Fusion? I did not want to learn 3D modelling and fiddle with a user interface for a single
 cabinet. Those tools always struck me as complex tooling for complex designs. This cabinet is not simple, but it was
@@ -169,13 +155,6 @@ The last line taught me something. A 9 mm back panel at a slope is about 13 mm t
 horizontally. The first version had "13 mm" typed into a drawing; now it follows from the slope. I did not need to
 understand the maths fully to make that change safely. I needed tests that would shout if a single number moved.
 
-## Where software habits help
-
-What I can do is what I do every working day. Keep the code clean, make the rules explicit, write tests, and iterate.
-If I cannot judge whether a cabinet is right, I can at least make the generator tell me when it is *impossible*: a
-part with a negative size, a drawer taller than the space it slides into, a slide that runs into the roof. Tests can
-only check the rules I put in; deciding on the rules is still my job.
-
 ## From a few numbers to saw cuts
 
 Today the input is a small JSON file. The defaults are still the dimensions from that first conversation:
@@ -227,33 +206,34 @@ assembly that the drawer hits the roof. Here the generator finds out first, and 
 
 ## How much truth is in a vibe-coded design?
 
-I did not write most of the code, I could not have designed the cabinet myself, and I changed maths I do not fully
-understand. So why would I trust the saw cuts?
+I did not write most of the code and I could not have designed the cabinet myself. So why would I trust the saw
+cuts?
 
-Partly because of the tests. Besides the snapshots, Slopespace has a property test that makes up 2000 random rooms,
-from 250 mm to 1500 mm high and deep. For each one the generator must either refuse with a clear message or produce
-a consistent result: no negative parts, every part on a sheet, no `NaN` in a drawing. That does not prove the cabinet
-is good. It does prove that the generator's calculations agree with themselves and with the rules I put in, over a
-far wider range than I would ever try by hand. Partly because of the rules in `CLAUDE.md`: no hardcoded dimensions,
-and a changed snapshot is a suspected bug first, only accepted after it has been explained.
+Because of what I do every working day: keep the code clean, make the rules explicit, write tests and iterate. If I
+cannot judge whether a cabinet is right, I can at least make the generator tell me when it is *impossible*: a part
+with a negative size, a drawer taller than the space it slides into, a slide that runs into the roof. The tests then
+check that the calculations agree with themselves and with those rules, over far more rooms than I would ever try by
+hand. How they do that is the subject of Part 2. Tests only check the rules I put in, though; deciding on the rules
+is still my job.
 
 And then there is what tests cannot check. A slide that is 2 mm off. Wood that moves. A wall that is not straight.
 The notes in the repository list the open risks honestly: 650 mm slides are not available everywhere, and even in the
-sloped design the empty lower drawer still weighs about 23 kg, down from 36 kg in the first one. No test suite answers those. Only the real world does: the tape measure in the
-attic, and a trial drawer in the workshop.
+sloped design the empty lower drawer still weighs about 23 kg, down from 36 kg in the first one. No test suite
+answers those. Only the real world does: the tape measure in the attic, and a trial drawer in the workshop.
 
 ## Conclusion
 
 I wanted to build a cabinet, and I ended up with a program first. That program turned out to be more useful than any
 answer. With an answer I would have had a drawing I could not check. With a program I have a design I can change,
 question and learn from. It taught me carpentry in the order the cabinet needed it, it made Claude's assumptions and
-mine visible, and the tests let me reshape maths I could not have written. My software habits stand in for carpentry
-experience I do not have, up to a point: they make the design consistent, not true.
+mine visible, and the tests made it safe to reshape the maths. My software habits stand in for carpentry experience
+I do not have, up to a point: they make the design consistent, not true.
 
-The calculations and saw cuts are ready. In Part 2 I go deeper into the tests: the property tests with random
-dimensions, the snapshots, the code review that became a set of plans, and how the limits in Slopespace's web form
-are found by asking the generator itself.
-After that it is the wood's turn. More about the project is on the [Slopespace project page](/projects/slopespace/).
+The calculations and saw cuts are ready, but nothing in this post proves that they are right. In Part 2 I go deeper
+into the tests: the property tests with random dimensions, the snapshots, the code review that became a set of plans,
+and how the limits in Slopespace's web form are found by asking the generator itself. Part 3 covers fitting the parts
+on the sheets and planning the saw cuts, and in Part 4 it is the wood's turn. More about the project is on the
+[Slopespace project page](/projects/slopespace/).
 
 ## References
 
