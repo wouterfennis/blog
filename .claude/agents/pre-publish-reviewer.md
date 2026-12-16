@@ -59,6 +59,10 @@ Then read it once more, sentence by sentence, for the problems a reader trips ov
 - **Vague actors:** "nobody", "people", "it" where the reader cannot tell who. Name who (often "I").
 - **Literal Dutch idioms:** phrases that are correct English words but not English expressions ("it is the wood's
   turn" from "aan de beurt"). See `language.md`.
+- **Formulaic, AI-sounding rhythm:** "Not X. It was Y." contrasts, a question answered by a fragment ("Because…"),
+  staccato fragment lists, parallel pairs ("With an answer… With a program…"), signposts ("Here is the problem.",
+  "in a nutshell") and too many quotable one-liners. Keep the one or two strongest lines; turn the rest into
+  ordinary sentences in the author's voice.
 - **Sentences that need two readings:** nested comparisons, doubled phrases ("a program, and a program I can…").
 - **Quotes:** a quote must earn its place; a translated quote is marked as translated or paraphrased instead.
 - **Commercial names:** shops, suppliers or products for sale in the body or References (`writing-style.md`).
