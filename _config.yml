@@ -52,10 +52,6 @@ privacy_email: "privacy@woutercompiles.it"
 # Social preview image for generated pages without their own image (tag pages, see _plugins/tag_pages.rb).
 default_image: /assets/images/blog-banner.png
 
-# Pagination (optional, requires jekyll-paginate plugin)
-# paginate: 5
-# paginate_path: "/page:num/"
-
 plugins:
   - jekyll-feed
   - jekyll-seo-tag
