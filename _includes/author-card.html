@@ -9,7 +9,7 @@
     <p class="author-card__name">Written by <strong>{{ site.author.name | escape }}</strong></p>
     <p class="author-card__bio">{{ site.author.role | escape }} · <a href="{{ '/about/' | relative_url }}">About me</a></p>
     {%- if page.ai_editing %}
-    <p class="author-card__note">Written by me. Claude helped as editor and with grammar and spelling, not with the content.</p>
+    <p class="author-card__note">I wrote this post myself; Claude helped with editing, grammar and spelling.</p>
     {%- endif %}
   </div>
 </aside>

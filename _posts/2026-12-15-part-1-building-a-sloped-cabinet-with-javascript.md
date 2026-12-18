@@ -10,8 +10,6 @@ ai_editing: true
 series: "Slopespace"
 ---
 
-<!-- COACH (works): "A waste of space!" The triangle you can only reach on your knees is a picture every attic owner recognises, and "Let's automate it!" sets up the whole post in one turn. Keep opening with a scene like this. -->
-
 Behind the low wall of our attic there is a triangle of empty space that you can only reach on your knees. A waste of space! With some drawers there the storage in the attic becomes much more efficient. These cabinets always have custom dimensions, so no furniture store sells a cabinet with a sloped back, and I had never built one. So I did what a software engineer does with a problem they don't understand: let's automate it! I wanted a cabinet, but I started with a program. In this first part of two I design the cabinet in code; in part 2 I build it.
 
 ![3D drawing of a two-drawer plywood cabinet with a sloped back, with the Slopespace logo in the corner]({{ '/assets/images/2026/12/slopespace-overview.jpg' | relative_url }})
@@ -122,7 +120,7 @@ assert.strictEqual(placed, pieces, `${label}: not every piece is on a sheet`);
 
 *Three very different attics through Slopespace: wide and low, narrow and tall, and deep with a long flat ceiling.*
 
-442 of them produced a cabinet that passed every check. The other 1,558 were refused, each with a message that names the limit:
+Of the 2,000 random attics, 442 produced a cabinet that passed every check. The other 1,558 were refused, each with a message that names the limit:
 
 | Why the program refused the attic | Attics |
 | --- | ---: |
@@ -134,7 +132,7 @@ assert.strictEqual(placed, pieces, `${label}: not every piece is on a sheet`);
 | The space is too small for a drawer box | 22 |
 | **Total refused** | **1,558** |
 
-Those refusals are the point of the test: the program recognises an attic it cannot build and says why, instead of drawing a cabinet that doesn't fit. Or has bad structual integrity. The test itself fails when fewer than 1 in 10 attics get through, so it can't pass by refusing everything. To keep enough real cabinets in the test, most random values stay within realistic limits for a room.
+Those refusals are the point of the test: the program recognises an attic it cannot build and says why, instead of drawing a cabinet that doesn't fit. Strength is covered by a different check: the drawing book weighs each empty drawer and shows how much of the 45 kg a pair of drawer slides can carry is left for the contents. The test itself fails when fewer than 1 in 10 attics get through, so it can't pass by refusing everything. To keep enough real cabinets in the test, most random values stay within realistic limits for a room.
 
 ### Replacing hardcoded assumptions
 
@@ -147,8 +145,6 @@ const ANG = Math.atan(1 / K) * 180 / Math.PI;
 // …but the part notes have the saw angle typed in ("back edge bevelled at 46°")
 note: 'Achterkant onder 46° afgeschuind; bovenzijde ' + Math.round(yi(S.H)) + ' diep',
 ```
-
-<!-- COACH 1: "The calculated angle is now used across the tool." The before shows 46° typed into the note, but the after never shows the note using the calculated value, so the fix does not quite land. Your exploded view says 46.2°: what would that 0.2° have meant at the saw, or for a roof with another slope? That number is the concrete proof this section needs. -->
 
 The calculated angle is now used across the tool.
 
@@ -164,10 +160,6 @@ Now I had a program that could generate different cabinets for different dimensi
 After a few iterations, [Slopespace](/projects/slopespace/) was ready to be tested in real life.
 It generated a complete drawing book with building plans from different angles, pointing out the joints, the spacing between drawers and the amount of material I needed to buy at the hardware store.
 
-<!-- COACH 2: "Apart from some clarifications in the written text". The reader has to read this sentence twice: it mixes the instructions you clarified with the distances that checked out. Which clarifications did you make, and did any measurement in the attic differ from the drawing book? "As far as I could tell" also invites the question: what did you measure? -->
-
-<!-- COACH (works): "not because I wanted to know the specific answer". Asking for the process instead of the answer is the real lesson of the post, and the drawer space versus structural integrity example makes it concrete. This is the voice to keep: what you did and why. -->
-
 Still, I wanted to validate the design with the original outline dimensions I supplied in the beginning. So I went up to the attic with the drawing book to measure all the calculated dimensions once again. Apart from some clarifications in the written text of the assembly phase, all distances in the document were sound as far as I could tell.
 I started to understand the domain of carpentry a bit better at this point: thinking ahead in a 3D model, measuring twice and then once more to be sure.
 Every question that came up that I couldn't solve myself, I asked Claude, not because I wanted to know the specific answer, but to learn what the process of getting to the answer looked like.
@@ -182,16 +174,12 @@ There is also a page with the factory dimensions of sheets of plywood, with the 
 
 ![Sheet layout from the Slopespace drawing book: an 18 mm plywood sheet of 2440 × 1220 mm with the cabinet base, a pair of side walls split along a diagonal, drawer sides and drawer panels, 87% of the sheet used]({{ '/assets/images/2026/12/slopespace-sheet-layout.webp' | relative_url }})
 
-<!-- COACH (works): "wood warps, walls aren't perfectly straight". Honest about what calculations and tests cannot catch, with a real number (four evenings) and a clean bridge to part 2. It deserves more room, perhaps its own short section on what the tests cannot tell you. -->
-
 After about four evenings, the drawing book was, in my opinion, complete and elaborate enough to start. Honestly, there is a limit to theoretical drawings anyway. In practice wood warps, walls aren't perfectly straight and slides might be off by a couple of millimetres.
 Eventually you do have to start building and perhaps improvise during the installation. At least the cabinet itself should be sound according to the calculations and tests.
 
 ## Conclusion
 
 Starting with a program instead of a drawing paid off. Drawing a design myself or relying on the first reply from an AI chat would probably not have worked out. The hardcoded assumptions and missing requirements, which I didn't think of until I started iterating on the design, wouldn't have resulted in the right cabinet.
-
-<!-- COACH 3: "with a simple click". The code in the post calls generate() from a test; is Slopespace really a click, or a command? A reader who opens the repository after this sentence should find what you promised. -->
 
 Now I have a program where I can generate, verify and adjust a design with a simple click. And while creating Slopespace, I learned more about the domain of carpentry.
 
