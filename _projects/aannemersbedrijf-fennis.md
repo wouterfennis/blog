@@ -6,6 +6,8 @@ image: /assets/images/projects/aannemersbedrijf-fennis.jpg
 image_alt: "Home page of the Fennis Bouw- en Aannemersbedrijf website"
 tags: [html, css, javascript, github pages, seo, lighthouse, sonarqube]
 order: 6
+related_posts:
+  - /2026/03/29/migrate-your-blog-towards-github-pages/
 ---
 
 ## About this project

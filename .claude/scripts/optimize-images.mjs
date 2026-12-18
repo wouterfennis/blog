@@ -36,6 +36,8 @@ const texts = textFiles.map((t) => readFileSync(t, 'utf8'));
 const plan = candidates.map((file) => imagePlan(file, texts)).filter(Boolean);
 
 const convert = ({ file, outFile, jpeg }) => {
+  // sharp writes no EXIF, XMP or IPTC unless asked, so the converted file carries no location or device
+  // (check:images verifies this in CI); rotate() applies the EXIF orientation before that tag is dropped.
   let pipeline = sharp(file).rotate().resize({ width: maxWidth, withoutEnlargement: true });
   if (jpeg) pipeline = pipeline.flatten({ background: '#ffffff' }).jpeg({ quality: 82, mozjpeg: true });
   else pipeline = pipeline.webp({ quality: 80 });

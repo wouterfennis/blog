@@ -26,14 +26,14 @@ about.md         # About page
 .github/
   workflows/
     deploy.yml          # Build + deploy to GitHub Pages on push to main
-    code-quality.yml    # ESLint, Stylelint and tests (npm run lint:js, lint:css, test)
+    code-quality.yml    # ESLint, Stylelint, tests and image metadata (npm run lint:js, lint:css, test, check:images)
     sonarqube.yml       # SonarQube Cloud analysis with test coverage (config: sonar-project.properties)
     dependency-security.yml # Dependency review on PRs, npm audit + bundler-audit (high and up)
     site-checks.yml     # PR: build, check:site, check:post, pa11y-ci, Lighthouse CI
     markdownlint.yml    # Markdown lint on push and pull request
     release-please.yml  # Release PR and versioning
   dependabot.yml # Monthly grouped dependency update PRs (npm, gems, actions); security updates and alerts are on in the repo settings
-docs/            # seo-geo.md (SEO/GEO architecture and how to add a post), identity.md, content-ideas.md, improvement-backlog.md
+docs/            # seo-geo.md (SEO/GEO architecture and how to add a post), identity.md, content-ideas.md, improvement-backlog.md, marketing/ (LinkedIn post per article)
 plan/            # Earlier SEO plan (2026-09), superseded by docs/improvement-backlog.md
 .claude/
   rules/         # writing-style + language (loaded when touching _posts/), conventional-commits
@@ -66,7 +66,7 @@ mermaid: true                   # only when the body contains a mermaid code blo
 ---
 ```
 
-- Optional: `featured: true` (shows the post under Featured articles on the home page), `last_modified_at: YYYY-MM-DD` (set on substantive updates; becomes `dateModified`) and `faq:` (list of `question`/`answer` pairs, rendered as a FAQ section with FAQPage JSON-LD).
+- Optional: `featured: true` (shows the post under Featured articles on the home page), `last_modified_at: YYYY-MM-DD` (set on substantive updates; becomes `dateModified`), `faq:` (list of `question`/`answer` pairs, rendered as a FAQ section with FAQPage JSON-LD), `series: "Name"` (posts with the same name get a series box linking all parts, shown once there are two; `_includes/series-box.html`) and `ai_editing: true` (the author card below the post says the author wrote the post and Claude helped with editing, grammar and spelling; wording in `_includes/author-card.html`).
 - `description` is the search snippet and social preview: do not copy the opening paragraph verbatim.
 - Categories mirror the original WordPress categories exactly (capitalised as shown above).
   `CI CD` is used without a hyphen (matching the original site's `/category/cicd/` slug).
@@ -102,6 +102,7 @@ Using the **minima** theme (`~> 2.5`) with a custom visual layer. Social links (
 - The header shows `header_pages` from `_config.yml`: About, Projects, Topics and Archive. Categories are not in the header: `topics.md` (`/topics/`, `_layouts/topics.html`) lists them with the popular tags, and its `nav_active_layouts` marks Topics as the current section on category, tag and post pages.
 - Category badges use `_includes/category-badge.html`; a new category needs a tint in the `$categories` list and the `--cat-*` variables.
 - Posts get a reading-progress bar, a contents list and heading anchors from `assets/js/post-enhancements.js`.
+- Post components in `_sass/components.scss` (markup in the comment above each): images side by side with `{: .image-pair}` (two) or `{: .image-trio}` (three) under the images, callouts (blockquote starting with **Note**, **Tip**, **Important** or **Warning**) and a chat window (`<figure class="chat">` written as HTML in the post).
 - Mermaid diagrams are rendered ahead of the build: `npm run diagrams` writes a light and a dark SVG per diagram to `assets/diagrams/`, and `_plugins/mermaid_diagrams.rb` swaps each block for those images plus the source in a "Diagram as text" `<details>`. Pages load no Mermaid JavaScript; `assets/js/diagram-viewer.js` only adds the larger view (a native `<dialog>`). CI runs `npm run check:diagrams` (no browser needed).
 - Allowed categories for the checks come from the `category:` value of the pages in `category/`.
 - Google Analytics loads only after opt-in consent: banner in `_includes/consent.html`, logic in `assets/js/consent.js`
@@ -114,6 +115,7 @@ Using the **minima** theme (`~> 2.5`) with a custom visual layer. Social links (
 - Code samples in posts use fenced code blocks with language identifiers (e.g. ` ```csharp `).
 - Images are stored locally in `assets/images/YYYY/MM/` and referenced with paths like `![alt](/assets/images/2023/02/filename.png)`.
   When adding images for new posts, place them in `assets/images/YYYY/MM/` matching the post date and update the src accordingly.
+- Photos must not reveal where we live or who else is in them: no EXIF, XMP or IPTC data (`npm run check:images`, fixed by `npm run images:strip`), and crop or blur readable documents, screens, house numbers, licence plates and other people's faces.
 - Posts that are part of a series use a `Part N:` prefix in the title.
 - **Diagrams** use [Mermaid](https://mermaid.js.org/) as the standard library. Use a fenced ` ```mermaid ` code block in the post body. Start it with `accTitle:` and `accDescr:` (they become the alt text), run `npm run diagrams` and commit the SVGs, and add `mermaid: true` to the front matter for the larger-view script.
 
@@ -129,7 +131,7 @@ Using the **minima** theme (`~> 2.5`) with a custom visual layer. Social links (
 Subagents (`.claude/agents/`) edit files directly and report briefly what they changed.
 Each has a "Token discipline" section (targeted reads, no re-reads, batched edits); keep it when changing an agent:
 
-- `pre-publish-reviewer` — full pre-publish checklist and SEO pass for one post. Use it before every publish.
+- `pre-publish-reviewer` — editorial review (argument, series overlap, repetition, order), then the full pre-publish checklist and SEO pass for one post. Use it before every publish. In coach mode (ask for coaching, or a `-handwritten.md` file) it leaves the prose alone and writes review comments into the post as `<!-- COACH n: ... -->`; `check:post` fails while any are left.
 - `content-strategist` — read-only content strategy report across all posts.
 - `english-spelling-and-grammar-assistant` — spelling and grammar fixes for a file or text.
 
@@ -150,13 +152,14 @@ Token-saving scripts (`.claude/scripts/`, zero-token deterministic work):
 `npm run diagrams` renders new or changed Mermaid diagrams to `assets/diagrams/` with the installed Chrome (`-- --force` re-renders all),
 `npm run check:diagrams` fails when a diagram SVG is missing or unused,
 `node .claude/scripts/indexnow.mjs --dry-run` shows what the deploy job submits to IndexNow,
-`npm run images:optimize` converts PNG/JPEG over 300 KB (front matter images to JPEG, others to WebP) and updates references.
+`npm run images:optimize` converts PNG/JPEG over 300 KB (front matter images to JPEG, others to WebP) and updates references,
+`npm run check:images` fails when an image in `assets/images` contains EXIF, XMP or IPTC data (GPS location, device, author; runs in CI) and `npm run images:strip` removes it in place (colour profiles stay).
 `settings.json` denies reads of `node_modules`, `_site`, `vendor`, `.bundle` and the lock files.
 
 Commands: `npm run lint:md` (also runs automatically via a hook after Markdown edits),
 `npm run lint:js` (ESLint, `eslint.config.mjs`), `npm run lint:css` (Stylelint on `_sass/`, `.stylelintrc.json`), `npm run lint` (all three),
 `npm run audit` (npm audit and bundler-audit, high severity and up; `gem install bundler-audit` first),
-`npm test` (Node tests for `.claude/scripts/lib.mjs` and `post-checks.mjs` and Ruby minitest for the plugins in `_plugins/` (`test/*_test.rb`)),
+`npm test` (Node tests for `.claude/scripts/lib.mjs`, `post-checks.mjs` and `image-metadata.mjs` and Ruby minitest for the plugins in `_plugins/` (`test/*_test.rb`)),
 `npm run test:coverage` (same tests, writes `coverage/` for SonarQube Cloud),
 `bundle exec jekyll build` to verify the site builds.
 
