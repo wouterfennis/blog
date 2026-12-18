@@ -2,7 +2,7 @@
 title: "TimeForCode"
 description: "A community platform that connects companies willing to donate developer time with open-source projects that need structured support."
 github_url: "https://github.com/wouterfennis/TimeForCode"
-image: /assets/images/projects/time-for-code.png
+image: /assets/images/projects/time-for-code.jpg
 image_alt: "TimeForCode logo"
 tags: [dotnet, csharp, blazor, aspnet, azure, mongodb, oauth, open source]
 order: 1

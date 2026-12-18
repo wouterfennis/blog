@@ -47,7 +47,7 @@ At this stage we can add our scenarios to a spinning wheel. For the creative and
 
 Now you can spin the wheel!
 
-![Animated Wheel of Misfortune spinning to pick a random production incident scenario]({{ '/assets/images/2023/06/spin-the-wheel.gif' | relative_url }})
+![Animated Wheel of Misfortune spinning to pick a random production incident scenario]({{ '/assets/images/2023/06/spin-the-wheel.webp' | relative_url }})
 
 > "Yelp. Database outage! OK what now?"
 

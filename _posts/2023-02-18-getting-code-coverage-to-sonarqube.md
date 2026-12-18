@@ -18,7 +18,7 @@ You finally managed to get your first SonarQube analysis published to the SonarQ
 
 ![SonarQube logo]({{ '/assets/images/2023/02/Sonarqube.jpg' | relative_url }})
 
-![SonarQube no coverage showing up in report.]({{ '/assets/images/2023/02/SonarQube-no-coverage.png' | relative_url }})
+![SonarQube no coverage showing up in report.]({{ '/assets/images/2023/02/SonarQube-no-coverage.webp' | relative_url }})
 
 No Coverage information is being displayed, not even your unit tests are being counted. What is going on here?
 
@@ -145,7 +145,7 @@ INFO: Parsing the Visual Studio Test Results file '/azp/_work/_temp/_376750b5e2a
 
 And now we can finally see our Coverage Metric in the SonarQube server
 
-![SonarQube coverage showing up in report.]({{ '/assets/images/2023/02/sonarqube-coverage.png' | relative_url }})
+![SonarQube coverage showing up in report.]({{ '/assets/images/2023/02/sonarqube-coverage.webp' | relative_url }})
 
 Our final YAML pipeline file now looks like this:
 

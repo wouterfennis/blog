@@ -42,7 +42,7 @@ Scott Hanselman was also present in Lisbon with very inspiring talks. During one
 
 Towards the end of the day, when I work from the office, I always monitor the traffic situation for the journey back home. Why not build an extension that does that for me? I don't know the Oh My Posh library. I do not write code specifically for the terminal all that often. But with Copilot on my side, and with my general knowledge and experience as a software developer. I must be able to do this and learn along the way.
 
-![Azure Dev Conference 2025 in Lisbon, the inspiration for building an Oh My Posh extension with GitHub Copilot]({{ '/assets/images/2025/11/azure-dev-summit.png' | relative_url }})
+![Azure Dev Conference 2025 in Lisbon, the inspiration for building an Oh My Posh extension with GitHub Copilot]({{ '/assets/images/2025/11/azure-dev-summit.webp' | relative_url }})
 
 ## Project kick-off and planning
 

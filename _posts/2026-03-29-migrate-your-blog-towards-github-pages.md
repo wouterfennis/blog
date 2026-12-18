@@ -98,7 +98,7 @@ It immediately made the suggestion to set up Jekyll as a website generator that 
 It gives me the flexibility of content management, but all content can be edited from within Visual Studio Code, for example.
 All blog posts are placed in a `_posts` directory like source code, and I keep the Markdown tidy with [markdownlint](/2025/05/19/markdownlint-a-developers-best-friend-for-cleaner-markdown/).
 
-![The _posts directory containing all blog post Markdown files]({{ '/assets/images/2026/03/29/posts_folder.png' | relative_url }})
+![The _posts directory containing all blog post Markdown files]({{ '/assets/images/2026/03/29/posts_folder.webp' | relative_url }})
 
 When the website is built, each post in the folder is wrapped with HTML so that it is rendered properly in the end user's browser.
 
