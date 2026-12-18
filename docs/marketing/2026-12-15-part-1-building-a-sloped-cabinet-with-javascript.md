@@ -1,4 +1,4 @@
-# LinkedIn post: Part 1: Building a sloped cabinet with JavaScript
+# LinkedIn post: Part 1: Designing a sloped cabinet with JavaScript
 
 Post: `_posts/2026-12-15-part-1-building-a-sloped-cabinet-with-javascript.md`
 

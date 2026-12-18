@@ -14,7 +14,7 @@ This replaces the earlier four-part outline (still in git history).
 | 1    | The design: from an AI chat answer to a tested program and a drawing book    |
 | 2    | The build, installation and learnings: does the design survive the workshop? |
 
-## Part 1: Building a sloped cabinet with JavaScript (the design)
+## Part 1: Designing a sloped cabinet with JavaScript
 
 **Thesis:** I cannot verify a carpentry design I have never built, but I can verify software. So I turned the design
 into a program and tested that first.
