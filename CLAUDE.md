@@ -66,7 +66,7 @@ mermaid: true                   # only when the body contains a mermaid code blo
 ---
 ```
 
-- Optional: `featured: true` (shows the post under Featured articles on the home page), `last_modified_at: YYYY-MM-DD` (set on substantive updates; becomes `dateModified`) `faq:` (list of `question`/`answer` pairs, rendered as a FAQ section with FAQPage JSON-LD) and `ai_editing: true` (the author card below the post says the author wrote the post and Claude helped with editing, grammar and spelling; wording in `_includes/author-card.html`).
+- Optional: `featured: true` (shows the post under Featured articles on the home page), `last_modified_at: YYYY-MM-DD` (set on substantive updates; becomes `dateModified`), `faq:` (list of `question`/`answer` pairs, rendered as a FAQ section with FAQPage JSON-LD), `series: "Name"` (posts with the same name get a series box linking all parts, shown once there are two; `_includes/series-box.html`) and `ai_editing: true` (the author card below the post says the author wrote the post and Claude helped with editing, grammar and spelling; wording in `_includes/author-card.html`).
 - `description` is the search snippet and social preview: do not copy the opening paragraph verbatim.
 - Categories mirror the original WordPress categories exactly (capitalised as shown above).
   `CI CD` is used without a hyphen (matching the original site's `/category/cicd/` slug).
@@ -102,6 +102,7 @@ Using the **minima** theme (`~> 2.5`) with a custom visual layer. Social links (
 - The header shows `header_pages` from `_config.yml`: About, Projects, Topics and Archive. Categories are not in the header: `topics.md` (`/topics/`, `_layouts/topics.html`) lists them with the popular tags, and its `nav_active_layouts` marks Topics as the current section on category, tag and post pages.
 - Category badges use `_includes/category-badge.html`; a new category needs a tint in the `$categories` list and the `--cat-*` variables.
 - Posts get a reading-progress bar, a contents list and heading anchors from `assets/js/post-enhancements.js`.
+- Post components in `_sass/components.scss` (markup in the comment above each): images side by side with `{: .image-pair}` (two) or `{: .image-trio}` (three) under the images, callouts (blockquote starting with **Note**, **Tip**, **Important** or **Warning**) and a chat window (`<figure class="chat">` written as HTML in the post).
 - Mermaid diagrams are rendered ahead of the build: `npm run diagrams` writes a light and a dark SVG per diagram to `assets/diagrams/`, and `_plugins/mermaid_diagrams.rb` swaps each block for those images plus the source in a "Diagram as text" `<details>`. Pages load no Mermaid JavaScript; `assets/js/diagram-viewer.js` only adds the larger view (a native `<dialog>`). CI runs `npm run check:diagrams` (no browser needed).
 - Allowed categories for the checks come from the `category:` value of the pages in `category/`.
 - Google Analytics loads only after opt-in consent: banner in `_includes/consent.html`, logic in `assets/js/consent.js`
