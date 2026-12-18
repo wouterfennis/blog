@@ -7,7 +7,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { after, test } from 'node:test';
 import sharp from 'sharp';
-import { findPrivateMetadata, listImages, privateMetadata, stripPrivateMetadata } from './image-metadata.mjs';
+import { checkImages, findPrivateMetadata, listImages, privateMetadata, stripPrivateMetadata } from './image-metadata.mjs';
 
 const dir = mkdtempSync(join(tmpdir(), 'image-metadata-'));
 after(() => rmSync(dir, { recursive: true, force: true }));
@@ -55,4 +55,40 @@ test('refuses a format it cannot write back', async () => {
   const file = join(dir, 'vector.svg');
   writeFileSync(file, '<svg xmlns="http://www.w3.org/2000/svg" width="4" height="4"/>');
   await assert.rejects(stripPrivateMetadata(file), /cannot re-encode format "svg"/);
+});
+
+// Collects what checkImages prints, so the tests can compare it.
+const capture = () => {
+  const out = { log: [], error: [] };
+  return { out, log: (m) => out.log.push(m), error: (m) => out.error.push(m) };
+};
+
+test('checkImages passes clean images and fails on private metadata, naming the fix', async () => {
+  const clean = join(dir, 'clean.webp');
+  const dirty = join(dir, 'dirty.jpg');
+  writeFileSync(clean, await sharp({ create: { width: 4, height: 4, channels: 3, background: '#fff' } }).webp().toBuffer());
+  writeFileSync(dirty, await photo('jpeg'));
+
+  const ok = capture();
+  assert.equal(await checkImages([clean], ok), 0);
+  assert.deepEqual(ok.out, { log: ['OK: no private metadata in the images.'], error: [] });
+
+  const bad = capture();
+  assert.equal(await checkImages([clean, dirty], bad), 1);
+  assert.equal(bad.out.error[0], `${dirty}: contains EXIF, XMP metadata`);
+  assert.match(bad.out.error[1], /1 image\(s\) with private metadata.*npm run images:strip/s);
+});
+
+test('checkImages with strip cleans the flagged images and reports what it removed', async () => {
+  const dirty = join(dir, 'strip-me.png');
+  writeFileSync(dirty, await photo('png'));
+
+  const run = capture();
+  assert.equal(await checkImages([dirty], { ...run, strip: true }), 0);
+  assert.deepEqual(run.out, { log: [`${dirty}: removed EXIF, XMP`], error: [] });
+  assert.deepEqual(await findPrivateMetadata(dirty), []);
+
+  const again = capture();
+  assert.equal(await checkImages([dirty], { ...again, strip: true }), 0);
+  assert.deepEqual(again.out.log, ['No images with private metadata.']);
 });
