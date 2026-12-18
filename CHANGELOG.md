@@ -1,5 +1,24 @@
 # Changelog
 
+## [1.7.0](https://github.com/wouterfennis/blog/compare/v1.6.0...v1.7.0) (2026-12-18)
+
+
+### Features
+
+* add part 1 of the Slopespace series ([#86](https://github.com/wouterfennis/blog/issues/86)) ([de385ac](https://github.com/wouterfennis/blog/commit/de385acb2b4e34ff4d2093ce3be8812b1d3b164a))
+* link Microsoft Learn certifications to their verification pages ([#87](https://github.com/wouterfennis/blog/issues/87)) ([bae3e52](https://github.com/wouterfennis/blog/commit/bae3e524f6cd48020e6f1ceda5d0dd1f976e1c1f))
+
+
+### Bug Fixes
+
+* **deps:** override css-what and glob to patched versions ([#91](https://github.com/wouterfennis/blog/issues/91)) ([58e0b01](https://github.com/wouterfennis/blog/commit/58e0b01b673da75f4e28695f12d992bb48507a8f))
+* update Slopespace post for the move to TypeScript ([#93](https://github.com/wouterfennis/blog/issues/93)) ([089899c](https://github.com/wouterfennis/blog/commit/089899c75dd859c5ef85741c1a55dc2a97a2a03f))
+
+
+### Performance Improvements
+
+* convert images in posts to WebP and project previews to JPEG ([#90](https://github.com/wouterfennis/blog/issues/90)) ([915e3fe](https://github.com/wouterfennis/blog/commit/915e3feb45e12c96fdfe16486732cc655a285242))
+
 ## [1.6.0](https://github.com/wouterfennis/blog/compare/v1.5.0...v1.6.0) (2026-12-14)
 
 
