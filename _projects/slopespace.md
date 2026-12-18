@@ -7,7 +7,7 @@ image_alt: "3D drawing of a two-drawer plywood cabinet with a sloped back, gener
 tags: [javascript, node.js, svg, woodworking, diy, claude code]
 order: 2
 related_posts:
-  - /2026/12/15/part-1-building-a-sloped-cabinet-with-javascript/
+  - /2026/12/15/part-1-designing-a-sloped-cabinet-with-javascript/
 ---
 
 ## About this project

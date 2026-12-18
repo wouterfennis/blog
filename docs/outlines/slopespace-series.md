@@ -4,7 +4,7 @@ Writing brief for a two-part series about [Slopespace](https://github.com/wouter
 turns a few dimensions into a complete drawing book for a drawer cabinet under a sloped roof (a "knieschot", knee wall).
 
 Status (2026-12-18): Part 1 is being handwritten in
-`_posts/2026-12-15-part-1-building-a-sloped-cabinet-with-javascript.md`. Part 2 waits for the physical build.
+`_posts/2026-12-15-part-1-designing-a-sloped-cabinet-with-javascript.md`. Part 2 waits for the physical build.
 This replaces the earlier four-part outline (still in git history).
 
 ## Series

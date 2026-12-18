@@ -1,8 +1,8 @@
 # LinkedIn post: Part 1: Designing a sloped cabinet with JavaScript
 
-Post: `_posts/2026-12-15-part-1-building-a-sloped-cabinet-with-javascript.md`
+Post: `_posts/2026-12-15-part-1-designing-a-sloped-cabinet-with-javascript.md`
 
-Canonical URL: <https://woutercompiles.it/2026/12/15/part-1-building-a-sloped-cabinet-with-javascript/>
+Canonical URL: <https://woutercompiles.it/2026/12/15/part-1-designing-a-sloped-cabinet-with-javascript/>
 
 ## Post text
 
@@ -17,7 +17,7 @@ A property test now runs 2,000 random attics through it. 442 became a cabinet. T
 
 I can't judge a saw cut yet, but I can judge software. Part 1 is the design; in part 2 the plunge saw comes out.
 
-https://woutercompiles.it/2026/12/15/part-1-building-a-sloped-cabinet-with-javascript/
+https://woutercompiles.it/2026/12/15/part-1-designing-a-sloped-cabinet-with-javascript/
 
 #JavaScript #ClaudeCode #PropertyTesting #Woodworking #DIY
 ```
