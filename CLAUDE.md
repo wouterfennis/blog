@@ -160,7 +160,7 @@ Token-saving scripts (`.claude/scripts/`, zero-token deterministic work):
 Commands: `npm run lint:md` (also runs automatically via a hook after Markdown edits),
 `npm run lint:js` (ESLint, `eslint.config.mjs`), `npm run lint:css` (Stylelint on `_sass/`, `.stylelintrc.json`), `npm run lint` (all three),
 `npm run audit` (npm audit and bundler-audit, high severity and up; `gem install bundler-audit` first),
-`npm test` (Node tests for `.claude/scripts/lib.mjs`, `post-checks.mjs` and `image-metadata.mjs` and Ruby minitest for the plugins in `_plugins/` (`test/*_test.rb`)),
+`npm test` (Node tests for `.claude/scripts/lib.mjs`, `post-checks.mjs`, `image-metadata.mjs` and `image-optimizer.mjs` and Ruby minitest for the plugins in `_plugins/` (`test/*_test.rb`)),
 `npm run test:coverage` (same tests, writes `coverage/` for SonarQube Cloud),
 `bundle exec jekyll build` to verify the site builds.
 
