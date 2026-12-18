@@ -66,7 +66,7 @@ mermaid: true                   # only when the body contains a mermaid code blo
 ---
 ```
 
-- Optional: `featured: true` (shows the post under Featured articles on the home page), `last_modified_at: YYYY-MM-DD` (set on substantive updates; becomes `dateModified`) and `faq:` (list of `question`/`answer` pairs, rendered as a FAQ section with FAQPage JSON-LD).
+- Optional: `featured: true` (shows the post under Featured articles on the home page), `last_modified_at: YYYY-MM-DD` (set on substantive updates; becomes `dateModified`) `faq:` (list of `question`/`answer` pairs, rendered as a FAQ section with FAQPage JSON-LD) and `ai_editing: true` (the author card below the post says Claude helped as editor and with grammar and spelling, not with the content; wording in `_includes/author-card.html`).
 - `description` is the search snippet and social preview: do not copy the opening paragraph verbatim.
 - Categories mirror the original WordPress categories exactly (capitalised as shown above).
   `CI CD` is used without a hyphen (matching the original site's `/category/cicd/` slug).
@@ -129,7 +129,7 @@ Using the **minima** theme (`~> 2.5`) with a custom visual layer. Social links (
 Subagents (`.claude/agents/`) edit files directly and report briefly what they changed.
 Each has a "Token discipline" section (targeted reads, no re-reads, batched edits); keep it when changing an agent:
 
-- `pre-publish-reviewer` — editorial review (argument, series overlap, repetition, order), then the full pre-publish checklist and SEO pass for one post. Use it before every publish. In coach mode (ask for coaching, or a `-handwritten.md` file) it leaves the prose alone and returns review comments instead.
+- `pre-publish-reviewer` — editorial review (argument, series overlap, repetition, order), then the full pre-publish checklist and SEO pass for one post. Use it before every publish. In coach mode (ask for coaching, or a `-handwritten.md` file) it leaves the prose alone and writes review comments into the post as `<!-- COACH n: ... -->`; `check:post` fails while any are left.
 - `content-strategist` — read-only content strategy report across all posts.
 - `english-spelling-and-grammar-assistant` — spelling and grammar fixes for a file or text.
 

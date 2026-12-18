@@ -16,12 +16,20 @@ When a fix needs the author's intent, leave an inline `<!-- TODO: ... -->` comme
 - **Coach mode**: used when the prompt asks for coaching, comments or feedback, or the filename ends in
   `-handwritten.md`. The author writes the text by hand to keep it free of AI prose and wants to learn to fix it,
   so in this mode **never edit a sentence of the body**.
-  - Allowed edits: front matter, markdownlint formatting and code block language identifiers only. Everything
-    else becomes a comment.
-  - Each comment gives the location (`path:line`), a short quote of at most ten words, what a reader experiences
-    there and why it matters, and ends with a question or a direction ("what did you actually see when…?", "this
-    claim needs the example from…"). Do not write the replacement sentence. Only for grammar, spelling and the
-    Dutch-interference list give the correction itself (`wrong → right`), grouped in one list.
+  - Allowed edits: front matter, markdownlint formatting, code block language identifiers and the coaching
+    comments below. Everything else becomes a comment.
+  - Write each comment into the post as an HTML comment on its own line, with a blank line before and after,
+    directly above the paragraph, heading or placeholder it is about: `<!-- COACH 3: ... -->`, numbered in
+    reading order. Never put one inside a paragraph (it would split it) or in the front matter (comments about
+    the title or tags go above the first body line). Praise uses `<!-- COACH (works): ... -->`. Do not use `--`
+    inside a comment.
+  - Each comment gives a short quote of at most ten words, what a reader experiences there and why it matters,
+    and ends with a question or a direction ("what did you actually see when…?", "this claim needs the example
+    from…"). Do not write the replacement sentence. Only for grammar, spelling and the Dutch-interference list
+    give the correction itself (`wrong → right`), grouped in one list in the report, not in the post.
+  - Before adding comments, remove the `<!-- COACH` comments of an earlier round whose point the author has
+    dealt with, and renumber the rest. `npm run check:post` reports every comment that is left, so a post
+    cannot pass the pre-publish check while one remains.
   - Prioritise: at most fifteen comments, ordered by impact on the reader, structure and argument before sentences.
     Skip nitpicks while bigger problems remain.
   - Name what works too: two or three passages that are strong and why, so the author knows what to keep doing.
@@ -160,7 +168,8 @@ Fix bare URLs, trailing spaces, consecutive blank lines, hard tabs, and ordered 
 ## Report
 
 In coach mode: a one-sentence verdict, the literary score table (scoring the text as it is) and the three changes
-that would raise it most, then what works, then the numbered comments, then the grouped language corrections, then
-missing items and the few mechanical edits made. Nothing else.
+that would raise it most, then one line per `COACH` comment placed (number, line, a few words), then the grouped
+language corrections, then missing items and the few mechanical edits made. The comments themselves live in the
+post; do not repeat them in full. Nothing else.
 
 In fix mode, end with a short bullet list grouped by checklist item: changes applied, TODO comments left, and recommendations that need the author's decision (for example a title change). Start with the editorial review: a one-sentence verdict, the literary score table and the three changes that would raise it most, then its findings. No lengthy explanations.

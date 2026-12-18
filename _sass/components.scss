@@ -298,6 +298,26 @@ figure.highlight {
   border-radius: 8px;
 }
 
+/* Two images side by side: a paragraph with two images and `{: .image-pair}` on the line below it.
+   Stacks on small screens. Images of the same aspect ratio line up best; others are centred vertically. */
+.post-content .image-pair {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  align-items: center;
+
+  /* GFM turns the line break between the two images into a <br>, which would take a grid cell of its own. */
+  br {
+    display: none;
+  }
+}
+
+@media screen and (width <= 600px) {
+  .post-content .image-pair {
+    grid-template-columns: 1fr;
+  }
+}
+
 .post-content p:has(> em:only-child) {
   margin-top: -0.5rem;
   font-size: 0.875rem;
@@ -834,13 +854,22 @@ a.badge--lg {
 }
 
 .author-card__name,
-.author-card__bio {
+.author-card__bio,
+.author-card__note {
   margin: 0;
 }
 
-.author-card__bio {
+.author-card__bio,
+.author-card__note {
   font-size: 0.9rem;
   color: var(--muted);
+}
+
+/* AI note (front matter ai_editing): its own line under the role, separated by a thin rule. */
+.author-card__note {
+  margin-top: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border);
 }
 
 /* Reading progress bar and on-page table of contents (built by post-enhancements.js) */

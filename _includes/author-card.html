@@ -1,10 +1,15 @@
 {%- comment -%}
   Short "Written by" card below each post: photo, name and role from site.author, links to About (RSS lives in _includes/post-actions.html).
+  With `ai_editing: true` in the front matter it adds how AI was used, so readers see it next to the byline
+  instead of in the article text. The wording lives only here.
 {%- endcomment -%}
 <aside class="author-card" aria-label="About the author">
   <img class="author-card__image" src="{{ '/assets/images/wouter.jpg' | relative_url }}" alt="" width="64" height="64" loading="lazy">
   <div>
     <p class="author-card__name">Written by <strong>{{ site.author.name | escape }}</strong></p>
     <p class="author-card__bio">{{ site.author.role | escape }} · <a href="{{ '/about/' | relative_url }}">About me</a></p>
+    {%- if page.ai_editing %}
+    <p class="author-card__note">Written by me. Claude helped as editor and with grammar and spelling, not with the content.</p>
+    {%- endif %}
   </div>
 </aside>

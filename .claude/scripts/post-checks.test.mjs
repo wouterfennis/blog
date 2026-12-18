@@ -127,3 +127,18 @@ test('flags an "In this post" opening', () => {
     'opening: starts with "In this post..." style phrasing',
   ]);
 });
+
+test('flags coaching comments left in the body, but not inside code blocks', () => {
+  const body = [
+    ...BODY.slice(0, 4),
+    '<!-- COACH 1: what did you see here? -->',
+    '',
+    ...BODY.slice(4, 6),
+    '```html',
+    '<!-- COACH 2: an example in a code block -->',
+    '```',
+    '',
+    '## References',
+  ];
+  assert.deepEqual(check(FRONT_MATTER, body).findings, ['line 5: coaching comment left in the post (remove before publishing)']);
+});
