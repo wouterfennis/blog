@@ -137,6 +137,8 @@ The alt text describes what the image shows in one short sentence; it is never t
 
 Empty or generic alt text ("image", "screenshot") must be rewritten to describe the content in context, with a relevant keyword where natural.
 
+**Privacy in photos.** Run `npm run check:images -- <image paths of this post>`: it fails on EXIF, XMP or IPTC data (location, device, author); fix with `npm run images:strip -- <paths>`. Then look at every photo for what no script can see: documents or papers with readable text, screens, house numbers, street names, licence plates, faces of other people and anything else that points to an address or a private person. Never edit the image; report each finding with the image path and what is visible, so the author can crop or blur it.
+
 ### 5. Headings
 
 - Only `##`, `###`, `####` in the body; no `#`.
