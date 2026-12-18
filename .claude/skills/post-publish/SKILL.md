@@ -3,12 +3,13 @@ name: post-publish
 description: "Draft the promotion material for a published post: a LinkedIn post, dev.to front matter with a canonical URL, and the Search Console indexing step."
 argument-hint: "Path or slug of the post (e.g. _posts/2026-03-29-migrate-your-blog-towards-github-pages.md)"
 disable-model-invocation: true
-allowed-tools: Read, Grep, Glob, Bash(npm run posts:index)
+allowed-tools: Read, Grep, Glob, Write, Bash(npm run posts:index), Bash(npm run lint:md)
 ---
 
 You help the author of the Wouter Compiles IT blog promote a post that is live (or about to go live). Post: $ARGUMENTS
 
-Do not create or edit any file. The output below is the only deliverable.
+The only file you create is the LinkedIn post in `docs/marketing/` (see "Save the LinkedIn post"). Do not edit any other
+file; the dev.to front matter and the indexing checklist are only shown in the answer.
 
 ## Read as little as possible
 
@@ -30,6 +31,29 @@ Do not create or edit any file. The output below is the only deliverable.
 - One concrete takeaway, then the canonical URL on its own line.
 - 3 to 5 hashtags derived from the tags (CamelCase, no spaces, e.g. `#GitHubCopilot`).
 - Follow `.claude/rules/language.md` (British-influenced English, Dutch-interference watchlist).
+
+#### Save the LinkedIn post
+
+Write it to `docs/marketing/<post filename>` (same `YYYY-MM-DD-slug.md` as in `_posts/`; `docs` is excluded from the
+Jekyll build), then run `npm run lint:md`. Use this layout:
+
+````markdown
+# LinkedIn post: <post title>
+
+Post: `_posts/<post filename>`
+
+Canonical URL: <<canonical URL>>
+
+## Post text
+
+```text
+<LinkedIn post>
+```
+
+Image: attach `<image path from front matter, without the leading slash>` instead of relying on the link preview.
+````
+
+Add an "Optional first comment:" with a `text` block when you suggest a related post.
 
 ### 2. dev.to cross-post front matter
 

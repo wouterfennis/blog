@@ -46,3 +46,7 @@ jobs:
 
       - name: Test scripts and plugins
         run: npm test
+
+      # Photos must not publish a location, device or author (EXIF, XMP, IPTC); fix with npm run images:strip.
+      - name: Check image metadata
+        run: npm run check:images

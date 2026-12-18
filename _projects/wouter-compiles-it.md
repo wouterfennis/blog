@@ -6,6 +6,9 @@ image: /assets/images/projects/wouter-compiles-it.jpg
 image_alt: "Home page of the Wouter Compiles IT blog"
 tags: [jekyll, github pages, github actions, ruby, mermaid, seo, claude code, github copilot]
 order: 3
+related_posts:
+  - /2026/03/29/migrate-your-blog-towards-github-pages/
+  - /2025/05/19/markdownlint-a-developers-best-friend-for-cleaner-markdown/
 ---
 
 ## About this project

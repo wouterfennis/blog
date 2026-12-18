@@ -88,6 +88,9 @@ const scanBody = (body, name, fm, add, warn) => {
     }
     if (state.inFence) return;
 
+    // Coach mode leaves its review in the post; HTML comments still reach the page source, so none may ship.
+    if (line.includes('<!-- COACH')) add(`line ${n}: coaching comment left in the post (remove before publishing)`);
+
     const img = line.match(/!\[([^\]]*)\]\(([^)]*)\)/);
     if (img) checkImage(img, n);
 

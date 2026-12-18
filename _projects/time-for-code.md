@@ -6,6 +6,9 @@ image: /assets/images/projects/time-for-code.jpg
 image_alt: "TimeForCode logo"
 tags: [dotnet, csharp, blazor, aspnet, azure, mongodb, oauth, open source]
 order: 1
+related_posts:
+  - /2023/03/27/snapshot-testing-with-verify/
+  - /2024/03/09/distributing-your-api-definition-as-a-nuget-client/
 ---
 
 ## About this project

@@ -48,6 +48,8 @@ const plan = candidates.map((file) => imagePlan(file, texts)).filter(Boolean);
 // A PNG is usually a screenshot or drawing: lossless WebP keeps its text sharp, unless that comes out more
 // than twice the size of the lossy version (then it is a photo saved as PNG). Files are read into memory,
 // because sharp keeps a file opened by path locked on Windows, which would block deleting the original.
+// sharp writes no EXIF, XMP or IPTC unless asked, so the converted file carries no location or device
+// (check:images verifies this in CI); rotate() applies the EXIF orientation before that tag is dropped.
 const LOSSLESS_LIMIT = 2;
 const convert = async ({ file, outFile, jpeg }) => {
   const input = readFileSync(file);
