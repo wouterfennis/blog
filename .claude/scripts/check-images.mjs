@@ -6,5 +6,5 @@
 import { checkImages, listImages } from './image-metadata.mjs';
 
 const args = process.argv.slice(2);
-const files = args.filter((a) => a !== '--strip').map((a) => a.replaceAll('\\', '/'));
+const files = args.filter((arg) => arg !== '--strip').map((arg) => arg.replaceAll('\\', '/'));
 process.exitCode = await checkImages(files.length ? files : listImages(), { strip: args.includes('--strip') });

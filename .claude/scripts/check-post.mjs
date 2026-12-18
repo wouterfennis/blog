@@ -23,9 +23,13 @@ const { findings, warnings } = checkPost(readPost(path), name, readCategories())
 
 if (findings.length) {
   console.log(`${arg}: ${findings.length} finding(s)`);
-  findings.forEach((f) => console.log(`- ${f}`));
+  findings.forEach((finding) => console.log(`- ${finding}`));
 }
 // Warnings never change the exit code: the heading heuristic cannot tell proper nouns from capitalisation mistakes.
-warnings.forEach((w) => console.log(`${arg}: warning: ${w}`));
-if (findings.length) process.exit(1);
-if (!warnings.length) console.log(`${arg}: OK`);
+warnings.forEach((warning) => console.log(`${arg}: warning: ${warning}`));
+if (findings.length) {
+  process.exit(1);
+}
+if (!warnings.length) {
+  console.log(`${arg}: OK`);
+}

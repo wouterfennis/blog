@@ -9,6 +9,7 @@
   const VERSION = 1;                                 // bump when the purposes change, to ask again
   const MAX_AGE_MS = 1000 * 60 * 60 * 24 * 365;     // ask again after 12 months
   const COOKIE_MAX_AGE_S = 60 * 60 * 24 * 390;      // _ga cookies live at most 13 months
+  const EXPIRED = 'Thu, 01 Jan 1970 00:00:00 GMT';
 
   const script = document.querySelector('script[data-ga-id]');
   const gaId = script?.dataset.gaId ?? '';
@@ -20,17 +21,29 @@
   let opener = null;
   let loaded = false;
 
+  /**
+   * Reads the saved choice. A choice from an older consent version, or older than 12 months, no longer counts.
+   *
+   * @returns {'granted'|'denied'|null} The valid saved choice, or null when the visitor must be asked.
+   */
   const readChoice = () => {
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-      if (saved?.v !== VERSION) return null;
-      if (Date.now() - new Date(saved.at).getTime() > MAX_AGE_MS) return null;
+      const isCurrent = saved?.v === VERSION && Date.now() - new Date(saved.at).getTime() <= MAX_AGE_MS;
+      if (!isCurrent) {
+        return null;
+      }
       return saved.choice === 'granted' || saved.choice === 'denied' ? saved.choice : null;
     } catch {
       return null;
     }
   };
 
+  /**
+   * Saves the choice with the consent version and the time it was made.
+   *
+   * @param {'granted'|'denied'} choice The visitor's choice.
+   */
   const saveChoice = (choice) => {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify({ v: VERSION, choice, at: new Date().toISOString() }));
@@ -39,13 +52,20 @@
     }
   };
 
+  /**
+   * Sets up gtag with analytics storage only (no ads, no Google signals) and loads gtag.js. Runs once.
+   */
   const loadAnalytics = () => {
-    if (!gaId || loaded) return;
+    if (!gaId || loaded) {
+      return;
+    }
     loaded = true;
     window[`ga-disable-${gaId}`] = false;
     window.dataLayer = window.dataLayer || [];
     // gtag.js expects the arguments object itself, so this must stay a regular function.
-    window.gtag = function gtag() { window.dataLayer.push(arguments); };
+    window.gtag = function gtag() {
+      window.dataLayer.push(arguments);
+    };
     window.gtag('consent', 'default', {
       analytics_storage: 'granted',
       ad_storage: 'denied',
@@ -65,23 +85,54 @@
     document.head.appendChild(tag);
   };
 
-  const removeAnalytics = () => {
-    if (gaId) window[`ga-disable-${gaId}`] = true;
-    if (loaded && window.gtag) window.gtag('consent', 'update', { analytics_storage: 'denied' });
-    // Delete the _ga cookies on this host and every parent domain Google may have used.
+  /**
+   * Lists the cookie domain attributes for this host and every parent domain Google may have used.
+   *
+   * @returns {string[]} '' for the host itself, then '; domain=.example.com' style attributes.
+   */
+  const cookieDomains = () => {
     const parts = location.hostname.split('.');
     const domains = [''];
-    for (let i = 0; i < parts.length - 1; i++) domains.push(`; domain=.${parts.slice(i).join('.')}`);
-    document.cookie.split(';').forEach((c) => {
-      const name = c.split('=')[0].trim();
-      if (name !== '_ga' && !name.startsWith('_ga_') && name !== '_gid') return;
-      domains.forEach((d) => {
-        document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/${d}`;
-      });
-    });
+    for (let i = 0; i < parts.length - 1; i++) {
+      domains.push(`; domain=.${parts.slice(i).join('.')}`);
+    }
+    return domains;
   };
 
-  // Reserves space below the content while the banner is visible, so it never hides focused elements.
+  /**
+   * Tells whether a cookie was set by Google Analytics.
+   *
+   * @param {string} name The cookie name.
+   * @returns {boolean} True for _ga, _ga_* and _gid.
+   */
+  const isAnalyticsCookie = (name) => name === '_ga' || name.startsWith('_ga_') || name === '_gid';
+
+  /**
+   * Stops analytics after a rejection and deletes the _ga cookies it set.
+   */
+  const removeAnalytics = () => {
+    if (gaId) {
+      window[`ga-disable-${gaId}`] = true;
+    }
+    if (loaded && window.gtag) {
+      window.gtag('consent', 'update', { analytics_storage: 'denied' });
+    }
+    const domains = cookieDomains();
+    document.cookie.split(';')
+      .map((cookie) => cookie.split('=')[0].trim())
+      .filter(isAnalyticsCookie)
+      .forEach((name) => {
+        domains.forEach((domain) => {
+          document.cookie = `${name}=; expires=${EXPIRED}; path=/${domain}`;
+        });
+      });
+  };
+
+  /**
+   * Reserves space below the content while the banner is visible, so it never hides focused elements.
+   *
+   * @param {boolean} visible True while the banner is shown.
+   */
   const setBannerSpace = (visible) => {
     const root = document.documentElement;
     if (visible) {
@@ -92,15 +143,31 @@
     }
   };
 
+  /**
+   * Shows the banner, with the note about the visitor's privacy signal when there is one.
+   *
+   * @param {boolean} fromSettings True when opened from "Cookie settings": focus then moves to the first button.
+   */
   const showBanner = (fromSettings) => {
-    if (!banner) return;
-    if (gpcNote) gpcNote.hidden = !gpc;
-    if (dntNote) dntNote.hidden = !dnt || gpc;
+    if (!banner) {
+      return;
+    }
+    if (gpcNote) {
+      gpcNote.hidden = !gpc;
+    }
+    if (dntNote) {
+      dntNote.hidden = !dnt || gpc;
+    }
     banner.hidden = false;
     setBannerSpace(true);
-    if (fromSettings) banner.querySelector('[data-consent]').focus();
+    if (fromSettings) {
+      banner.querySelector('[data-consent]').focus();
+    }
   };
 
+  /**
+   * Hides the banner and returns focus to the button that opened it, if any.
+   */
   const hideBanner = () => {
     banner.hidden = true;
     setBannerSpace(false);
@@ -110,18 +177,32 @@
     }
   };
 
+  /**
+   * Saves a choice from the banner and acts on it straight away.
+   *
+   * @param {'granted'|'denied'} choice The visitor's choice.
+   */
+  const applyChoice = (choice) => {
+    saveChoice(choice);
+    if (choice === 'granted') {
+      loadAnalytics();
+    } else {
+      removeAnalytics();
+    }
+    hideBanner();
+  };
+
   if (banner) {
-    banner.addEventListener('click', (e) => {
-      const button = e.target.closest('[data-consent]');
-      if (!button) return;
-      const choice = button.dataset.consent === 'accept' ? 'granted' : 'denied';
-      saveChoice(choice);
-      if (choice === 'granted') loadAnalytics();
-      else removeAnalytics();
-      hideBanner();
+    banner.addEventListener('click', (event) => {
+      const button = event.target.closest('[data-consent]');
+      if (button) {
+        applyChoice(button.dataset.consent === 'accept' ? 'granted' : 'denied');
+      }
     });
     window.addEventListener('resize', () => {
-      if (!banner.hidden) setBannerSpace(true);
+      if (!banner.hidden) {
+        setBannerSpace(true);
+      }
     });
   }
 
@@ -132,7 +213,10 @@
     });
   });
 
-  const choice = readChoice();
-  if (choice === 'granted') loadAnalytics();
-  else if (choice === null && !gpc) showBanner(false);
+  const savedChoice = readChoice();
+  if (savedChoice === 'granted') {
+    loadAnalytics();
+  } else if (savedChoice === null && !gpc) {
+    showBanner(false);
+  }
 })();

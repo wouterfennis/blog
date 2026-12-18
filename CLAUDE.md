@@ -169,6 +169,9 @@ Commands: `npm run lint:md` (also runs automatically via a hook after Markdown e
 - Every include, layout, plugin and script starts with a short comment: what it does, its parameters and who uses it.
   Comments explain *why*; keep them when you change the code.
 - Browser JS is modern ES (`const`/`let`, arrow functions); ESLint enforces it. Inline scripts only when they must run before first paint.
+- All JavaScript follows clean-code rules that `eslint.config.mjs` enforces: braces on every `if`/`else`/loop, on their own lines;
+  a JSDoc block (description, `@param` and `@returns` with type and description) on every named function or function assigned to a name;
+  small functions (at most 40 lines, complexity 10, 4 parameters, nesting depth 3; tests may be longer); descriptive names, named constants for magic numbers.
 - A value used in more than one place gets a single source (`_config.yml`, `_data/`, or the `category/` pages), never a copy.
 - Plugin changes come with a test in `test/`; fixtures are generated with sharp (see the test file header).
 
