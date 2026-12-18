@@ -66,7 +66,7 @@ mermaid: true                   # only when the body contains a mermaid code blo
 ---
 ```
 
-- Optional: `featured: true` (shows the post under Featured articles on the home page), `last_modified_at: YYYY-MM-DD` (set on substantive updates; becomes `dateModified`) `faq:` (list of `question`/`answer` pairs, rendered as a FAQ section with FAQPage JSON-LD) and `ai_editing: true` (the author card below the post says Claude helped as editor and with grammar and spelling, not with the content; wording in `_includes/author-card.html`).
+- Optional: `featured: true` (shows the post under Featured articles on the home page), `last_modified_at: YYYY-MM-DD` (set on substantive updates; becomes `dateModified`) `faq:` (list of `question`/`answer` pairs, rendered as a FAQ section with FAQPage JSON-LD) and `ai_editing: true` (the author card below the post says the author wrote the post and Claude helped with editing, grammar and spelling; wording in `_includes/author-card.html`).
 - `description` is the search snippet and social preview: do not copy the opening paragraph verbatim.
 - Categories mirror the original WordPress categories exactly (capitalised as shown above).
   `CI CD` is used without a hyphen (matching the original site's `/category/cicd/` slug).

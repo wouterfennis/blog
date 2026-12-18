@@ -71,3 +71,11 @@ into a program and tested that first.
 9. **Learnings:** about carpentry, and about building a program with AI in a domain I did not know. Would I design
    this way again?
 10. **Conclusion and References.**
+
+### Follow-up from part 1
+
+- When part 2 is published: link it at the end of part 1 ("That is what part 2 is about") and give part 2
+  `series: "Slopespace"`, so the series box links both parts.
+- Slopespace issue: on the overview drawing, a tall or deep cabinet overlaps the title and the notes (seen with
+  800 × 1100 × 650 and 1300 × 800 × 1100 mm). Regenerate the three `slopespace-random-*.webp` images in part 1 after
+  the fix.
