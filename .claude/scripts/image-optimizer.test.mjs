@@ -86,7 +86,14 @@ test('lists every file under a folder with forward slashes', () => {
 
 test('picks PNG, JPEG and GIF of the minimum size that are not a <picture> fallback', () => {
   const logged = [];
-  const log = (message) => logged.push(message);
+  /**
+   * Collects a progress line from the optimizer.
+   *
+   * @param {string} message The line.
+   */
+  const log = (message) => {
+    logged.push(message);
+  };
   put('assets/images/big.png', Buffer.alloc(2048));
   put('assets/images/small.jpg', Buffer.alloc(100));
   put('assets/images/drawing.svg', Buffer.alloc(2048));
@@ -178,7 +185,14 @@ test('converts only the given paths, and says so when nothing qualifies', async 
   put('assets/images/a.png', await flatPng(40));
   put('assets/images/b.png', await flatPng(40));
   const logged = [];
-  const log = (message) => logged.push(message);
+  /**
+   * Collects a progress line from the optimizer.
+   *
+   * @param {string} message The line.
+   */
+  const log = (message) => {
+    logged.push(message);
+  };
 
   assert.equal(await optimizeImages({ paths: ['assets\\images\\a.png'], minKb: 0, log }), 1);
   assert.equal(existsSync('assets/images/a.webp'), true);

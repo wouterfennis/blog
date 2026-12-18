@@ -4,65 +4,119 @@
 // <html> (_sass/components.scss), this file handles clicks and keeps the label in sync. It also sends a
 // `themechange` event (detail: the effective theme) for scripts that need to react.
 (() => {
-  const btn = document.querySelector('.theme-toggle');
-  if (!btn) return;
+  const button = document.querySelector('.theme-toggle');
+  if (!button) {
+    return;
+  }
   const root = document.documentElement;
-  const query = window.matchMedia('(prefers-color-scheme: dark)');
+  const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+  const TRANSITION_MS = 300;
 
-  const os = () => (query.matches ? 'dark' : 'light');
-  const choice = () => root.dataset.theme || 'system';
-  const effective = () => root.dataset.theme || os();
+  /**
+   * Reads the theme the operating system asks for.
+   *
+   * @returns {'light'|'dark'} The OS theme.
+   */
+  const osTheme = () => (darkQuery.matches ? 'dark' : 'light');
 
-  // From system, the first click always changes what you see (to the opposite of the OS theme); the
-  // second picks the OS theme explicitly, the third goes back to system.
-  const next = () => {
-    const current = choice();
-    if (current === 'system') return os() === 'dark' ? 'light' : 'dark';
-    return current === os() ? 'system' : os();
+  /**
+   * Reads the visitor's choice: an explicit theme, or system when nothing is saved.
+   *
+   * @returns {'system'|'light'|'dark'} The current choice.
+   */
+  const currentChoice = () => root.dataset.theme || 'system';
+
+  /**
+   * Works out the theme the page shows right now.
+   *
+   * @returns {'light'|'dark'} The theme in effect.
+   */
+  const effectiveTheme = () => root.dataset.theme || osTheme();
+
+  /**
+   * Picks the choice the next click moves to. From system, the first click always changes what you see
+   * (to the opposite of the OS theme); the second picks the OS theme explicitly, the third goes back to system.
+   *
+   * @returns {'system'|'light'|'dark'} The next choice.
+   */
+  const nextChoice = () => {
+    const current = currentChoice();
+    if (current === 'system') {
+      return osTheme() === 'dark' ? 'light' : 'dark';
+    }
+    return current === osTheme() ? 'system' : osTheme();
   };
 
-  const sync = () => {
-    const label = `Theme: ${choice()}. Switch to ${next()}`;
-    btn.setAttribute('aria-label', label);
-    btn.title = label;
+  /**
+   * Updates the button label so it names the current choice and what a click does.
+   */
+  const syncLabel = () => {
+    const label = `Theme: ${currentChoice()}. Switch to ${nextChoice()}`;
+    button.setAttribute('aria-label', label);
+    button.title = label;
   };
 
-  const save = (value) => {
+  /**
+   * Saves the choice for later visits; system removes the saved value.
+   *
+   * @param {'system'|'light'|'dark'} choice The choice to keep.
+   */
+  const saveChoice = (choice) => {
     try {
-      if (value === 'system') localStorage.removeItem('theme');
-      else localStorage.setItem('theme', value);
+      if (choice === 'system') {
+        localStorage.removeItem('theme');
+      } else {
+        localStorage.setItem('theme', choice);
+      }
     } catch {
       // Storage unavailable (private mode, blocked cookies): the choice lasts for this page only.
     }
   };
 
-  // The colours come from _data/theme.yml via data attributes on the meta tags (see head.html). For
-  // system, each tag gets its media query back so the browser picks one again.
-  const syncThemeColor = (value) => {
-    document.querySelectorAll('meta[name="theme-color"]').forEach((m) => {
-      if (value === 'system') {
-        m.media = `(prefers-color-scheme: ${m.dataset.scheme})`;
-        m.content = m.dataset[m.dataset.scheme];
+  /**
+   * Points the theme-color meta tags at the chosen theme. The colours come from _data/theme.yml via data
+   * attributes on the tags (see head.html). For system, each tag gets its media query back so the browser
+   * picks one again.
+   *
+   * @param {'system'|'light'|'dark'} choice The choice just made.
+   */
+  const syncThemeColor = (choice) => {
+    document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => {
+      if (choice === 'system') {
+        meta.media = `(prefers-color-scheme: ${meta.dataset.scheme})`;
+        meta.content = meta.dataset[meta.dataset.scheme];
       } else {
-        m.removeAttribute('media');
-        m.content = m.dataset[value];
+        meta.removeAttribute('media');
+        meta.content = meta.dataset[choice];
       }
     });
   };
 
-  btn.addEventListener('click', () => {
-    const value = next();
-    // Fade colours only for the click itself, so page loads and hovers are unaffected.
+  /**
+   * Applies a choice to the page: data-theme on <html>, with a short colour fade for the click itself
+   * so page loads and hovers are unaffected.
+   *
+   * @param {'system'|'light'|'dark'} choice The choice to show.
+   */
+  const applyChoice = (choice) => {
     root.classList.add('theme-transition');
-    window.setTimeout(() => root.classList.remove('theme-transition'), 300);
-    if (value === 'system') delete root.dataset.theme;
-    else root.dataset.theme = value;
-    save(value);
-    syncThemeColor(value);
-    sync();
-    document.dispatchEvent(new CustomEvent('themechange', { detail: effective() }));
+    window.setTimeout(() => root.classList.remove('theme-transition'), TRANSITION_MS);
+    if (choice === 'system') {
+      delete root.dataset.theme;
+    } else {
+      root.dataset.theme = choice;
+    }
+  };
+
+  button.addEventListener('click', () => {
+    const choice = nextChoice();
+    applyChoice(choice);
+    saveChoice(choice);
+    syncThemeColor(choice);
+    syncLabel();
+    document.dispatchEvent(new CustomEvent('themechange', { detail: effectiveTheme() }));
   });
 
-  query.addEventListener('change', sync);
-  sync();
+  darkQuery.addEventListener('change', syncLabel);
+  syncLabel();
 })();

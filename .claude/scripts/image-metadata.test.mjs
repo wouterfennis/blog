@@ -18,7 +18,12 @@ const EXIF = {
 };
 const XMP = '<x:xmpmeta xmlns:x="adobe:ns:meta/"><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"/></x:xmpmeta>';
 
-// A 40 × 20 image; with Orientation 6 a viewer shows it rotated a quarter turn (20 × 40).
+/**
+ * Creates a 40 × 20 test photo; with Orientation 6 a viewer shows it rotated a quarter turn (20 × 40).
+ *
+ * @param {string} format The sharp output format, such as jpeg or png.
+ * @returns {import('sharp').Sharp} The image pipeline, ready to have metadata added.
+ */
 const photo = (format) => sharp({ create: { width: 40, height: 20, channels: 3, background: '#c8a26a' } })
   .withMetadata({ orientation: 6 }).withExifMerge(EXIF).withXmp(XMP).withIccProfile('p3').toFormat(format).toBuffer();
 
@@ -31,7 +36,9 @@ test('names the private metadata blocks and ignores the colour profile', () => {
 test('lists raster images in nested folders, without SVG or other files', () => {
   const root = join(dir, 'list');
   mkdirSync(join(root, '2026', '12'), { recursive: true });
-  for (const name of ['2026/12/a.JPG', '2026/12/b.webp', '2026/12/c.svg', 'notes.md', 'd.png']) writeFileSync(join(root, name), '');
+  for (const name of ['2026/12/a.JPG', '2026/12/b.webp', '2026/12/c.svg', 'notes.md', 'd.png']) {
+    writeFileSync(join(root, name), '');
+  }
   const found = listImages(root).map((p) => p.slice(root.replaceAll('\\', '/').length + 1)).sort();
   assert.deepEqual(found, ['2026/12/a.JPG', '2026/12/b.webp', 'd.png']);
 });
@@ -57,10 +64,15 @@ test('refuses a format it cannot write back', async () => {
   await assert.rejects(stripPrivateMetadata(file), /cannot re-encode format "svg"/);
 });
 
-// Collects what checkImages prints, so the tests can compare it.
+/**
+ * Collects what checkImages prints, so the tests can compare it.
+ *
+ * @returns {{ out: { log: string[], error: string[] }, log: (message: string) => void, error: (message: string) => void }}
+ *   The collected messages per stream, and the two functions to pass to checkImages.
+ */
 const capture = () => {
   const out = { log: [], error: [] };
-  return { out, log: (m) => out.log.push(m), error: (m) => out.error.push(m) };
+  return { out, log: (message) => out.log.push(message), error: (message) => out.error.push(message) };
 };
 
 test('checkImages passes clean images and fails on private metadata, naming the fix', async () => {

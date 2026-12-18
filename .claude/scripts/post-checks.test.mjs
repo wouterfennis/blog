@@ -32,8 +32,28 @@ const BODY = [
   '## References',
 ];
 
+/**
+ * Runs checkPost on a post built from lines.
+ *
+ * @param {string[]} frontMatter The front matter lines, with the --- fences.
+ * @param {string[]} body The body lines.
+ * @param {string} [name] The file name without extension.
+ * @returns {{ findings: string[], warnings: string[] }} The check result.
+ */
 const check = (frontMatter, body, name = NAME) => checkPost(parseFrontMatter([...frontMatter, ...body].join('\n')), name, ALLOWED);
+/**
+ * Adds a line at the end of the valid front matter.
+ *
+ * @param {string} line The YAML line to add.
+ * @returns {string[]} The front matter lines.
+ */
 const withField = (line) => [...FRONT_MATTER.slice(0, -1), line, '---'];
+/**
+ * Removes a field from the valid front matter.
+ *
+ * @param {string} key The field name.
+ * @returns {string[]} The front matter lines without it.
+ */
 const without = (key) => FRONT_MATTER.filter((l) => !l.startsWith(`${key}:`));
 
 test('a complete post has no findings or warnings', () => {
@@ -66,6 +86,12 @@ test('reports a file without front matter', () => {
 });
 
 test('checks the feature image', () => {
+  /**
+   * Checks a post whose feature image is the given line.
+   *
+   * @param {string} line The image line.
+   * @returns {string[]} The findings.
+   */
   const at = (line) => check(FRONT_MATTER, ['Intro', line, '## References']).findings;
   assert.deepEqual(at('![]({{ "/a.jpg" | relative_url }})'), [
     'line 2: image without alt text',
