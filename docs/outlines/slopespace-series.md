@@ -1,10 +1,10 @@
-# Outline: Building a sloped cabinet with JavaScript (series)
+# Outline: Building a sloped cabinet with TypeScript (series)
 
 Writing brief for a two-part series about [Slopespace](https://github.com/wouterfennis/slopespace), a generator that
 turns a few dimensions into a complete drawing book for a drawer cabinet under a sloped roof (a "knieschot", knee wall).
 
 Status (2026-12-18): Part 1 is being handwritten in
-`_posts/2026-12-15-part-1-designing-a-sloped-cabinet-with-javascript.md`. Part 2 waits for the physical build.
+`_posts/2026-12-15-part-1-designing-a-sloped-cabinet-with-typescript.md`. Part 2 waits for the physical build.
 This replaces the earlier four-part outline (still in git history).
 
 ## Series
@@ -14,7 +14,7 @@ This replaces the earlier four-part outline (still in git history).
 | 1    | The design: from an AI chat answer to a tested program and a drawing book    |
 | 2    | The build, installation and learnings: does the design survive the workshop? |
 
-## Part 1: Designing a sloped cabinet with JavaScript
+## Part 1: Designing a sloped cabinet with TypeScript
 
 **Thesis:** I cannot verify a carpentry design I have never built, but I can verify software. So I turned the design
 into a program and tested that first.
@@ -50,7 +50,7 @@ into a program and tested that first.
 
 ### Open points in the draft
 
-- The text says the original code was TypeScript; the title says JavaScript. Make them consistent.
+- The original code was JavaScript; the program is now TypeScript, and the title says so.
 - No feature image in the body yet and no `## References` section (`npm run check:post` reports both).
 - The empty lines in the gap before the conclusion and the missing final newline fail markdownlint.
 

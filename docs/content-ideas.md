@@ -48,7 +48,7 @@ Categories are the four site categories; tags follow the front matter rules (4-8
 - **Tags:** release-please, conventional commits, semantic versioning, github actions, changelog, automation, blog, ci cd
 - **Link to:** [Migrate your WordPress blog to GitHub Pages with Jekyll](/2026/03/29/migrate-your-blog-towards-github-pages/)
 
-## 5. Building a sloped cabinet with JavaScript (series)
+## 5. Building a sloped cabinet with TypeScript (series)
 
 - **Category:** Programming
 - **Type:** series (four parts), technical story with lessons learned
