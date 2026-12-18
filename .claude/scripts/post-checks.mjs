@@ -24,7 +24,7 @@ const checkFrontMatter = (fm, name, allowed, add) => {
 
 // Walks the body line by line: code fences, the feature image and the heading outline.
 // One small function per kind of line; they share the state object.
-const scanBody = (body, name, add, warn) => {
+const scanBody = (body, name, fm, add, warn) => {
   const state = {
     inFence: false, fenceStart: 0, hasMermaid: false, prevLevel: 1,
     hasFeature: false, firstH2Seen: false, hasReferences: false,
@@ -49,10 +49,21 @@ const scanBody = (body, name, add, warn) => {
     if (!src.includes('relative_url')) add(`line ${n}: feature image should use the relative_url filter`);
   };
 
+  // Images in the body are WebP, AVIF or SVG (npm run images:optimize converts them). Only the front matter
+  // image stays JPEG or PNG, because it is also the social preview and not every network shows WebP there;
+  // the feature image is that same file, so it is not checked here.
+  const checkImageFormat = (src, n) => {
+    const path = src.match(/\/assets\/[^\s"')]+/)?.[0];
+    if (path && /\.(png|jpe?g|gif)$/i.test(path) && path !== fm.image) {
+      add(`line ${n}: use WebP, AVIF or SVG for images in the body (npm run images:optimize -- --min-kb 0 ${path.slice(1)})`);
+    }
+  };
+
   const checkImage = (img, n) => {
     const alt = img[1].trim();
     if (!alt) add(`line ${n}: image without alt text`);
     if (!state.firstH2Seen && !state.hasFeature) checkFeatureImage(alt, img[2], n);
+    else checkImageFormat(img[2], n);
   };
 
   const checkHeading = (h, n) => {
@@ -100,7 +111,7 @@ export function checkPost({ fm, body, hasFrontMatter }, name, allowed) {
   if (!hasFrontMatter) add('front matter: missing');
   checkFrontMatter(fm, name, allowed, add);
 
-  const state = scanBody(body, name, add, warn);
+  const state = scanBody(body, name, fm, add, warn);
   if (state.inFence) add(`line ${state.fenceStart}: unclosed code block`);
   if (!state.hasFeature) add('body: no feature image before first ## heading');
   if (state.hasMermaid && fm.mermaid !== true) add('front matter: body has mermaid block but mermaid: true is missing');

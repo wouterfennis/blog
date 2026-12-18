@@ -113,7 +113,8 @@ Using the **minima** theme (`~> 2.5`) with a custom visual layer. Social links (
 
 - Articles include a **References** section at the bottom linking to external sources.
 - Code samples in posts use fenced code blocks with language identifiers (e.g. ` ```csharp `).
-- Images are stored locally in `assets/images/YYYY/MM/` and referenced with paths like `![alt](/assets/images/2023/02/filename.png)`.
+- Images are stored locally in `assets/images/YYYY/MM/` and referenced with paths like `![alt](/assets/images/2023/02/filename.webp)`.
+  Images in the body are WebP, AVIF or SVG (`check:post` enforces it); only the front matter `image:` is JPEG (or PNG), because it is also the social preview and not every network shows WebP there.
   When adding images for new posts, place them in `assets/images/YYYY/MM/` matching the post date and update the src accordingly.
 - Photos must not reveal where we live or who else is in them: no EXIF, XMP or IPTC data (`npm run check:images`, fixed by `npm run images:strip`), and crop or blur readable documents, screens, house numbers, licence plates and other people's faces.
 - Posts that are part of a series use a `Part N:` prefix in the title.
@@ -152,14 +153,14 @@ Token-saving scripts (`.claude/scripts/`, zero-token deterministic work):
 `npm run diagrams` renders new or changed Mermaid diagrams to `assets/diagrams/` with the installed Chrome (`-- --force` re-renders all),
 `npm run check:diagrams` fails when a diagram SVG is missing or unused,
 `node .claude/scripts/indexnow.mjs --dry-run` shows what the deploy job submits to IndexNow,
-`npm run images:optimize` converts PNG/JPEG over 300 KB (front matter images to JPEG, others to WebP) and updates references,
+`npm run images:optimize` converts PNG, JPEG and GIF over 300 KB (`-- --min-kb 0` for all; front matter images to JPEG, others to WebP: photos lossy, screenshots lossless, GIFs animated) and updates references; it skips an image that has a `.webp` or `.avif` file of the same name, because that is a `<picture>` fallback (the home page banners),
 `npm run check:images` fails when an image in `assets/images` contains EXIF, XMP or IPTC data (GPS location, device, author; runs in CI) and `npm run images:strip` removes it in place (colour profiles stay).
 `settings.json` denies reads of `node_modules`, `_site`, `vendor`, `.bundle` and the lock files.
 
 Commands: `npm run lint:md` (also runs automatically via a hook after Markdown edits),
 `npm run lint:js` (ESLint, `eslint.config.mjs`), `npm run lint:css` (Stylelint on `_sass/`, `.stylelintrc.json`), `npm run lint` (all three),
 `npm run audit` (npm audit and bundler-audit, high severity and up; `gem install bundler-audit` first),
-`npm test` (Node tests for `.claude/scripts/lib.mjs`, `post-checks.mjs` and `image-metadata.mjs` and Ruby minitest for the plugins in `_plugins/` (`test/*_test.rb`)),
+`npm test` (Node tests for `.claude/scripts/lib.mjs`, `post-checks.mjs`, `image-metadata.mjs` and `image-optimizer.mjs` and Ruby minitest for the plugins in `_plugins/` (`test/*_test.rb`)),
 `npm run test:coverage` (same tests, writes `coverage/` for SonarQube Cloud),
 `bundle exec jekyll build` to verify the site builds.
 

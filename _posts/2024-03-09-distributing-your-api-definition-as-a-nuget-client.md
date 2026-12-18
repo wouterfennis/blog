@@ -83,7 +83,7 @@ To create a Swagger definition every time the software is built I've added the f
 
 First the swagger tooling is restored when this project is built for the first time. Then a `swagger.json` file is generated and placed in the Client project, as that is the place for further distribution.
 
-![Solution view with swagger.json visible in Client project](/assets/images/2024/03/image.png)
+![Solution view with swagger.json visible in Client project](/assets/images/2024/03/image.webp)
 
 ### Generating the CSharp client
 

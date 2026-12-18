@@ -128,6 +128,22 @@ test('flags an "In this post" opening', () => {
   ]);
 });
 
+test('wants WebP, AVIF or SVG in the body, except for the front matter image', () => {
+  const body = [
+    ...BODY.slice(0, 4),
+    '![A screenshot of the settings]({{ "/assets/images/2026/01/settings.png" | relative_url }})',
+    '![The same screenshot as WebP]({{ "/assets/images/2026/01/settings.webp" | relative_url }})',
+    '![An animation of the wheel](/assets/images/2026/01/wheel.gif)',
+    '![A diagram of the flow](/assets/images/2026/01/flow.svg)',
+    '',
+    ...BODY.slice(4),
+  ];
+  assert.deepEqual(check(FRONT_MATTER, body).findings, [
+    'line 5: use WebP, AVIF or SVG for images in the body (npm run images:optimize -- --min-kb 0 assets/images/2026/01/settings.png)',
+    'line 7: use WebP, AVIF or SVG for images in the body (npm run images:optimize -- --min-kb 0 assets/images/2026/01/wheel.gif)',
+  ]);
+});
+
 test('flags coaching comments left in the body, but not inside code blocks', () => {
   const body = [
     ...BODY.slice(0, 4),

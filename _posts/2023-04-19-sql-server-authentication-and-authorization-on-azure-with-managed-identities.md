@@ -30,7 +30,7 @@ Deploying infrastructure to Azure is easy enough these days with Azure Powershel
 
 For this post we need to place ourselves in a context where there is a database and some (web) application involved that need to communicate with each other in a secure way. Because Managed Identities is a promoted solution within Azure for secure interaction for all kinds of Azure products, we want to use that as well. We'd rather not have separate credentials for just the database connection. Connection Strings with secrets in them are also out of the question, because our imaginary company states that that is not compliant.
 
-![Diagram of the landscape: an app service and a SQL Server database that must communicate securely using a managed identity]({{ '/assets/images/2023/04/mi-landschape.png' | relative_url }})
+![Diagram of the landscape: an app service and a SQL Server database that must communicate securely using a managed identity]({{ '/assets/images/2023/04/mi-landschape.webp' | relative_url }})
 
 In this scenario we've already set up a connection with a Service Bus that uses a managed identity + a role assignment to exclusively give access to the app service. Now we want to do something similar for the SQL Server connection.
 
@@ -154,7 +154,7 @@ What worked for me is to create a Service Principal to assign this role and to s
 
 The end result is a registered managed identity in SQL Server:
 
-![Query result listing the managed identities registered as external users in SQL Server]({{ '/assets/images/2023/04/query-result.png' | relative_url }})
+![Query result listing the managed identities registered as external users in SQL Server]({{ '/assets/images/2023/04/query-result.webp' | relative_url }})
 
 In this example two external users have been added, which are Managed Identities registered in Microsoft Entra ID.
 
