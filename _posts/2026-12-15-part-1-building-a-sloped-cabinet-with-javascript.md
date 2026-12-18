@@ -74,9 +74,7 @@ That would prevent me from starting from scratch, making assumptions and wasting
 
 ## The plan
 
-<!-- COACH 1: "Vibe coding software isn't new". The plan that follows (snapshot tests, clean code, architecture) is the opposite of vibe coding, so the label works against you, and the sentence uses the other post's title as if it were a place ("on open source projects in my experience with..."). What should the reader take from the Copilot post here? The contrast in your next line ("there I knew the domain, here I did not") is the point; lead with it. -->
-
-Vibe coding software isn't new to me: I wrote about doing it on an open-source project in [my experience with GitHub Copilot in an open-source project](/2025/11/14/my-experience-with-github-copilot-in-an-open-source-project/).
+Building software with an AI assistant isn't new to me: I wrote about doing it on an open-source project in [my experience with GitHub Copilot in an open-source project](/2025/11/14/my-experience-with-github-copilot-in-an-open-source-project/).
 Here it felt similar, but with one big difference: there I knew the domain, here I did not.
 
 Without domain knowledge, I figured I needed to tackle this purely from a system perspective for the first few iterations. Build a good algorithm and assess the designs that come out of it. Maybe it will not always produce a perfect cabinet, but as long as it fits in the assigned space, all the boards match up and I can check this visually in the drawings, I'm satisfied for now.
@@ -108,8 +106,6 @@ for (const file of ['cut-list.csv', 'parts-list.csv', 'sheet-layout.csv', 'saw-c
 }
 ```
 
-<!-- COACH 2: "It runs 2,000 random attics". The snippet shows only the assertions, so the reader never sees what a random attic is, and the text never says what happened: did any of the 2,000 fail, and what did that teach you about the design? Show the generation lines from the test and give the result. -->
-
 To push the program to its limits, I introduced a property test. It runs 2,000 random attics through the logic to see whether the program itself would at some point say the cabinet can't be designed.
 
 ```javascript
@@ -118,6 +114,27 @@ for (const drawer of [model.cabinet.lowerDrawer, model.cabinet.upperDrawer]) {
 }
 assert.strictEqual(placed, pieces, `${label}: not every piece is on a sheet`);
 ```
+
+![Slopespace overview drawing of a wide, low cabinet of 2396 × 527 mm under a shallow 38° roof slope, with two long drawers]({{ '/assets/images/2026/12/slopespace-random-wide.webp' | relative_url }})
+![Slopespace overview drawing of a narrow, tall cabinet of 796 × 1098 mm under a steep 66° roof slope, with two high drawers]({{ '/assets/images/2026/12/slopespace-random-narrow.webp' | relative_url }})
+![Slopespace overview drawing of a deep cabinet of 1296 × 798 mm with 300 mm of flat ceiling before a 45° slope, with two drawers]({{ '/assets/images/2026/12/slopespace-random-deep.webp' | relative_url }})
+{: .image-trio}
+
+*Three very different attics through Slopespace: wide and low, narrow and tall, and deep with a long flat ceiling.*
+
+442 of them produced a cabinet that passed every check. The other 1,558 were refused, each with a message that names the limit:
+
+| Why the program refused the attic | Attics |
+| --- | ---: |
+| A part is too big for a plywood sheet | 583 |
+| A drawer slide is too long for the roof slope | 346 |
+| A part only fits on the sheet across the grain | 313 |
+| A compartment is too low for a drawer | 158 |
+| The roof leaves no room for the cabinet: too little flat ceiling, or an upper drawer that would stick out | 136 |
+| The space is too small for a drawer box | 22 |
+| **Total refused** | **1,558** |
+
+Those refusals are the point of the test: the program recognises an attic it cannot build and says why, instead of drawing a cabinet that doesn't fit. Or has bad structual integrity. The test itself fails when fewer than 1 in 10 attics get through, so it can't pass by refusing everything. To keep enough real cabinets in the test, most random values stay within realistic limits for a room.
 
 ### Replacing hardcoded assumptions
 
@@ -131,7 +148,7 @@ const ANG = Math.atan(1 / K) * 180 / Math.PI;
 note: 'Achterkant onder 46° afgeschuind; bovenzijde ' + Math.round(yi(S.H)) + ' diep',
 ```
 
-<!-- COACH 3: "The calculated angle is now used across the tool." The before shows 46° typed into the note, but the after never shows the note using the calculated value, so the fix does not quite land. Your exploded view says 46.2°: what would that 0.2° have meant at the saw, or for a roof with another slope? That number is the concrete proof this section needs. -->
+<!-- COACH 1: "The calculated angle is now used across the tool." The before shows 46° typed into the note, but the after never shows the note using the calculated value, so the fix does not quite land. Your exploded view says 46.2°: what would that 0.2° have meant at the saw, or for a roof with another slope? That number is the concrete proof this section needs. -->
 
 The calculated angle is now used across the tool.
 
@@ -147,7 +164,7 @@ Now I had a program that could generate different cabinets for different dimensi
 After a few iterations, [Slopespace](/projects/slopespace/) was ready to be tested in real life.
 It generated a complete drawing book with building plans from different angles, pointing out the joints, the spacing between drawers and the amount of material I needed to buy at the hardware store.
 
-<!-- COACH 4: "Apart from some clarifications in the written text". The reader has to read this sentence twice: it mixes the instructions you clarified with the distances that checked out. Which clarifications did you make, and did any measurement in the attic differ from the drawing book? "As far as I could tell" also invites the question: what did you measure? -->
+<!-- COACH 2: "Apart from some clarifications in the written text". The reader has to read this sentence twice: it mixes the instructions you clarified with the distances that checked out. Which clarifications did you make, and did any measurement in the attic differ from the drawing book? "As far as I could tell" also invites the question: what did you measure? -->
 
 <!-- COACH (works): "not because I wanted to know the specific answer". Asking for the process instead of the answer is the real lesson of the post, and the drawer space versus structural integrity example makes it concrete. This is the voice to keep: what you did and why. -->
 
@@ -174,7 +191,7 @@ Eventually you do have to start building and perhaps improvise during the instal
 
 Starting with a program instead of a drawing paid off. Drawing a design myself or relying on the first reply from an AI chat would probably not have worked out. The hardcoded assumptions and missing requirements, which I didn't think of until I started iterating on the design, wouldn't have resulted in the right cabinet.
 
-<!-- COACH 5: "with a simple click". The code in the post calls generate() from a test; is Slopespace really a click, or a command? A reader who opens the repository after this sentence should find what you promised. -->
+<!-- COACH 3: "with a simple click". The code in the post calls generate() from a test; is Slopespace really a click, or a command? A reader who opens the repository after this sentence should find what you promised. -->
 
 Now I have a program where I can generate, verify and adjust a design with a simple click. And while creating Slopespace, I learned more about the domain of carpentry.
 
