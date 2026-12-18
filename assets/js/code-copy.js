@@ -63,7 +63,8 @@
     button.type = 'button';
     button.textContent = 'Copy';
     button.className = 'code-copy-btn';
-    button.setAttribute('aria-label', `Copy ${languageName ? `${languageName} code` : 'code'} to clipboard`);
+    const codeName = languageName ? `${languageName} code` : 'code';
+    button.setAttribute('aria-label', `Copy ${codeName} to clipboard`);
 
     /**
      * Shows the result on the button for a moment and announces it.

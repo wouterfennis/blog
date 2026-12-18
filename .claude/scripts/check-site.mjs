@@ -6,15 +6,22 @@
 // and the presence of robots.txt, sitemap.xml, feed.xml and llms.txt.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
-import { readConfig } from './lib.mjs';
+import { readConfig, repoPath } from './lib.mjs';
 
 const REQUIRED_FILES = ['robots.txt', 'sitemap.xml', 'feed.xml', 'llms.txt', 'llms-full.txt'];
-const root = process.argv[2] ?? '_site';
+const rootArg = process.argv[2] ?? '_site';
+// The folder comes from the command line (often typed by an agent): only a folder inside the repository,
+// so a mistyped or crafted argument such as ../../ cannot make the crawler read files elsewhere.
+const root = repoPath(rootArg);
 // Absolute URLs on this host count as internal links; the host comes from _config.yml.
 const siteUrl = readConfig().url.replace(/\/$/, '');
 
+if (!root) {
+  console.error(`${rootArg}: not a folder inside this repository`);
+  process.exit(2);
+}
 if (!existsSync(root)) {
-  console.error(`${root} not found. Build the site first: bundle exec jekyll build`);
+  console.error(`${rootArg} not found. Build the site first: bundle exec jekyll build`);
   process.exit(2);
 }
 
@@ -86,7 +93,7 @@ const toLocal = (url) => (url.startsWith(siteUrl) ? url.slice(siteUrl.length) ||
  * @param {Map<string, string[]>} titles Pages per title, filled in for the duplicate check.
  */
 const checkHead = (html, page, titles) => {
-  const title = html.match(/<title>([^<]*)<\/title>/)?.[1];
+  const title = /<title>([^<]*)<\/title>/.exec(html)?.[1];
   if (title) {
     titles.set(title, [...(titles.get(title) ?? []), page]);
   } else {

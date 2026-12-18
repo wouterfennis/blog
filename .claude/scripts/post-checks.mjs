@@ -160,7 +160,7 @@ class BodyScanner {
    * @param {number} lineNumber Its 1-based number in the body.
    */
   scanLine(line, lineNumber) {
-    const fence = line.match(/^\s*```(\S*)/);
+    const fence = /^\s*```(\S*)/.exec(line);
     if (fence) {
       this.checkFence(fence[1], lineNumber);
       return;
@@ -172,12 +172,12 @@ class BodyScanner {
     if (line.includes('<!-- COACH')) {
       this.report.add(`line ${lineNumber}: coaching comment left in the post (remove before publishing)`);
     }
-    const image = line.match(/!\[([^\]]*)\]\(([^)]*)\)/);
+    const image = /!\[([^\]]*)\]\(([^)]*)\)/.exec(line);
     if (image) {
       this.checkImage(image[1].trim(), image[2], lineNumber);
     }
     // One whitespace character, then the rest: the text is trimmed anyway, and `\s+(.*)` could backtrack.
-    const heading = line.match(/^(#{1,6})\s(.*)$/);
+    const heading = /^(#{1,6})\s(.*)$/.exec(line);
     if (heading) {
       this.checkHeading(heading[1].length, heading[2].trim(), lineNumber);
     }
@@ -251,7 +251,7 @@ class BodyScanner {
    * @param {number} lineNumber The line of the image.
    */
   checkImageFormat(src, lineNumber) {
-    const path = src.match(/\/assets\/[^\s"')]+/)?.[0];
+    const path = /\/assets\/[^\s"')]+/.exec(src)?.[0];
     if (path && /\.(png|jpe?g|gif)$/i.test(path) && path !== this.fm.image) {
       this.report.add(`line ${lineNumber}: use WebP, AVIF or SVG for images in the body (npm run images:optimize -- --min-kb 0 ${path.slice(1)})`);
     }
