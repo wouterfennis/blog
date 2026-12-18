@@ -1,11 +1,11 @@
 ---
 layout: post
-title: "Part 1: Designing a sloped cabinet with JavaScript"
+title: "Part 1: Designing a sloped cabinet with TypeScript"
 date: 2026-12-15
 categories: [Programming]
 image: /assets/images/2026/12/slopespace-overview.jpg
-description: "How I turned an AI-generated cabinet design into a tested JavaScript program that designs a sloped knee wall cabinet before the first saw cut."
-tags: [javascript, claude code, woodworking, refactoring, snapshot testing, property testing, ai pair programming, diy]
+description: "How I turned an AI-generated cabinet design into a tested TypeScript program that designs a sloped knee wall cabinet before the first saw cut."
+tags: [typescript, claude code, woodworking, refactoring, snapshot testing, property testing, ai pair programming, diy]
 ai_editing: true
 series: "Slopespace"
 ---
@@ -87,18 +87,20 @@ Once I had the program, I left the chat and switched to Claude Code on my own ma
 
 The architecture I ended up with is simple: a model that calculates the cabinet and its parts, pages that draw it, and an output layer that writes the drawing book and the CSV files. Each can be tested without the others.
 
+Later I moved the whole codebase from JavaScript to TypeScript with strict type checking. There is still no build step: Node.js runs the `.ts` files directly by stripping the types, and the TypeScript compiler only checks them. The domain types now describe exactly what a cabinet, a drawer and a part consist of, so a misspelt field fails the check instead of quietly producing a wrong drawing. The snapshot tests from step 1 proved the move changed nothing: the drawing book and the CSV files stayed byte-identical after every commit.
+
 ### The testing harness
 
 Initially, it was important to snapshot the current output of the program so future drifts can be detected and analysed more easily. I don't mind behaviour changes, as long as they are expected from the code changes themselves.
 I used the same idea before in [snapshot testing in .NET with Verify](/2023/03/27/snapshot-testing-with-verify/). Here is a snippet of the snapshot test: all the different artefacts must be identical on every run.
 
-```javascript
+```typescript
 // Safety net for refactors: cut list, parts list and sheet layout for the default dimensions must not change.
 for (const file of ['cut-list.csv', 'parts-list.csv', 'sheet-layout.csv', 'saw-cuts.csv']) {
   test(`snapshot ${file}`, () => {
     const run = generate(dimensions());
     const actual = fs.readFileSync(path.join(run.outDir, file), 'utf8');
-    const expected = fs.readFileSync(path.join(__dirname, 'snapshot', file), 'utf8');
+    const expected = fs.readFileSync(path.join(import.meta.dirname, 'snapshot', file), 'utf8');
     assert.strictEqual(actual, expected, `${file} differs from the snapshot`);
   });
 }
@@ -106,7 +108,7 @@ for (const file of ['cut-list.csv', 'parts-list.csv', 'sheet-layout.csv', 'saw-c
 
 To push the program to its limits, I introduced a property test. It runs 2,000 random attics through the logic to see whether the program itself would at some point say the cabinet can't be designed.
 
-```javascript
+```typescript
 for (const drawer of [model.cabinet.lowerDrawer, model.cabinet.upperDrawer]) {
   assert.ok(drawer.backHeight <= drawer.height, `${label}: ${drawer.position} back higher than the box`);
 }
@@ -146,12 +148,15 @@ const ANG = Math.atan(1 / K) * 180 / Math.PI;
 note: 'Achterkant onder 46° afgeschuind; bovenzijde ' + Math.round(yi(S.H)) + ' diep',
 ```
 
-The calculated angle is now used across the tool.
+The calculated angle is now used across the tool, and the types say what goes in and what comes out.
 
-```javascript
-const slope = (installation.depth - flatDepth) / installation.height; // depth per mm of height of the sloped roof
-const roofAngle = (Math.atan(1 / slope) * 180) / Math.PI;
-const bevelAngle = 90 - roofAngle; // saw blade tilt for the bevelled back edges (base and top)
+```typescript
+function makeGeometry(installation: Installation, flatDepth: number): Geometry {
+  const slope = (installation.depth - flatDepth) / installation.height; // depth per mm of height of the sloped roof
+  const roofAngle = (Math.atan(1 / slope) * 180) / Math.PI;
+  const bevelAngle = 90 - roofAngle; // saw blade tilt for the bevelled back edges (base and top)
+  // …
+}
 ```
 
 ## Learning carpentry from software
@@ -192,5 +197,7 @@ Until then, the program is there to try. From the start I wanted to make my rese
 - [Slopespace repository](https://github.com/wouterfennis/slopespace)
 - [Slopespace project page](/projects/slopespace/)
 - [My experience with GitHub Copilot in an open-source project](/2025/11/14/my-experience-with-github-copilot-in-an-open-source-project/)
+- [TypeScript handbook](https://www.typescriptlang.org/docs/handbook/intro.html)
+- [Running TypeScript natively in Node.js](https://nodejs.org/api/typescript.html)
 - [Node.js test runner (node:test)](https://nodejs.org/api/test.html)
 - [Node.js assert module (node:assert)](https://nodejs.org/api/assert.html)
