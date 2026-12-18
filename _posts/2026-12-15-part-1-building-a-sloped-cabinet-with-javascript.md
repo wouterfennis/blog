@@ -29,14 +29,43 @@ My time and resources are finite, though, so I wanted a clear and 'proven' desig
 
 ## Give me the program, not the answer
 
-<!-- COACH 1: "it did not occur to Claude". This is the moment your domain knowledge meets the AI's assumption, and the reader only gets a summary closed with "Which was awkward to see." What did you type when you saw the straight drawer, and what did Claude answer? Also check "one big drawer instead of two": did Claude guess there, or had you not asked for two? An example only proves the point if Claude assumed something you knew. -->
-
 Before driving off to the hardware store, I wanted to have drawings that not only represent a cabinet but also give me insight into the challenging or critical parts of the design. So first I asked Claude what it needed to know from me to give me an initial sketch.
-Dimensions, materials and other limitations went in, and out came a blueprint that at first glance wasn't that bad. It was full of assumptions, though: one big drawer instead of two. And for some reason it did not occur to Claude to make the drawer itself sloped to follow the roof, which was awkward to see.
 
-<!-- COACH 2: "Claude itself programs something internally". This is the hinge of the whole post, but the blockquote makes it look like a quote from someone else, and the reader has to take the claim on trust. How did you find out: did you see the code in the chat? One sentence of what you saw would make the turn believable. -->
+<figure class="chat">
+  <p class="chat__bar" aria-hidden="true">Claude</p>
+  <ol class="chat__messages">
+    <li class="chat__message chat__message--me">
+      <p class="chat__author">Me</p>
+      <p>I want to build drawers for a knee wall. How do I write a good prompt for that? In the end I want drawings I can saw and assemble from.</p>
+    </li>
+    <li class="chat__message chat__message--claude">
+      <p class="chat__author">Claude</p>
+      <p>A good prompt gives the dimensions, the material and the joints, and says exactly which documents you want back. […] Requirements: all dimensions in mm, check that everything fits in the space, ask questions if something is missing, before you draw.</p>
+    </li>
+    <li class="chat__message chat__message--me">
+      <p class="chat__author">Me</p>
+      <p>I want a drawer unit for the bottom of a knee wall. Space W × D × H = 1600 × 800 × 700 mm. Two drawers, the lower one may be bigger. 18 mm plywood, 9 mm bottoms, joined with screws. […]</p>
+    </li>
+    <li class="chat__message chat__message--claude">
+      <p class="chat__author">Claude</p>
+      <p>The drawer unit is designed and the drawings are made. […] Cabinet: 1596 × 698 × 780 mm. […] An empty lower drawer weighs about 36 kg. […] The design has not been physically tested. Build one drawer box first as a trial.</p>
+      <p class="chat__attachment"><svg class="chat__attachment-icon" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><path d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M14 2v5h5M8 13h8M8 17h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span><span class="chat__attachment-name">drawing-book.html</span><span class="chat__attachment-meta">Attachment: first design, straight back</span></span></p>
+    </li>
+    <li class="chat__message chat__message--me">
+      <p class="chat__author">Me</p>
+      <p>A knee wall slopes at the back.</p>
+    </li>
+    <li class="chat__message chat__message--claude">
+      <p class="chat__author">Claude</p>
+      <p>Then my design is wrong. I assumed a straight back, 800 mm deep over the full height. With a sloped back the top gets shallower. […] The upper drawer probably won't fit on the same slide length as the lower one.</p>
+    </li>
+  </ol>
+  <figcaption>My first conversation with Claude about the cabinet, translated from Dutch and shortened.</figcaption>
+</figure>
 
-> It struck me, however, that for design prompts Claude itself programs something internally and only shows me the end result. Not how it arrived at the design.
+Dimensions, materials and other limitations went in, and out came a blueprint that at first glance wasn't that bad. Claude asked me four questions before it drew anything, but not one about the shape of the room, so it filled in the gap itself: a straight back. One sentence from me was enough to break the whole design.
+
+Reading Claude's reasoning, I noticed that to make the design Claude was writing a program. It only showed me the end result, not how it arrived at the design.
 
 If I take that quickly assembled program and make it more robust and dynamic at the same time using my software engineering skills, I might be able to have a design that is not only sound, but comes with the specific instructions I need to build it.
 That would prevent me from starting from scratch, making assumptions and wasting material.
@@ -45,14 +74,14 @@ That would prevent me from starting from scratch, making assumptions and wasting
 
 ## The plan
 
-<!-- COACH 3: "Vibe coding software isn't new". The plan that follows (snapshot tests, clean code, architecture) is the opposite of vibe coding, so the label works against you, and the sentence uses the other post's title as if it were a place ("on open source projects in my experience with..."). What should the reader take from the Copilot post here? The contrast in your next line ("there I knew the domain, here I did not") is the point; lead with it. -->
+<!-- COACH 1: "Vibe coding software isn't new". The plan that follows (snapshot tests, clean code, architecture) is the opposite of vibe coding, so the label works against you, and the sentence uses the other post's title as if it were a place ("on open source projects in my experience with..."). What should the reader take from the Copilot post here? The contrast in your next line ("there I knew the domain, here I did not") is the point; lead with it. -->
 
 Vibe coding software isn't new to me: I wrote about doing it on an open-source project in [my experience with GitHub Copilot in an open-source project](/2025/11/14/my-experience-with-github-copilot-in-an-open-source-project/).
 Here it felt similar, but with one big difference: there I knew the domain, here I did not.
 
 Without domain knowledge, I figured I needed to tackle this purely from a system perspective for the first few iterations. Build a good algorithm and assess the designs that come out of it. Maybe it will not always produce a perfect cabinet, but as long as it fits in the assigned space, all the boards match up and I can check this visually in the drawings, I'm satisfied for now.
 
-With the original code, which was written in JavaScript, I started a Git repository and worked in the following order:
+Once I had the program, I left the chat and switched to Claude Code on my own machine. With the original code, which was written in JavaScript, I started a Git repository and worked in the following order:
 
 1. Apply a basic testing harness, with snapshot tests to save the status quo. Any changes that are made in the initial refactorings can be verified against the original snapshots.
 2. Apply clean code principles. Clear naming conventions, not too much complexity all in one place. Readable procedures so that I can learn the domain myself as well.
@@ -79,7 +108,7 @@ for (const file of ['cut-list.csv', 'parts-list.csv', 'sheet-layout.csv', 'saw-c
 }
 ```
 
-<!-- COACH 4: "It runs 2,000 random attics". The snippet shows only the assertions, so the reader never sees what a random attic is, and the text never says what happened: did any of the 2,000 fail, and what did that teach you about the design? Show the generation lines from the test and give the result. -->
+<!-- COACH 2: "It runs 2,000 random attics". The snippet shows only the assertions, so the reader never sees what a random attic is, and the text never says what happened: did any of the 2,000 fail, and what did that teach you about the design? Show the generation lines from the test and give the result. -->
 
 To push the program to its limits, I introduced a property test. It runs 2,000 random attics through the logic to see whether the program itself would at some point say the cabinet can't be designed.
 
@@ -102,7 +131,7 @@ const ANG = Math.atan(1 / K) * 180 / Math.PI;
 note: 'Achterkant onder 46° afgeschuind; bovenzijde ' + Math.round(yi(S.H)) + ' diep',
 ```
 
-<!-- COACH 5: "The calculated angle is now used across the tool." The before shows 46° typed into the note, but the after never shows the note using the calculated value, so the fix does not quite land. Your exploded view says 46.2°: what would that 0.2° have meant at the saw, or for a roof with another slope? That number is the concrete proof this section needs. -->
+<!-- COACH 3: "The calculated angle is now used across the tool." The before shows 46° typed into the note, but the after never shows the note using the calculated value, so the fix does not quite land. Your exploded view says 46.2°: what would that 0.2° have meant at the saw, or for a roof with another slope? That number is the concrete proof this section needs. -->
 
 The calculated angle is now used across the tool.
 
@@ -118,7 +147,7 @@ Now I had a program that could generate different cabinets for different dimensi
 After a few iterations, [Slopespace](/projects/slopespace/) was ready to be tested in real life.
 It generated a complete drawing book with building plans from different angles, pointing out the joints, the spacing between drawers and the amount of material I needed to buy at the hardware store.
 
-<!-- COACH 6: "Apart from some clarifications in the written text". The reader has to read this sentence twice: it mixes the instructions you clarified with the distances that checked out. Which clarifications did you make, and did any measurement in the attic differ from the drawing book? "As far as I could tell" also invites the question: what did you measure? -->
+<!-- COACH 4: "Apart from some clarifications in the written text". The reader has to read this sentence twice: it mixes the instructions you clarified with the distances that checked out. Which clarifications did you make, and did any measurement in the attic differ from the drawing book? "As far as I could tell" also invites the question: what did you measure? -->
 
 <!-- COACH (works): "not because I wanted to know the specific answer". Asking for the process instead of the answer is the real lesson of the post, and the drawer space versus structural integrity example makes it concrete. This is the voice to keep: what you did and why. -->
 
@@ -145,7 +174,7 @@ Eventually you do have to start building and perhaps improvise during the instal
 
 Starting with a program instead of a drawing paid off. Drawing a design myself or relying on the first reply from an AI chat would probably not have worked out. The hardcoded assumptions and missing requirements, which I didn't think of until I started iterating on the design, wouldn't have resulted in the right cabinet.
 
-<!-- COACH 7: "with a simple click". The code in the post calls generate() from a test; is Slopespace really a click, or a command? A reader who opens the repository after this sentence should find what you promised. -->
+<!-- COACH 5: "with a simple click". The code in the post calls generate() from a test; is Slopespace really a click, or a command? A reader who opens the repository after this sentence should find what you promised. -->
 
 Now I have a program where I can generate, verify and adjust a design with a simple click. And while creating Slopespace, I learned more about the domain of carpentry.
 
