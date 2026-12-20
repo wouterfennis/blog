@@ -7,24 +7,24 @@ Canonical URL: <https://woutercompiles.it/2026/12/15/part-1-designing-a-sloped-c
 ## Post text
 
 ```text
-I wanted drawers behind the knee wall in our attic. I had never built a cabinet, so I asked Claude for a design.
+Behind the knee wall in our attic is a triangle of space you can only reach on your knees. I wanted drawers there. I had never built a cabinet.
 
-The first design looked impressive, but it had a straight back. A knee wall slopes. One sentence from me, and Claude replied: "Then my design is wrong."
+So I did what a software engineer often does: let's automate it!
 
-Reading Claude's reasoning, I noticed it was writing a program to make those drawings. So I took the program instead of the answer, moved it to Claude Code on my own machine and treated it like any codebase: snapshot tests first, then refactoring, then replacing the hardcoded assumptions, and finally moving it from JavaScript to strict TypeScript.
+Claude gave me a first design, but the code it wrote to draw that design was more useful than the design itself. I took the code to Claude Code and treated it like any legacy codebase: snapshot tests first, then refactoring, then replacing the hardcoded assumptions with real input, and finally strict TypeScript.
 
-A property test now runs 2,000 random attics through it. 442 became a cabinet. The other 1,558 were refused with a message that names the limit, such as a drawer slide that is too long for the roof slope. None broke the program.
+The result is a tool called Slopespace. Give it the dimensions of your attic and it produces a drawing book: exploded views, a cut list and an assembly manual. Ready to take to the workshop!
 
-I can't judge a saw cut yet, but I can judge software. Part 1 is the design; in part 2 the plunge saw comes out.
-
+I'm not a carpenter, but I can design, write and judge the software that designs the cabinet. Part 1 covers the software; in part 2 the plunge saw comes out. Read how I did it:
 https://woutercompiles.it/2026/12/15/part-1-designing-a-sloped-cabinet-with-typescript/
 
-#TypeScript #ClaudeCode #PropertyTesting #Woodworking #DIY
+#TypeScript #ClaudeCode #Refactoring #Woodworking #DIY
 ```
 
-Image: attach `assets/images/2026/12/slopespace-overview.jpg` instead of relying on the link preview.
-Alternative: a carousel with the three generated cabinets (`slopespace-random-wide.webp`, `-narrow.webp`, `-deep.webp`,
-exported as JPEG or PNG, because LinkedIn does not accept WebP).
+Image: attach the exploded view (`assets/images/2026/12/slopespace-exploded-view.webp`, exported as JPEG or PNG,
+because LinkedIn does not accept WebP) instead of relying on the link preview.
+Alternative: a carousel with the exploded view and the sheet layout (`slopespace-sheet-layout.webp`), or
+`slopespace-overview.jpg` as a single image.
 
 Optional first comment:
 
