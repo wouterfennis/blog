@@ -13,12 +13,9 @@ So I did what a software engineer often does: let's automate it!
 
 Claude gave me a first design, but the code it wrote to draw that design was more useful than the design itself. I took the code to Claude Code and treated it like any legacy codebase: snapshot tests first, then refactoring, then replacing the hardcoded assumptions with real input, and finally strict TypeScript.
 
-The result is Slopespace. Give it the dimensions of your attic and it produces a drawing book: exploded views, a cut list and a plywood sheet layout that uses 87% of the sheet. Ready to take to the workshop!
+The result is a tool called Slopespace. Give it the dimensions of your attic and it produces a drawing book: exploded views, a cut list and an assembly manual. Ready to take to the workshop!
 
-What surprised me: building it taught me carpentry. I didn't ask Claude for answers, I asked how you get to them. Why does the saw blade tilt 46.2°? What happens to the structure if the drawers get deeper?
-
-I can't judge a saw cut yet, but I can judge software. Part 1 is the design; in part 2 the plunge saw comes out.
-
+I'm not a carpenter, but I can design, write and judge the software that designs the cabinet. Part 1 covers the software; in part 2 the plunge saw comes out. Read how I did it:
 https://woutercompiles.it/2026/12/15/part-1-designing-a-sloped-cabinet-with-typescript/
 
 #TypeScript #ClaudeCode #Refactoring #Woodworking #DIY
